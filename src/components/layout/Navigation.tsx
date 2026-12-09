@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap from "gsap";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TopBar } from "@/components/layout/TopBar";
 import { TravioLogo } from "./TravioLogo";
 
 const solutionsDropdown = [
@@ -110,6 +113,8 @@ function NavItem({ link, closeAll }: { link: NavLink; closeAll: () => void }) {
   );
 }
 
+if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
+
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -118,9 +123,17 @@ export function Navigation() {
   const closeAll = () => setIsMobileMenuOpen(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    // Lenis drives scrolling, and the native scroll event does not fire
+    // reliably through it, so the nav could stick in its scrolled state on
+    // the way back to the top. ScrollTrigger is the same source of truth the
+    // hero film uses, so the two can never disagree.
+    const st = ScrollTrigger.create({
+      start: "top -50",
+      end: 99999,
+      onToggle: (self) => setIsScrolled(self.isActive),
+    });
+    setIsScrolled(window.scrollY > 50);
+    return () => st.kill();
   }, []);
 
   useEffect(() => {
@@ -137,6 +150,19 @@ export function Navigation() {
             : "bg-transparent"
         )}
       >
+        <div
+          className={cn(
+            "overflow-hidden border-b border-[#262D3D]/60 transition-all duration-500",
+            isScrolled ? "max-h-0 opacity-0 border-b-0" : "max-h-12 opacity-100"
+          )}
+          // Collapsed by max-height alone, the links stay in the tab order
+          // while invisible. inert takes them out of it and out of the
+          // accessibility tree together.
+          inert={isScrolled}
+        >
+          <TopBar />
+        </div>
+
         <nav className="container-premium">
           <div className="flex items-center justify-between h-18 lg:h-20">
             {/* Mobile hamburger */}
