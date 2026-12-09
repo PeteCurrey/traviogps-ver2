@@ -106,21 +106,33 @@ export function GetQuotePage() {
   const step3Valid = firstName && lastName && company && email && phone && contactTime;
 
   /**
-   * The leads table is still shaped for the consumer product, so the fleet
-   * specifics go into message as a readable summary rather than being
-   * dropped. A migration adding typed columns is staged but not applied.
+   * Writes only columns the live database actually has.
+   *
+   * src/integrations/supabase/types.ts describes vehicle_make,
+   * preferred_contact_time, a vehicle_type enum and lead_type values of
+   * "quote" and "demo". None of them exist: the estate-to-vehicle purge
+   * migration was written but never applied, so production still has
+   * property_id, valuation_address and lead_type of
+   * enquiry | general | valuation | viewing.
+   *
+   * Code written against those generated types compiles and then fails with
+   * a 400 at runtime, which is exactly how this form first failed. Until the
+   * purge migration runs, everything the fleet form asks goes into message,
+   * and lead_type stays on the one value that exists.
    */
   const submit = async () => {
     setSubmitting(true);
     setError(null);
 
     const summary = [
+      "Fleet quote enquiry",
       `Company: ${company}`,
       `Fleet size: ${fleetSize} vehicles`,
       `Industry: ${industry}`,
       `Vehicle types: ${vehicleTypes.join(", ")}`,
       `Interested in: ${products.join(", ")}`,
       `Current tracking: ${provider}`,
+      `Best time to call: ${contactTime}`,
     ].join("\n");
 
     const { error: insertError } = await supabase.from("leads").insert({
@@ -128,8 +140,7 @@ export function GetQuotePage() {
       last_name: lastName.trim(),
       email: email.trim(),
       phone: phone.trim(),
-      preferred_contact_time: contactTime,
-      lead_type: "quote",
+      lead_type: "enquiry",
       source: "fleet-quote-form",
       message: summary,
     });
