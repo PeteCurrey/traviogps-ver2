@@ -155,7 +155,7 @@ export function Navigation() {
               ))}
             </div>
 
-            {/* Logo — centre */}
+            {/* Logo , centre */}
             <Link href="/" className="flex items-center justify-center lg:flex-none">
               <TravioLogo size="md" />
             </Link>

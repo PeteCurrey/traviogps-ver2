@@ -24,15 +24,15 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Travio | Premium GPS Tracking for Supercars, Luxury Cars & Motorhomes",
+  title: "Travio | GPS Vehicle Tracking & Fleet Management UK",
   description:
-    "Thatcham-certified GPS tracking for supercars, luxury SUVs, motorhomes, caravans, and motorcycles. Real-time tracking, remote immobilisation, 24/7 monitoring. Installed at your door.",
+    "Fleet management for UK businesses. Live GPS vehicle tracking, connected HD dash cams, digital driver checks and job management in a single platform.",
   keywords:
-    "GPS tracker, Thatcham S5, Thatcham S7, supercar tracker, luxury car tracker, motorhome tracker, motorcycle tracker, UK",
+    "fleet management, GPS vehicle tracking, fleet tracking UK, connected dash cams, driver checks, job management, telematics",
   openGraph: {
-    title: "Travio | Premium GPS Tracking",
+    title: "Travio | GPS Vehicle Tracking & Fleet Management UK",
     description:
-      "Thatcham-certified GPS tracking for supercars, luxury cars & motorhomes. Installed at your door.",
+      "Live GPS vehicle tracking, connected dash cams, driver checks and job management for UK business fleets.",
     type: "website",
     locale: "en_GB",
   },
