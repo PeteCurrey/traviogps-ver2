@@ -72,10 +72,10 @@ export function AppPage() {
           <p className="overline mb-5">THE TRAVIO APP</p>
           <h1 className="text-5xl md:text-7xl mb-6 leading-tight">
             Your vehicle.
-            <span className="text-[#FF6B1A] block">Always in your hand.</span>
+            <span className="text-av-accent block">Always in your hand.</span>
           </h1>
           <p className="text-[#999999] max-w-xl mx-auto leading-relaxed mb-4">
-            Available iOS and Android — coming soon.
+            Available on iOS and Android, coming soon.
           </p>
         </div>
       </section>
@@ -90,7 +90,7 @@ export function AppPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feat) => (
               <div key={feat.title} className="glass-card p-8" data-reveal>
-                <feat.icon className="h-8 w-8 text-[#FF6B1A] mb-5" />
+                <feat.icon className="h-8 w-8 text-av-accent mb-5" />
                 <h3 className="text-xl mb-3">{feat.title}</h3>
                 <p className="text-[#555555] leading-relaxed">{feat.desc}</p>
               </div>
@@ -110,8 +110,8 @@ export function AppPage() {
                   <div className="px-4 pt-8 pb-2">
                     <div className="bg-[#111625] rounded-xl p-3 mb-3">
                       <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 rounded-full bg-[#FF6B1A] animate-pulse" />
-                        <span className="text-[8px] text-[#FF6B1A] font-light tracking-widest uppercase">PROTECTED · STATIONARY</span>
+                        <div className="w-2 h-2 rounded-full bg-av-accent animate-pulse" />
+                        <span className="text-[8px] text-av-accent font-light tracking-widest uppercase">PROTECTED · STATIONARY</span>
                       </div>
                     </div>
                     <div className="bg-[#0F1923] rounded-xl h-32 mb-3 relative overflow-hidden">
@@ -120,7 +120,7 @@ export function AppPage() {
                         {[...Array(8)].map((_, i) => <div key={i} className="absolute top-0 bottom-0 border-r border-[#1A2A3A]" style={{ left: `${i * 14}%` }} />)}
                       </div>
                       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                        <div className="w-4 h-4 rounded-full bg-[#FF6B1A] flex items-center justify-center">
+                        <div className="w-4 h-4 rounded-full bg-av-accent flex items-center justify-center">
                           <div className="w-2 h-2 rounded-full bg-[#0B0F19]" />
                         </div>
                       </div>
@@ -135,7 +135,7 @@ export function AppPage() {
                   </div>
                 </div>
               </div>
-              <div className="absolute inset-0 rounded-[3rem] bg-[#FF6B1A]/5 blur-xl -z-10 scale-110" />
+              <div className="absolute inset-0 rounded-[3rem] bg-av-accent/5 blur-xl -z-10 scale-110" />
             </div>
           </div>
         </div>
@@ -152,7 +152,7 @@ export function AppPage() {
           </div>
           {submitted ? (
             <div className="text-center py-8">
-              <div className="text-[#FF6B1A] text-5xl mb-4">✓</div>
+              <div className="text-av-accent text-5xl mb-4">✓</div>
               <p className="text-[#F5F5F5] text-lg">You&apos;re on the list!</p>
               <p className="text-[#999999] mt-2">We&apos;ll be in touch as soon as the app launches.</p>
             </div>
@@ -164,12 +164,12 @@ export function AppPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
-                className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors"
+                className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent transition-colors"
               />
               <select
                 value={vehicleType}
                 onChange={(e) => setVehicleType(e.target.value)}
-                className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#999999] focus:outline-none focus:border-[#FF6B1A] transition-colors appearance-none"
+                className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#999999] focus:outline-none focus:border-av-accent transition-colors appearance-none"
               >
                 <option value="">Vehicle type (optional)</option>
                 <option value="supercar">Supercar</option>

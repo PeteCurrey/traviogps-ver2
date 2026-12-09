@@ -32,7 +32,7 @@ export function ContactPage() {
         <div className="container-premium text-center">
           <p className="overline mb-4">GET IN TOUCH</p>
           <h1 className="text-5xl md:text-6xl mb-6">
-            We're here to <span className="text-[#FF6B1A]">help.</span>
+            We're here to <span className="text-av-accent">help.</span>
           </h1>
           <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg">
             Whether you need a bespoke quote for a fleet of supercars, or support with your existing tracker, our UK-based team is ready.
@@ -51,7 +51,7 @@ export function ContactPage() {
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-[#1E2533] flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5 text-[#FF6B1A]" />
+                      <Phone className="w-5 h-5 text-av-accent" />
                     </div>
                     <div>
                       <p className="text-[#F5F5F5] font-light mb-1">Sales & Support</p>
@@ -62,7 +62,7 @@ export function ContactPage() {
                   
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-[#1E2533] flex items-center justify-center shrink-0">
-                      <Mail className="w-5 h-5 text-[#FF6B1A]" />
+                      <Mail className="w-5 h-5 text-av-accent" />
                     </div>
                     <div>
                       <p className="text-[#F5F5F5] font-light mb-1">Email</p>
@@ -72,7 +72,7 @@ export function ContactPage() {
 
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-[#1E2533] flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5 text-[#FF6B1A]" />
+                      <MapPin className="w-5 h-5 text-av-accent" />
                     </div>
                     <div>
                       <p className="text-[#F5F5F5] font-light mb-1">Head Office</p>
@@ -93,17 +93,17 @@ export function ContactPage() {
               <h2 className="text-2xl mb-6">Send us a message</h2>
               <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-2 gap-4">
-                  <input type="text" placeholder="First Name" className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A]" />
-                  <input type="text" placeholder="Last Name" className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A]" />
+                  <input type="text" placeholder="First Name" className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent" />
+                  <input type="text" placeholder="Last Name" className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent" />
                 </div>
-                <input type="email" placeholder="Email Address" className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A]" />
-                <select className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#999999] focus:outline-none focus:border-[#FF6B1A] appearance-none">
+                <input type="email" placeholder="Email Address" className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent" />
+                <select className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#999999] focus:outline-none focus:border-av-accent appearance-none">
                   <option value="">Enquiry Type</option>
                   <option value="sales">Sales & Pricing</option>
                   <option value="support">Technical Support</option>
                   <option value="partners">Partnerships</option>
                 </select>
-                <textarea rows={4} placeholder="Your message..." className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A]"></textarea>
+                <textarea rows={4} placeholder="Your message..." className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent"></textarea>
                 <button type="submit" className="btn-gold w-full justify-center">Send Message</button>
               </form>
             </div>

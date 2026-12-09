@@ -14,7 +14,7 @@ import { Monitor, Clock, Users, CheckCircle } from "lucide-react";
 const benefits = [
   { icon: Monitor, title: "Live Platform Walkthrough", description: "See the tracking dashboard in action with real fleet data." },
   { icon: Clock, title: "30-Minute Session", description: "Quick, focused demo tailored to your business needs." },
-  { icon: Users, title: "No Obligation", description: "Ask questions, explore features — zero pressure." },
+  { icon: Users, title: "No Obligation", description: "Ask questions, explore features, with zero pressure." },
   { icon: CheckCircle, title: "Expert Guidance", description: "Our fleet specialists will recommend the best solution for you." },
 ];
 

@@ -17,7 +17,7 @@ const industries = [
   {
     icon: Truck,
     title: "Logistics & Haulage",
-    description: "Optimise routes, track deliveries in real time, and give customers accurate ETAs — all from one platform.",
+    description: "Optimise routes, track deliveries in real time, and give customers accurate ETAs, all from one platform.",
     href: "/solutions/logistics",
     highlights: ["Route optimisation", "Trailer tracking", "Compliance management", "Fuel analytics"],
   },
@@ -55,7 +55,7 @@ export default function SolutionsPage() {
               Fleet Tracking for <span className="text-accent">Every Industry</span>
             </h1>
             <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto leading-relaxed">
-              Whether you manage construction plant, delivery vans, or field engineers — Travio has a solution built for your industry.
+              Whether you manage construction plant, delivery vans, or field engineers, Travio has a solution built for your industry.
             </p>
           </motion.div>
         </div>

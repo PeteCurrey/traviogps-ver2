@@ -48,7 +48,7 @@ function TrustMarquee() {
             <span className="text-[#999999] uppercase tracking-widest text-[11px] px-6">
               {item}
             </span>
-            <span className="text-[#FF6B1A] text-base flex-shrink-0">◆</span>
+            <span className="text-av-accent text-base flex-shrink-0">◆</span>
           </span>
         ))}
       </div>
@@ -116,7 +116,7 @@ function WhyTravio() {
           <ul className="space-y-4">
             {points.map((p) => (
               <li key={p} className="flex items-start gap-3" data-reveal="snap">
-                <Check className="h-5 w-5 text-[#FF6B1A] shrink-0 mt-0.5" aria-hidden="true" />
+                <Check className="h-5 w-5 text-av-accent shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="text-[#999999] leading-relaxed">{p}</span>
               </li>
             ))}
@@ -189,7 +189,7 @@ function Products() {
               className="hover-surface group bg-[#111625] border border-[#262D3D] rounded-2xl p-7 flex flex-col"
               data-reveal
             >
-              <p.icon className="h-7 w-7 text-[#FF6B1A] mb-5" aria-hidden="true" />
+              <p.icon className="h-7 w-7 text-av-accent mb-5" aria-hidden="true" />
               <h3 className="text-xl mb-3 text-av-ivory">{p.name}</h3>
               <p className="text-[#999999] text-sm leading-relaxed grow">{p.desc}</p>
               <span className="inline-flex items-center gap-1.5 mt-6 text-sm text-av-ivory">
@@ -229,7 +229,7 @@ function PlatformPreview() {
                 <p className="overline text-[10px]">Live fleet</p>
                 {["FH21 WXR · On route", "LM70 KBD · At depot", "YT19 PCE · Idling 6m"].map((row, i) => (
                   <div key={row} className="flex items-center gap-3 rounded-xl border border-[#262D3D] bg-[#111625] px-3 py-2.5">
-                    <span className={`h-2 w-2 rounded-full ${i === 2 ? "bg-[#FF6B1A]" : "bg-[#4ADE80]"}`} />
+                    <span className={`h-2 w-2 rounded-full ${i === 2 ? "bg-av-accent" : "bg-[#4ADE80]"}`} />
                     <span className="text-[11px] text-[#999999]">{row}</span>
                   </div>
                 ))}
@@ -248,7 +248,7 @@ function PlatformPreview() {
           <ul className="space-y-5">
             {features.map((f) => (
               <li key={f.text} className="flex items-start gap-4" data-reveal="snap">
-                <f.icon className="h-5 w-5 text-[#FF6B1A] shrink-0 mt-0.5" aria-hidden="true" />
+                <f.icon className="h-5 w-5 text-av-accent shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="text-[#999999] leading-relaxed">{f.text}</span>
               </li>
             ))}
@@ -299,7 +299,7 @@ function IndustrySolutions() {
               data-reveal
             >
               <div className="flex items-center justify-between mb-6">
-                <ind.icon className="h-7 w-7 text-[#FF6B1A]" aria-hidden="true" />
+                <ind.icon className="h-7 w-7 text-av-accent" aria-hidden="true" />
                 <span className="overline text-[10px]">{ind.count}</span>
               </div>
               <h3 className="text-2xl mb-3 text-av-ivory">{ind.name}</h3>

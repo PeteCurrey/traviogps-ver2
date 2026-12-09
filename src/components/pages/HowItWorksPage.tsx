@@ -56,7 +56,7 @@ export function HowItWorksPage() {
         <div className="container-premium text-center">
           <p className="overline mb-4">THE PROCESS</p>
           <h1 className="text-5xl md:text-6xl mb-6">
-            Simple. Seamless. <span className="text-[#FF6B1A]">Certain.</span>
+            Simple. Seamless. <span className="text-av-accent">Certain.</span>
           </h1>
           <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg">
             From ordering to 24/7 protection in under 48 hours. Here is how Travio secures your most valuable assets.
@@ -69,8 +69,8 @@ export function HowItWorksPage() {
           <div className="space-y-12">
             {steps.map((step, i) => (
               <div key={i} className="flex flex-col md:flex-row gap-8 items-start bg-[#0B0F19] p-8 rounded-3xl border border-[#262D3D]" data-reveal>
-                <div className="w-16 h-16 rounded-2xl bg-[#FF6B1A]/10 flex items-center justify-center shrink-0 border border-[#FF6B1A]/20">
-                  <step.icon className="h-8 w-8 text-[#FF6B1A]" />
+                <div className="w-16 h-16 rounded-2xl bg-av-accent/10 flex items-center justify-center shrink-0 border border-av-accent/20">
+                  <step.icon className="h-8 w-8 text-av-accent" />
                 </div>
                 <div>
                   <h3 className="text-2xl mb-4">{step.title}</h3>

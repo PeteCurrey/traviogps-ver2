@@ -76,7 +76,7 @@ export function TheftRiskScorePage() {
     <PageWrapper>
       <section className="min-h-[85vh] bg-[#0B0F19] pt-32 pb-16 flex items-center relative overflow-hidden">
         {/* Background glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#FF6B1A]/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-av-accent/5 rounded-full blur-[100px] pointer-events-none" />
         
         <div className="container-premium relative z-10">
           <div className="max-w-3xl mx-auto">
@@ -84,11 +84,11 @@ export function TheftRiskScorePage() {
             {step === "form" && (
               <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
                 <div className="inline-flex items-center gap-2 bg-[#111625] border border-[#262D3D] px-4 py-2 rounded-full mb-6">
-                  <Activity className="h-4 w-4 text-[#FF6B1A]" />
+                  <Activity className="h-4 w-4 text-av-accent" />
                   <span className="text-xs uppercase tracking-widest text-[#999999]">AI-Powered Analysis</span>
                 </div>
                 <h1 className="text-4xl md:text-6xl mb-6">
-                  What is your vehicle's <span className="text-[#FF6B1A]">true theft risk?</span>
+                  What is your vehicle's <span className="text-av-accent">true theft risk?</span>
                 </h1>
                 <p className="text-[#999999] mb-10 text-lg leading-relaxed">
                   Our AI engine analyzes national crime databases, local postcode data, and model-specific vulnerabilities to calculate the exact theft probability of your vehicle.
@@ -99,23 +99,23 @@ export function TheftRiskScorePage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <label className="text-xs text-[#999999] uppercase tracking-wider">Make</label>
-                        <input required value={formData.make} onChange={(e)=>setFormData({...formData, make: e.target.value})} placeholder="e.g. Range Rover" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors" />
+                        <input required value={formData.make} onChange={(e)=>setFormData({...formData, make: e.target.value})} placeholder="e.g. Range Rover" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent transition-colors" />
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs text-[#999999] uppercase tracking-wider">Model</label>
-                        <input required value={formData.model} onChange={(e)=>setFormData({...formData, model: e.target.value})} placeholder="e.g. Sport SVR" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors" />
+                        <input required value={formData.model} onChange={(e)=>setFormData({...formData, model: e.target.value})} placeholder="e.g. Sport SVR" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent transition-colors" />
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs text-[#999999] uppercase tracking-wider">Year</label>
-                        <input required value={formData.year} onChange={(e)=>setFormData({...formData, year: e.target.value})} placeholder="e.g. 2023" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors" />
+                        <input required value={formData.year} onChange={(e)=>setFormData({...formData, year: e.target.value})} placeholder="e.g. 2023" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent transition-colors" />
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs text-[#999999] uppercase tracking-wider">Postcode (First half)</label>
-                        <input required value={formData.postcode} onChange={(e)=>setFormData({...formData, postcode: e.target.value})} placeholder="e.g. SW3" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors" />
+                        <input required value={formData.postcode} onChange={(e)=>setFormData({...formData, postcode: e.target.value})} placeholder="e.g. SW3" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent transition-colors" />
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs text-[#999999] uppercase tracking-wider">Overnight Parking</label>
-                        <select value={formData.parking} onChange={(e)=>setFormData({...formData, parking: e.target.value})} className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors appearance-none">
+                        <select value={formData.parking} onChange={(e)=>setFormData({...formData, parking: e.target.value})} className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent transition-colors appearance-none">
                           <option value="garage">Secure Garage</option>
                           <option value="driveway">Driveway</option>
                           <option value="street">Public Street</option>
@@ -123,7 +123,7 @@ export function TheftRiskScorePage() {
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs text-[#999999] uppercase tracking-wider">Keyless Entry / Start?</label>
-                        <select value={formData.keyless} onChange={(e)=>setFormData({...formData, keyless: e.target.value})} className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors appearance-none">
+                        <select value={formData.keyless} onChange={(e)=>setFormData({...formData, keyless: e.target.value})} className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-av-accent transition-colors appearance-none">
                           <option value="yes">Yes</option>
                           <option value="no">No</option>
                         </select>
@@ -141,8 +141,8 @@ export function TheftRiskScorePage() {
               <div className="text-center py-20 animate-in fade-in duration-500">
                 <div className="relative w-32 h-32 mx-auto mb-8 flex items-center justify-center">
                   <div className="absolute inset-0 border-4 border-[#262D3D] rounded-full" />
-                  <div className="absolute inset-0 border-4 border-[#FF6B1A] rounded-full border-t-transparent animate-spin" />
-                  <Activity className="h-10 w-10 text-[#FF6B1A] animate-pulse" />
+                  <div className="absolute inset-0 border-4 border-av-accent rounded-full border-t-transparent animate-spin" />
+                  <Activity className="h-10 w-10 text-av-accent animate-pulse" />
                 </div>
                 <h2 className="text-3xl mb-4">AI is analyzing your risk...</h2>
                 <div className="h-6 overflow-hidden">
@@ -154,7 +154,7 @@ export function TheftRiskScorePage() {
                   </div>
                 </div>
                 <div className="w-full max-w-md mx-auto mt-8 h-1 bg-[#1E2533] rounded-full overflow-hidden">
-                  <div ref={progressRef} className="h-full bg-[#FF6B1A] w-0" />
+                  <div ref={progressRef} className="h-full bg-av-accent w-0" />
                 </div>
               </div>
             )}
@@ -168,15 +168,15 @@ export function TheftRiskScorePage() {
                   
                   <div className="flex flex-col items-center justify-center mb-8">
                     <div className="text-[120px] leading-none mb-4">
-                      <span className={riskLevel === 'critical' || riskLevel === 'high' ? 'text-[#FF4444]' : 'text-[#FF6B1A]'}>
+                      <span className={riskLevel === 'critical' || riskLevel === 'high' ? 'text-[#FF4444]' : 'text-av-accent'}>
                         {score}
                       </span>
                       <span className="text-3xl text-[#555555]">/100</span>
                     </div>
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border bg-[#0B0F19]" style={{ 
-                      borderColor: riskLevel === 'critical' || riskLevel === 'high' ? '#FF4444' : '#FF6B1A'
+                      borderColor: riskLevel === 'critical' || riskLevel === 'high' ? 'var(--av-danger, #FF4444)' : 'var(--av-accent)'
                     }}>
-                      <ShieldAlert className={`h-4 w-4 ${riskLevel === 'critical' || riskLevel === 'high' ? 'text-[#FF4444]' : 'text-[#FF6B1A]'}`} />
+                      <ShieldAlert className={`h-4 w-4 ${riskLevel === 'critical' || riskLevel === 'high' ? 'text-[#FF4444]' : 'text-av-accent'}`} />
                       <span className="text-xs uppercase tracking-widest text-[#F5F5F5]">
                         {riskLevel} RISK
                       </span>

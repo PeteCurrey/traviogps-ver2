@@ -15,7 +15,7 @@ export default function MotorhomesPage() {
       h1Line1="Protect your"
       h1Line2="home on"
       h1Gold="the road."
-      heroCopy="Your motorhome isn't just a vehicle — it's an investment and your passport to freedom. Unfortunately, high-value leisure vehicles are increasingly targeted by organised thieves. Protect it with a Thatcham-approved Travio tracker, monitored 24/7."
+      heroCopy="Your motorhome is not just a vehicle, it is an investment and your passport to freedom. Unfortunately, high-value leisure vehicles are increasingly targeted by organised thieves. Protect it with a Thatcham-approved Travio tracker, monitored 24/7."
       threats={[
         {
           title: "Storage Site Risks",
@@ -27,7 +27,7 @@ export default function MotorhomesPage() {
         },
         {
           title: "Contents Loss",
-          desc: "It's not just the vehicle — it's all your personal belongings inside. Fast recovery is essential to preventing total loss.",
+          desc: "It is not just the vehicle, it is all your personal belongings inside. Fast recovery is essential to preventing total loss.",
         },
       ]}
       uniqueFeature={{

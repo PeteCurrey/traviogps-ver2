@@ -99,7 +99,7 @@ const faqs = [
   },
   {
     q: "How long does installation take?",
-    a: "Most S5 installations take under 2 hours. A Thatcham-accredited Travio engineer comes to you — at home, work, or your dealership — usually within 48 hours of ordering.",
+    a: "Most S5 installations take under 2 hours. A Thatcham-accredited Travio engineer comes to you at home, work, or your dealership, usually within 48 hours of ordering.",
   },
   {
     q: "Can I transfer my tracker to a new vehicle?",
@@ -125,7 +125,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
           {q}
         </span>
         <ChevronDown
-          className={`h-5 w-5 text-[#FF6B1A] flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`h-5 w-5 text-av-accent flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
         />
       </button>
       <div
@@ -170,7 +170,7 @@ export function S5ProtectionPage() {
               className="text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight"
             >
               The ultimate protection for your{" "}
-              <span className="text-[#FF6B1A]">supercar.</span>
+              <span className="text-av-accent">supercar.</span>
             </h1>
             <p className="text-[#999999] leading-relaxed mb-10 max-w-lg">
               Category S5 is the highest Thatcham security certification available.
@@ -198,7 +198,7 @@ export function S5ProtectionPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feat) => (
               <div key={feat.title} className="glass-card p-8" data-reveal>
-                <feat.icon className="h-8 w-8 text-[#FF6B1A] mb-5" />
+                <feat.icon className="h-8 w-8 text-av-accent mb-5" />
                 <h3 className="text-xl mb-3">
                   {feat.title}
                 </h3>
@@ -229,8 +229,8 @@ export function S5ProtectionPage() {
                     <div className="text-[#999999] font-light">S7 Essential</div>
                   </th>
                   <th className="py-4 px-6 text-center">
-                    <div className="bg-[#FF6B1A] text-[#0B0F19] text-xs font-light py-1.5 px-4 rounded-full mb-2 inline-block">RECOMMENDED FOR SUPERCARS</div>
-                    <div className="text-[#FF6B1A] font-light">S5 Premium</div>
+                    <div className="bg-av-accent text-[#0B0F19] text-xs font-light py-1.5 px-4 rounded-full mb-2 inline-block">RECOMMENDED FOR SUPERCARS</div>
+                    <div className="text-av-accent font-light">S5 Premium</div>
                   </th>
                 </tr>
               </thead>
@@ -240,13 +240,13 @@ export function S5ProtectionPage() {
                     <td className="py-4 px-6 text-[#999999] text-sm">{row.feature}</td>
                     <td className="py-4 px-6 text-center">
                       {row.s7 ? (
-                        <Check className="h-5 w-5 text-[#FF6B1A] mx-auto" />
+                        <Check className="h-5 w-5 text-av-accent mx-auto" />
                       ) : (
                         <X className="h-5 w-5 text-[#262D3D] mx-auto" />
                       )}
                     </td>
                     <td className="py-4 px-6 text-center">
-                      <Check className="h-5 w-5 text-[#FF6B1A] mx-auto" />
+                      <Check className="h-5 w-5 text-av-accent mx-auto" />
                     </td>
                   </tr>
                 ))}
@@ -263,7 +263,7 @@ export function S5ProtectionPage() {
             <div data-reveal>
               <p className="overline mb-4">INSURANCE BENEFITS</p>
               <h2 className="text-4xl md:text-5xl mb-6">
-                S5 and your <span className="text-[#FF6B1A]">insurance</span>
+                S5 and your <span className="text-av-accent">insurance</span>
               </h2>
               <p className="text-[#999999] leading-relaxed">
                 Leading UK specialist insurers including Adrian Flux, Footman James, and Hagerty now require Thatcham S5 for vehicles valued over £50,000. Installing Travio S5 protection also typically reduces your annual premium by 15–25%.
@@ -276,7 +276,7 @@ export function S5ProtectionPage() {
                 { val: "94%", label: "Recovery rate with S5" },
               ].map((s) => (
                 <div key={s.val} className="bg-[#111625] border border-[#262D3D] rounded-2xl p-6 text-center">
-                  <div className="text-2xl md:text-3xl text-[#FF6B1A] mb-2">{s.val}</div>
+                  <div className="text-2xl md:text-3xl text-av-accent mb-2">{s.val}</div>
                   <div className="text-[#555555] text-xs">{s.label}</div>
                 </div>
               ))}
@@ -292,11 +292,11 @@ export function S5ProtectionPage() {
             <p className="overline mb-4">TRANSPARENT PRICING</p>
             <h2 className="text-4xl">S5 Premium Protection</h2>
           </div>
-          <div className="bg-[#0B0F19] border-2 border-[#FF6B1A] rounded-2xl p-10" data-reveal>
+          <div className="bg-[#0B0F19] border-2 border-av-accent rounded-2xl p-10" data-reveal>
             <div className="flex flex-col md:flex-row md:items-end gap-4 mb-8 pb-8 border-b border-[#262D3D]">
               <div>
                 <div className="text-[#555555] text-sm mb-1">One-off hardware cost</div>
-                <div className="text-5xl text-[#FF6B1A]">£349</div>
+                <div className="text-5xl text-av-accent">£349</div>
                 <div className="text-[#555555] text-sm">inc. VAT & installation</div>
               </div>
               <div className="md:ml-8">
@@ -314,7 +314,7 @@ export function S5ProtectionPage() {
                 "Police-integrated recovery (94% success)",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-[#FF6B1A] flex-shrink-0 mt-0.5" />
+                  <Check className="h-5 w-5 text-av-accent flex-shrink-0 mt-0.5" />
                   <span className="text-[#999999]">{item}</span>
                 </li>
               ))}

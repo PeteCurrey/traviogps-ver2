@@ -11,7 +11,7 @@ const features = [
   { icon: Route, title: "Multi-Drop Routing", description: "Automatically sequence stops for the fastest route across dozens of daily deliveries." },
   { icon: Clock, title: "Live Customer ETAs", description: "Send automated ETA notifications so customers know exactly when to expect their delivery." },
   { icon: Package, title: "Proof of Delivery", description: "Capture photos, signatures, and notes at every stop for complete delivery confirmation." },
-  { icon: Smartphone, title: "Driver App", description: "Turn-by-turn navigation, stop lists, and delivery instructions — all on the driver's phone." },
+  { icon: Smartphone, title: "Driver App", description: "Turn-by-turn navigation, stop lists, and delivery instructions, all on the driver's phone." },
   { icon: MapPin, title: "Real-Time Tracking", description: "See every delivery van on a live map. Reassign stops on the fly when plans change." },
   { icon: Bell, title: "Failed Delivery Alerts", description: "Instant notifications when a delivery can't be completed, with reason codes and photos." },
   { icon: BarChart3, title: "Delivery Analytics", description: "Track success rates, average delivery times, and driver performance across your fleet." },
@@ -30,7 +30,7 @@ const faqJsonLd = {
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "How does multi-drop route optimisation work?", "acceptedAnswer": { "@type": "Answer", "text": "Upload your daily delivery list and Travio automatically sequences the stops into the fastest route, factoring in traffic, time windows, and vehicle capacity." } },
-    { "@type": "Question", "name": "Can customers track their delivery in real time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — customers receive an automated SMS or email with a live tracking link showing the driver's location and estimated arrival time, updated in real time." } },
+    { "@type": "Question", "name": "Can customers track their delivery in real time?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Customers receive an automated SMS or email with a live tracking link showing the driver's location and estimated arrival time, updated in real time." } },
     { "@type": "Question", "name": "What counts as proof of delivery?", "acceptedAnswer": { "@type": "Answer", "text": "Drivers capture a digital signature, photo of the parcel at the door, and timestamped GPS location. All evidence is stored against the delivery record for dispute resolution." } },
     { "@type": "Question", "name": "Does the driver app work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The driver app caches the route and delivery details so drivers can continue working in areas with poor signal. Data syncs automatically when connectivity is restored." } },
     { "@type": "Question", "name": "Can I integrate Travio with my existing systems?", "acceptedAnswer": { "@type": "Answer", "text": "Travio integrates with popular order management and e-commerce platforms via API. We also offer CSV import for quick daily upload of delivery manifests." } },

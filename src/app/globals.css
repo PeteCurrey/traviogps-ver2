@@ -6,7 +6,7 @@
 
 /* =============================================
    Travio B2C Premium Design System
-   Dark luxury palette — supercars, motorhomes,
+   Fleet palette: deep navy canvas, ivory type,
    motorcycles, luxury SUVs
    ============================================= */
 
@@ -108,7 +108,7 @@
   body {
     background-color: #0B0F19;
     color: #F5F5F5;
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-work), system-ui, -apple-system, sans-serif;
     font-weight: 300;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -136,16 +136,16 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #FF6B1A;
+    background: var(--av-accent);
   }
 }
 
 @layer components {
   /* Button styles */
   .btn-gold {
-    background-color: #FF6B1A;
+    background-color: var(--av-accent);
     color: #0B0F19;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-work), system-ui, sans-serif;
     font-weight: 300;
     border-radius: 9999px;
     padding: 0.75rem 2rem;
@@ -159,14 +159,14 @@
     letter-spacing: 0.01em;
   }
   .btn-gold:hover {
-    background-color: #FF8533;
+    background-color: var(--av-accent-hover);
     transform: scale(1.02);
   }
 
   .btn-ghost {
     background-color: transparent;
     color: #F5F5F5;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-work), system-ui, sans-serif;
     font-weight: 300;
     border-radius: 9999px;
     padding: 0.75rem 2rem;
@@ -179,19 +179,19 @@
     font-size: 0.9rem;
   }
   .btn-ghost:hover {
-    border-color: #FF6B1A;
-    color: #FF6B1A;
+    border-color: var(--av-accent);
+    color: var(--av-accent);
     transform: scale(1.02);
   }
 
   /* Overline label */
   .overline {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-work), system-ui, sans-serif;
     font-size: 0.75rem;
     font-weight: 300;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #FF6B1A;
+    color: var(--av-accent);
   }
 
   /* Section spacing */
@@ -219,14 +219,14 @@
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-work), system-ui, sans-serif;
     color: #999999;
     margin-bottom: 0.75rem;
   }
 
   .gold-tick-list li::before {
     content: '✓';
-    color: #FF6B1A;
+    color: var(--av-accent);
     font-weight: 300;
     flex-shrink: 0;
     margin-top: 0.05rem;
@@ -241,7 +241,7 @@
   }
 
   .glass-card:hover {
-    border-color: #FF6B1A;
+    border-color: var(--av-accent);
     transform: translateY(-4px);
   }
 
@@ -275,14 +275,14 @@
     border-radius: 0.5rem;
     color: #F5F5F5;
     padding: 0.75rem 1rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-work), system-ui, sans-serif;
     width: 100%;
     transition: border-color 200ms ease-out;
     outline: none;
   }
 
   .input-gold:focus {
-    border-color: #FF6B1A;
+    border-color: var(--av-accent);
   }
 
   .input-gold::placeholder {
@@ -389,12 +389,12 @@
   }
 
   /* Text colour utilities */
-  .text-gold { color: #FF6B1A; }
-  .text-gold-hover:hover { color: #FF8533; }
-  .bg-gold { background-color: #FF6B1A; }
+  .text-gold { color: var(--av-accent); }
+  .text-gold-hover:hover { color: var(--av-accent-hover); }
+  .bg-gold { background-color: var(--av-accent); }
   .bg-surface { background-color: #111625; }
   .bg-surface-raised { background-color: #1E2533; }
-  .border-gold { border-color: #FF6B1A; }
+  .border-gold { border-color: var(--av-accent); }
   .border-travio { border-color: #262D3D; }
 }
 

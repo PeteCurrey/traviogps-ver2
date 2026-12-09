@@ -50,10 +50,10 @@ export function S7ProtectionPage() {
           <p className="overline mb-5">THATCHAM CATEGORY S7</p>
           <h1 className="text-5xl md:text-6xl mb-6 max-w-2xl leading-tight">
             Essential protection.
-            <span className="text-[#FF6B1A] block">Total peace of mind.</span>
+            <span className="text-av-accent block">Total peace of mind.</span>
           </h1>
           <p className="text-[#999999] max-w-xl leading-relaxed mb-10">
-            Thatcham S7 is our entry-level tier — insurance-approved GPS tracking with 24/7 monitoring.
+            Thatcham S7 is our entry-level tier: insurance-approved GPS tracking with 24/7 monitoring.
             Perfect for cars, motorcycles, caravans, and classic vehicles.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
@@ -73,8 +73,8 @@ export function S7ProtectionPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feat) => (
               <div key={feat.title} className="glass-card p-8 text-center" data-reveal>
-                <div className="w-14 h-14 rounded-full bg-[#1E2533] border border-[#FF6B1A]/30 flex items-center justify-center mx-auto mb-5">
-                  <feat.icon className="h-6 w-6 text-[#FF6B1A]" />
+                <div className="w-14 h-14 rounded-full bg-[#1E2533] border border-av-accent/30 flex items-center justify-center mx-auto mb-5">
+                  <feat.icon className="h-6 w-6 text-av-accent" />
                 </div>
                 <h3 className="text-xl mb-3">{feat.title}</h3>
                 <p className="text-[#555555] text-sm">{feat.desc}</p>
@@ -95,7 +95,7 @@ export function S7ProtectionPage() {
             <div className="flex flex-col md:flex-row md:items-end gap-4 mb-8 pb-8 border-b border-[#262D3D]">
               <div>
                 <div className="text-[#555555] text-sm mb-1">One-off hardware cost</div>
-                <div className="text-5xl text-[#FF6B1A]">£199</div>
+                <div className="text-5xl text-av-accent">£199</div>
                 <div className="text-[#555555] text-sm">inc. VAT & installation</div>
               </div>
               <div className="md:ml-8">
@@ -107,7 +107,7 @@ export function S7ProtectionPage() {
             <ul className="space-y-4 mb-10">
               {["Real-time GPS tracking","24/7 Secure Control Centre","Geofencing & motion alerts","Trip history & app access","UK-wide engineer installation"].map((item) => (
                 <li key={item} className="flex items-center gap-3">
-                  <span className="text-[#FF6B1A] text-lg">✓</span>
+                  <span className="text-av-accent text-lg">✓</span>
                   <span className="text-[#999999]">{item}</span>
                 </li>
               ))}
@@ -120,7 +120,7 @@ export function S7ProtectionPage() {
       {/* Upgrade prompt */}
       <section className="section-padding bg-[#0B0F19]">
         <div className="container-premium max-w-2xl text-center">
-          <div className="bg-[#111625] border border-[#FF6B1A]/30 rounded-2xl p-10">
+          <div className="bg-[#111625] border border-av-accent/30 rounded-2xl p-10">
             <p className="overline mb-4">UPGRADE</p>
             <h2 className="text-3xl mb-4">
               Is your vehicle worth over £50,000?

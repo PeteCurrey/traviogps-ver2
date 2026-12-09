@@ -57,7 +57,7 @@ export function BlogPage() {
         <div className="container-premium text-center">
           <p className="overline mb-4">TRAVIO JOURNAL</p>
           <h1 className="text-5xl md:text-6xl mb-6">
-            Security <span className="text-[#FF6B1A]">Insights.</span>
+            Security <span className="text-av-accent">Insights.</span>
           </h1>
           <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg">
             The latest news, tips, and insights on vehicle security, Thatcham categories, and protecting your most valuable assets.
@@ -69,19 +69,19 @@ export function BlogPage() {
         <div className="container-premium">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post, i) => (
-              <article key={i} className="bg-[#0B0F19] rounded-2xl overflow-hidden border border-[#262D3D] hover:border-[#FF6B1A] transition-colors group cursor-pointer flex flex-col" data-reveal>
+              <article key={i} className="bg-[#0B0F19] rounded-2xl overflow-hidden border border-[#262D3D] hover:border-av-accent transition-colors group cursor-pointer flex flex-col" data-reveal>
                 <div className="h-48 relative overflow-hidden">
                   <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${post.image})` }} />
                   <div className="absolute inset-0 bg-black/20" />
-                  <div className="absolute top-4 left-4 bg-[#0B0F19]/80 backdrop-blur text-[#FF6B1A] text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-light">
+                  <div className="absolute top-4 left-4 bg-[#0B0F19]/80 backdrop-blur text-av-accent text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-light">
                     {post.category}
                   </div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <div className="text-[#555555] text-xs mb-3">{post.date}</div>
-                  <h2 className="text-xl mb-3 text-[#F5F5F5] group-hover:text-[#FF6B1A] transition-colors">{post.title}</h2>
+                  <h2 className="text-xl mb-3 text-[#F5F5F5] group-hover:text-av-accent transition-colors">{post.title}</h2>
                   <p className="text-[#999999] text-sm leading-relaxed mb-6 flex-1">{post.excerpt}</p>
-                  <div className="flex items-center text-[#FF6B1A] text-sm font-light">
+                  <div className="flex items-center text-av-accent text-sm font-light">
                     Read Article <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>

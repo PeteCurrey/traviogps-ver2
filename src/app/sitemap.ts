@@ -31,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1 : 0.8,
   }));
 
-  // Store catalogue. Only published when the catalogue came from the database —
+  // Store catalogue. Only published when the catalogue came from the database,
   // the bundled seed catalogue is a rendering fallback, not live inventory, so
   // its URLs must never reach a search engine.
   const catalog = await fetchCatalog().catch(() => null);

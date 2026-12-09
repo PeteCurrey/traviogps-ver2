@@ -15,7 +15,7 @@ export default function SupercarsPage() {
       h1Line1="Your supercar"
       h1Line2="deserves the"
       h1Gold="best defence."
-      heroCopy="High-performance vehicles are the number one target for organised theft gangs. In 2025, over 90,000 vehicles were stolen in the UK — and supercars are disproportionately targeted for export. Thatcham S5 protection isn't optional. It's essential."
+      heroCopy="High-performance vehicles are the number one target for organised theft gangs. In 2025, over 90,000 vehicles were stolen in the UK, and supercars are disproportionately targeted for export. Thatcham S5 protection isn't optional. It's essential."
       threats={[
         {
           title: "Relay Theft",
@@ -33,7 +33,7 @@ export default function SupercarsPage() {
       faqs={[
         {
           q: "Does my insurer require Thatcham S5 for my car?",
-          a: "Most specialist insurers including Adrian Flux, Footman James, and Hagerty require Thatcham S5 for vehicles valued over £50,000. Check with your insurer — we can provide your certificate immediately after installation.",
+          a: "Most specialist insurers including Adrian Flux, Footman James, and Hagerty require Thatcham S5 for vehicles valued over £50,000. Check with your insurer. We can provide your certificate immediately after installation.",
         },
         {
           q: "Can a tracker stop relay theft?",
@@ -45,7 +45,7 @@ export default function SupercarsPage() {
         },
         {
           q: "How is Travio different from the tracker built into my car?",
-          a: "Manufacturer trackers are known to thieves and are the first thing disabled. Travio is a professionally hidden, independently powered device — unknown to thieves, monitored 24/7 by our Secure Control Centre.",
+          a: "Manufacturer trackers are known to thieves and are the first thing disabled. Travio is a professionally hidden, independently powered device, unknown to thieves, monitored 24/7 by our Secure Control Centre.",
         },
       ]}
     />

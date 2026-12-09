@@ -28,7 +28,7 @@ const COPY: Record<string, React.ReactNode> = {
       <div className="hero-cta mt-9 flex flex-wrap items-center gap-5">
         <Link
           href="/get-quote"
-          className="inline-flex items-center rounded-[2px] bg-av-accent px-7 py-3.5 text-[0.95rem] font-light text-av-abyss transition-colors duration-200 hover:bg-[#FF8533] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-av-accent"
+          className="inline-flex items-center rounded-[2px] bg-av-accent px-7 py-3.5 text-[0.95rem] font-light text-av-abyss transition-colors duration-200 hover:bg-av-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-av-accent"
         >
           Get a quote
         </Link>

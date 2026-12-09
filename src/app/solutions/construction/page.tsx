@@ -9,13 +9,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const features = [
   { icon: MapPin, title: "Site-to-Site Tracking", description: "Monitor vehicle movements between construction sites. Know which assets are where at all times." },
-  { icon: HardHat, title: "Plant & Asset Tracking", description: "Track high-value plant equipment, generators, and tools — even when they're off-road." },
+  { icon: HardHat, title: "Plant & Asset Tracking", description: "Track high-value plant equipment, generators, and tools, even when they are off-road." },
   { icon: Shield, title: "Theft Prevention", description: "Instant alerts when equipment moves outside designated sites or during out-of-hours periods." },
   { icon: Clock, title: "Timesheet Automation", description: "Automatically log arrival and departure times at sites for accurate payroll and billing." },
   { icon: FileCheck, title: "Digital Vehicle Checks", description: "Drivers complete daily walk-around checks on their phone with photo evidence for compliance." },
   { icon: Fuel, title: "Fuel Monitoring", description: "Track fuel usage across your fleet of tippers, vans, and plant to control spiralling costs." },
   { icon: Users, title: "Subcontractor Visibility", description: "See where subcontractor vehicles are and verify time on site without relying on self-reporting." },
-  { icon: BarChart3, title: "Utilisation Reports", description: "Understand which vehicles and equipment are being used — and which are sitting idle costing money." },
+  { icon: BarChart3, title: "Utilisation Reports", description: "Understand which vehicles and equipment are being used, and which are sitting idle costing money." },
 ];
 
 const benefits = [
@@ -29,10 +29,10 @@ const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Can you track plant equipment that doesn't have a battery?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — we offer battery-powered GPS trackers with up to 5 years of battery life, perfect for unpowered assets like generators, containers, and tool trailers." } },
+    { "@type": "Question", "name": "Can you track plant equipment that doesn't have a battery?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We offer battery-powered GPS trackers with up to 5 years of battery life, perfect for unpowered assets like generators, containers, and tool trailers." } },
     { "@type": "Question", "name": "How does out-of-hours theft alerting work?", "acceptedAnswer": { "@type": "Answer", "text": "You set geofences around your sites and define working hours. If any tracked asset moves outside those boundaries or times, you receive an instant push notification and email alert." } },
     { "@type": "Question", "name": "Can subcontractor vehicles be tracked too?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. You can add subcontractor vehicles to your account with their own tracking devices, giving you verified time-on-site data without relying on self-reporting." } },
-    { "@type": "Question", "name": "How long does installation take?", "acceptedAnswer": { "@type": "Answer", "text": "Most vehicle trackers are installed in under 30 minutes. For plant equipment, our battery-powered devices are simply attached with heavy-duty magnets or bolts — no wiring needed." } },
+    { "@type": "Question", "name": "How long does installation take?", "acceptedAnswer": { "@type": "Answer", "text": "Most vehicle trackers are installed in under 30 minutes. For plant equipment, our battery-powered devices are simply attached with heavy-duty magnets or bolts, with no wiring needed." } },
     { "@type": "Question", "name": "Do you offer contracts or is it pay monthly?", "acceptedAnswer": { "@type": "Answer", "text": "We offer flexible monthly rolling plans with no long-term contracts. You can scale up or down as your fleet changes across projects." } },
   ]
 };

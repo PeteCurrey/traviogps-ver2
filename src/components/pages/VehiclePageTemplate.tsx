@@ -70,7 +70,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
           {q}
         </span>
         <ChevronDown
-          className={`h-5 w-5 text-[#FF6B1A] flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`h-5 w-5 text-av-accent flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
         />
       </button>
       <div
@@ -120,7 +120,7 @@ export function VehiclePageTemplate({
             <br />
             {h1Line2}
             <br />
-            <span className="text-[#FF6B1A]">{h1Gold}</span>
+            <span className="text-av-accent">{h1Gold}</span>
           </h1>
           <p
             className="text-[#999999] max-w-xl leading-relaxed mb-10"
@@ -180,7 +180,7 @@ export function VehiclePageTemplate({
       {uniqueFeature && (
         <section className="py-16 bg-[#111625]">
           <div className="container-premium">
-            <div className="bg-[#0B0F19] border border-[#FF6B1A]/30 rounded-2xl p-10 max-w-2xl mx-auto text-center">
+            <div className="bg-[#0B0F19] border border-av-accent/30 rounded-2xl p-10 max-w-2xl mx-auto text-center">
               <p className="overline mb-4">UNIQUE FEATURE</p>
               <h3
                 className="text-2xl mb-4"
@@ -233,7 +233,7 @@ export function VehiclePageTemplate({
                   "App control",
                 ].map((f) => (
                   <li key={f} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-[#FF6B1A]" />
+                    <Check className="h-4 w-4 text-av-accent" />
                     <span
                       className="text-[#999999] text-sm"
                     >
@@ -249,15 +249,15 @@ export function VehiclePageTemplate({
 
             {/* S5 recommended */}
             <div
-              className="bg-[#0B0F19] border-2 border-[#FF6B1A] rounded-2xl p-8 relative"
+              className="bg-[#0B0F19] border-2 border-av-accent rounded-2xl p-8 relative"
               data-reveal
             >
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FF6B1A] text-[#0B0F19] text-xs font-light py-1 px-4 rounded-full whitespace-nowrap">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-av-accent text-[#0B0F19] text-xs font-light py-1 px-4 rounded-full whitespace-nowrap">
                 RECOMMENDED
               </div>
               <p className="overline mb-3">S5 PREMIUM</p>
               <div
-                className="text-3xl text-[#FF6B1A] mb-1"
+                className="text-3xl text-av-accent mb-1"
               >
                 £349
               </div>
@@ -275,7 +275,7 @@ export function VehiclePageTemplate({
                   "Anti-jamming protection",
                 ].map((f) => (
                   <li key={f} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-[#FF6B1A]" />
+                    <Check className="h-4 w-4 text-av-accent" />
                     <span
                       className="text-[#F5F5F5] text-sm"
                     >

@@ -98,7 +98,7 @@ function NavItem({ link, closeAll }: { link: NavLink; closeAll: () => void }) {
                 className="block px-5 py-3 hover:bg-[#1E2533] transition-colors duration-150 group"
                 onClick={() => { setOpen(false); closeAll(); }}
               >
-                <div className="text-sm font-light text-[#F5F5F5] group-hover:text-[#FF6B1A] transition-colors">
+                <div className="text-sm font-light text-[#F5F5F5] group-hover:text-av-accent transition-colors">
                   {item.label}
                 </div>
                 {item.desc && (
@@ -229,7 +229,7 @@ export function Navigation() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="block py-2.5 text-[#F5F5F5] hover:text-[#FF6B1A] transition-colors"
+                  className="block py-2.5 text-[#F5F5F5] hover:text-av-accent transition-colors"
                   onClick={closeAll}
                 >
                   {link.label}
@@ -241,7 +241,7 @@ export function Navigation() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="block py-2.5 text-[#F5F5F5] hover:text-[#FF6B1A] transition-colors"
+                  className="block py-2.5 text-[#F5F5F5] hover:text-av-accent transition-colors"
                   onClick={closeAll}
                 >
                   {item.label}

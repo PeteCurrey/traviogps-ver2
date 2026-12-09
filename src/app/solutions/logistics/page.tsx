@@ -12,7 +12,7 @@ const features = [
   { icon: MapPin, title: "Live Fleet Map", description: "See every vehicle in real time. Drag and drop jobs to the nearest driver instantly." },
   { icon: Clock, title: "ETA Accuracy", description: "Give customers precise arrival times based on real-time location and traffic data." },
   { icon: Bell, title: "Proof of Delivery", description: "Capture digital signatures, photos, and timestamps for every drop-off." },
-  { icon: Truck, title: "Trailer Tracking", description: "Track trailers and containers independently — know where every asset is, hitched or unhitched." },
+  { icon: Truck, title: "Trailer Tracking", description: "Track trailers and containers independently, so you know where every asset is, hitched or unhitched." },
   { icon: Fuel, title: "Fuel Analytics", description: "Monitor consumption by vehicle, route, and driver to identify and eliminate waste." },
   { icon: FileCheck, title: "Compliance Management", description: "Digital tachograph downloads, driver hours monitoring, and vehicle check records." },
   { icon: BarChart3, title: "Performance Dashboards", description: "Fleet utilisation, on-time delivery rates, and cost-per-mile analytics at a glance." },
@@ -29,7 +29,7 @@ const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Can you track trailers separately from the cab?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — each trailer has its own GPS device so you always know where it is, whether hitched to a cab or parked at a depot. You can see cab and trailer pairings on the live map." } },
+    { "@type": "Question", "name": "Can you track trailers separately from the cab?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each trailer has its own GPS device so you always know where it is, whether hitched to a cab or parked at a depot. You can see cab and trailer pairings on the live map." } },
     { "@type": "Question", "name": "How does Travio help with driver hours compliance?", "acceptedAnswer": { "@type": "Answer", "text": "Travio automatically downloads digital tachograph data and alerts you when drivers are approaching their limits, helping you stay compliant with UK and EU driving regulations." } },
     { "@type": "Question", "name": "What fuel savings can I realistically expect?", "acceptedAnswer": { "@type": "Answer", "text": "Most logistics customers see 10–15% fuel savings through route optimisation, reduced idling alerts, and driver behaviour coaching. For a 20-vehicle fleet, that typically translates to over £1,000 per month." } },
     { "@type": "Question", "name": "Does Travio integrate with our TMS?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Travio offers API integrations with popular transport management systems, allowing you to sync jobs, routes, and delivery confirmations without double-handling data." } },
@@ -56,7 +56,7 @@ export default function LogisticsPage() {
                 Smarter Logistics, <span className="text-accent">Lower Costs</span>
               </h1>
               <p className="text-muted-foreground text-lg mb-8 max-w-xl leading-relaxed">
-                Optimise routes, track deliveries in real time, and give your customers accurate ETAs — all from one platform.
+                Optimise routes, track deliveries in real time, and give your customers accurate ETAs, all from one platform.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-light">
