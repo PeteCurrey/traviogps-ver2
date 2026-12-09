@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="container-premium relative z-10">
           <Link 
             href="/blog" 
-            className="inline-flex items-center text-sm font-bold text-accent mb-8 hover:gap-2 transition-all group"
+            className="inline-flex items-center text-sm font-light text-accent mb-8 hover:gap-2 transition-all group"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Insights
@@ -98,22 +98,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="max-w-4xl">
             <div className="flex flex-wrap items-center gap-4 mb-6">
               {post.category && (
-                <span className="px-3 py-1 bg-accent/10 border border-accent/20 rounded-full text-[10px] font-bold text-accent uppercase tracking-widest">
+                <span className="px-3 py-1 bg-accent/10 border border-accent/20 rounded-full text-[10px] font-light text-accent uppercase tracking-widest">
                   {post.category}
                 </span>
               )}
-              <div className="flex items-center gap-2 text-sm text-muted-foreground font-medium">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground font-light">
                 <Calendar className="h-4 w-4" />
                 {formatDate(post.published_at || post.created_at)}
               </div>
             </div>
             
-            <h1 className="font-serif text-display-3 md:text-display-2 text-foreground mb-8 leading-[1.1]" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+            <h1 className="font-serif text-display-3 md:text-display-2 text-foreground mb-8 leading-[1.1]">
               {post.title}
             </h1>
             
             {post.excerpt && (
-              <p className="text-xl text-muted-foreground leading-relaxed font-medium">
+              <p className="text-xl text-muted-foreground leading-relaxed font-light">
                 {post.excerpt}
               </p>
             )}
@@ -140,7 +140,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             {/* Share Sidebar */}
             <aside className="lg:col-span-1 hidden lg:block sticky top-32 h-fit">
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-6 vertical-text rotate-180">Distribute</p>
+              <p className="text-[10px] font-light text-muted-foreground uppercase tracking-widest mb-6 vertical-text rotate-180">Distribute</p>
               <div className="flex flex-col gap-4">
                 <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent/10 hover:text-accent">
                   <Facebook className="h-5 w-5" />
@@ -170,7 +170,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <div className="mt-16 pt-8 border-t border-border">
                   <div className="flex flex-wrap gap-2">
                     {post.tags.map(tag => (
-                      <span key={tag} className="px-3 py-1 bg-secondary rounded-lg text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                      <span key={tag} className="px-3 py-1 bg-secondary rounded-lg text-xs font-light text-muted-foreground uppercase tracking-wider">
                         #{tag}
                       </span>
                     ))}
@@ -186,24 +186,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
                   <User className="h-8 w-8 text-accent" />
                 </div>
-                <h4 className="font-bold text-lg mb-2">Travio Intelligence</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-medium">
+                <h4 className="font-light text-lg mb-2">Travio Intelligence</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
                   Authoritative analysis from the global fleet management and tracking experts at Travio.
                 </p>
-                <Button variant="outline" className="w-full font-bold rounded-xl" asChild>
+                <Button variant="outline" className="w-full font-light rounded-xl" asChild>
                   <Link href="/about">About Travio</Link>
                 </Button>
               </div>
 
               {/* Newsletter Small */}
               <div className="p-8 bg-accent text-accent-foreground rounded-2xl shadow-glow">
-                <h4 className="font-bold text-lg mb-4">Stay Synchronized</h4>
-                <p className="text-sm opacity-90 leading-relaxed mb-6 font-medium">
+                <h4 className="font-light text-lg mb-4">Stay Synchronized</h4>
+                <p className="text-sm opacity-90 leading-relaxed mb-6 font-light">
                   Receive high-frequency analytical updates directly in your inbox.
                 </p>
                 <div className="space-y-3">
                   <Input placeholder="Email Address" className="bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:ring-white h-12" />
-                  <Button className="w-full bg-white text-accent hover:bg-white/90 font-bold h-12 rounded-xl">Subscribe</Button>
+                  <Button className="w-full bg-white text-accent hover:bg-white/90 font-light h-12 rounded-xl">Subscribe</Button>
                 </div>
               </div>
             </aside>
@@ -217,10 +217,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="container-premium">
             <div className="flex items-end justify-between mb-12">
               <div>
-                <p className="text-sm font-bold text-accent uppercase tracking-widest mb-4">Continue Reading</p>
-                <h2 className="text-3xl font-bold font-serif">Related <span className="italic-accent">Narratives</span></h2>
+                <p className="text-sm font-light text-accent uppercase tracking-widest mb-4">Continue Reading</p>
+                <h2 className="text-3xl font-light font-serif">Related <span className="italic-accent">Narratives</span></h2>
               </div>
-              <Button variant="link" className="text-accent font-bold" asChild>
+              <Button variant="link" className="text-accent font-light" asChild>
                 <Link href="/blog" className="flex items-center">
                   View All Insights
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -246,17 +246,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       )}
                     </div>
                     <div className="p-6 flex-1 flex flex-col">
-                      <div className="flex items-center gap-3 text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-4">
+                      <div className="flex items-center gap-3 text-[10px] font-light text-muted-foreground uppercase tracking-widest mb-4">
                         <Calendar className="h-3 w-3" />
                         {formatDate(rPost.published_at || rPost.created_at)}
                       </div>
-                      <h3 className="font-bold text-xl mb-3 group-hover:text-accent transition-colors line-clamp-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                      <h3 className="font-light text-xl mb-3 group-hover:text-accent transition-colors line-clamp-2">
                         {rPost.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground line-clamp-3 mb-6 font-medium">
+                      <p className="text-sm text-muted-foreground line-clamp-3 mb-6 font-light">
                         {rPost.excerpt}
                       </p>
-                      <div className="mt-auto flex items-center text-xs font-bold text-accent uppercase tracking-widest group-hover:gap-2 transition-all">
+                      <div className="mt-auto flex items-center text-xs font-light text-accent uppercase tracking-widest group-hover:gap-2 transition-all">
                         Read Entry
                         <ArrowRight className="ml-2 h-3 w-3" />
                       </div>

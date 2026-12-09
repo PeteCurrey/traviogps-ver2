@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,6 +16,13 @@ import {
   Menu,
   ChevronDown,
   Search,
+  ShoppingBag,
+  Package,
+  Boxes,
+  FolderTree,
+  Receipt,
+  Ticket,
+  SlidersHorizontal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -35,6 +42,20 @@ const navItems = [
       { label: "Testimonials", href: "/admin/testimonials", icon: Star },
     ],
   },
+  {
+    label: "Store",
+    icon: ShoppingBag,
+    children: [
+      { label: "Overview", href: "/admin/store", icon: ShoppingBag },
+      { label: "Products", href: "/admin/store/products", icon: Package },
+      { label: "Orders", href: "/admin/store/orders", icon: Receipt },
+      { label: "Inventory", href: "/admin/store/inventory", icon: Boxes },
+      { label: "Categories", href: "/admin/store/categories", icon: FolderTree },
+      { label: "Discount Codes", href: "/admin/store/discounts", icon: Ticket },
+      { label: "Product Reviews", href: "/admin/store/reviews", icon: Star },
+      { label: "Store Settings", href: "/admin/store/settings", icon: SlidersHorizontal },
+    ],
+  },
   { label: "SEO & Marketing", href: "/admin/marketing", icon: Search },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
@@ -45,6 +66,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  // Open the group that contains the page you are on, so deep links to e.g.
+  // /admin/store/products do not look like they sit outside the nav.
+  useEffect(() => {
+    const group = navItems.find((item) =>
+      item.children?.some((child) => pathname.startsWith(child.href))
+    );
+    if (group) setOpenDropdown(group.label);
+  }, [pathname]);
 
   if (isLoading) {
     return (
@@ -65,7 +95,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center max-w-md p-8">
-          <h1 className="text-2xl font-bold text-foreground mb-4" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Access Denied</h1>
+          <h1 className="text-2xl font-light text-foreground mb-4">Access Denied</h1>
           <p className="text-muted-foreground mb-6">
             You don't have permission to access the admin area.
           </p>
@@ -106,7 +136,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="p-6 border-b border-border">
             <Link href="/admin" className="flex items-center gap-3">
               <TravioLogo size="sm" />
-              <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Admin</span>
+              <span className="text-xs text-muted-foreground font-light uppercase tracking-wider">Admin</span>
             </Link>
           </div>
 
@@ -192,7 +222,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="p-4 border-t border-border">
             <div className="flex items-center gap-3 px-3 py-2 mb-2">
               <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
-                <span className="text-accent text-sm font-medium">
+                <span className="text-accent text-sm font-light">
                   {user.email?.[0].toUpperCase()}
                 </span>
               </div>

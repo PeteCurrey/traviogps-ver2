@@ -55,10 +55,10 @@ export function HowItWorksPage() {
       <section className="bg-[#0B0F19] pt-32 pb-16 md:pt-40 md:pb-24 border-b border-[#262D3D]">
         <div className="container-premium text-center">
           <p className="overline mb-4">THE PROCESS</p>
-          <h1 className="text-5xl md:text-6xl mb-6" style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>
+          <h1 className="text-5xl md:text-6xl mb-6">
             Simple. Seamless. <span className="text-[#FF6B1A]">Certain.</span>
           </h1>
-          <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg" style={{ fontFamily: "DM Sans, sans-serif" }}>
+          <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg">
             From ordering to 24/7 protection in under 48 hours. Here is how Travio secures your most valuable assets.
           </p>
         </div>
@@ -73,8 +73,8 @@ export function HowItWorksPage() {
                   <step.icon className="h-8 w-8 text-[#FF6B1A]" />
                 </div>
                 <div>
-                  <h3 className="text-2xl mb-4" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>{step.title}</h3>
-                  <p className="text-[#999999] leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>{step.desc}</p>
+                  <h3 className="text-2xl mb-4">{step.title}</h3>
+                  <p className="text-[#999999] leading-relaxed">{step.desc}</p>
                 </div>
               </div>
             ))}

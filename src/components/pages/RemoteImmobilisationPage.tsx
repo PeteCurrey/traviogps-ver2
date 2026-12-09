@@ -77,12 +77,11 @@ export function RemoteImmobilisationPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/80 to-[#0B0F19]/40" />
         <div className="relative z-10 container-premium py-32">
           <p className="overline mb-5">REMOTE IMMOBILISATION</p>
-          <h1 className="text-5xl md:text-6xl mb-6 max-w-2xl leading-tight"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>
+          <h1 className="text-5xl md:text-6xl mb-6 max-w-2xl leading-tight">
             Stop your vehicle.
             <span className="text-[#FF6B1A] block">From anywhere.</span>
           </h1>
-          <p className="text-[#999999] max-w-xl leading-relaxed mb-10" style={{ fontFamily: "DM Sans, sans-serif" }}>
+          <p className="text-[#999999] max-w-xl leading-relaxed mb-10">
             Remote immobilisation lets you disable your engine via the Travio app — whether you&apos;re in the next room or on another continent.
           </p>
           <Link href="/get-quote?plan=s5" className="btn-gold">Get S5 with Immobilisation</Link>
@@ -94,7 +93,7 @@ export function RemoteImmobilisationPage() {
         <div className="container-premium">
           <div className="text-center mb-14" data-reveal>
             <p className="overline mb-4">HOW IT WORKS</p>
-            <h2 className="text-4xl" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Three steps to safety</h2>
+            <h2 className="text-4xl">Three steps to safety</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             <div className="hidden md:block absolute top-16 left-[16.5%] right-[16.5%] h-px border-t border-dashed border-[#FF6B1A]/30" />
@@ -102,15 +101,15 @@ export function RemoteImmobilisationPage() {
               <div key={step.num} className="text-center" data-reveal>
                 <div className="relative inline-flex items-center justify-center mb-6">
                   <span className="absolute text-[80px] leading-none select-none"
-                    style={{ fontFamily: "Syne, sans-serif", fontWeight: 800, color: "#FF6B1A", opacity: 0.08 }}>
+                    style={{ color: "#FF6B1A", opacity: 0.08 }}>
                     {step.num}
                   </span>
                   <div className="relative z-10 w-14 h-14 rounded-full bg-[#1E2533] border border-[#FF6B1A]/50 flex items-center justify-center">
                     <step.icon className="h-6 w-6 text-[#FF6B1A]" />
                   </div>
                 </div>
-                <h3 className="text-xl mb-3" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>{step.title}</h3>
-                <p className="text-[#555555] text-sm" style={{ fontFamily: "DM Sans, sans-serif" }}>{step.desc}</p>
+                <h3 className="text-xl mb-3">{step.title}</h3>
+                <p className="text-[#555555] text-sm">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -123,8 +122,8 @@ export function RemoteImmobilisationPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {featureCards.map((card) => (
               <div key={card.title} className="glass-card p-8" data-reveal>
-                <h3 className="text-xl mb-4" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>{card.title}</h3>
-                <p className="text-[#555555] leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>{card.desc}</p>
+                <h3 className="text-xl mb-4">{card.title}</h3>
+                <p className="text-[#555555] leading-relaxed">{card.desc}</p>
               </div>
             ))}
           </div>
@@ -136,10 +135,10 @@ export function RemoteImmobilisationPage() {
         <div className="container-premium max-w-2xl text-center">
           <div className="bg-[#111625] border border-[#FF6B1A]/30 rounded-2xl p-10">
             <p className="overline mb-4">AVAILABILITY</p>
-            <h2 className="text-3xl mb-4" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+            <h2 className="text-3xl mb-4">
               Included in S5. Available on S7.
             </h2>
-            <p className="text-[#999999] mb-8" style={{ fontFamily: "DM Sans, sans-serif" }}>
+            <p className="text-[#999999] mb-8">
               Remote immobilisation is included as standard in all Travio S5 packages, and available as an add-on for S7.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

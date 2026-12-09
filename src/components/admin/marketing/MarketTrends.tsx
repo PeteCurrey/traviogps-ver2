@@ -86,14 +86,14 @@ export function MarketTrends() {
     }
   });
 
-  // Fetch properties for stats
-  const { data: properties } = useQuery({
-    queryKey: ['properties-stats'],
+  // Fetch open enquiries for stats
+  const { data: enquiries } = useQuery({
+    queryKey: ['enquiry-stats'],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('properties')
-        .select('price, area, status, listing_type')
-        .eq('status', 'available');
+        .from('leads')
+        .select('vehicle_value, vehicle_type, status, lead_type')
+        .in('status', ['new', 'contacted', 'qualified']);
       if (error) throw error;
       return data || [];
     }
@@ -128,25 +128,27 @@ export function MarketTrends() {
     }
   });
 
-  // Calculate stats from real properties
-  const avgPrice = properties?.length 
-    ? Math.round(properties.reduce((sum, p) => sum + (p.price || 0), 0) / properties.length)
+  // Calculate stats from real enquiries
+  const valued = enquiries?.filter((e) => e.vehicle_value) || [];
+  const avgPrice = valued.length
+    ? Math.round(valued.reduce((sum, e) => sum + (e.vehicle_value || 0), 0) / valued.length)
     : 0;
-  
-  const activeListings = properties?.length || 0;
-  
-  const areaBreakdown = properties?.reduce((acc: Record<string, { count: number, totalPrice: number }>, p) => {
-    if (!acc[p.area]) {
-      acc[p.area] = { count: 0, totalPrice: 0 };
+
+  const openEnquiries = enquiries?.length || 0;
+
+  const areaBreakdown = enquiries?.reduce((acc: Record<string, { count: number, totalPrice: number }>, e) => {
+    const key = e.vehicle_type || "unspecified";
+    if (!acc[key]) {
+      acc[key] = { count: 0, totalPrice: 0 };
     }
-    acc[p.area].count++;
-    acc[p.area].totalPrice += p.price || 0;
+    acc[key].count++;
+    acc[key].totalPrice += e.vehicle_value || 0;
     return acc;
   }, {}) || {};
 
   const areaData = Object.entries(areaBreakdown).map(([area, data]) => ({
-    area,
-    avgPrice: Math.round(data.totalPrice / data.count),
+    area: area.replace("-", " "),
+    avgPrice: data.count ? Math.round(data.totalPrice / data.count) : 0,
     count: data.count,
     demand: data.count > 5 ? "High" : data.count > 2 ? "Medium" : "Low"
   })).slice(0, 5);
@@ -160,7 +162,7 @@ export function MarketTrends() {
           data: { 
             areaData, 
             avgPrice,
-            activeListings,
+            openEnquiries,
             recentTrends: trends?.slice(0, 5)
           },
           context: `Analyze current fleet management and telematics market trends in the UK. 
@@ -190,7 +192,7 @@ export function MarketTrends() {
             <TrendingUp className="h-6 w-6 text-accent" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-foreground">Market Trends</h2>
+            <h2 className="text-xl font-light text-foreground">Market Trends</h2>
             <p className="text-muted-foreground">Monitor fleet industry trends and get AI insights</p>
           </div>
         </div>
@@ -198,14 +200,14 @@ export function MarketTrends() {
           <Select value={selectedArea} onValueChange={setSelectedArea}>
             <SelectTrigger className="w-[180px]">
               <MapPin className="h-4 w-4 mr-2" />
-              <SelectValue placeholder="All Areas" />
+              <SelectValue placeholder="All Segments" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Areas</SelectItem>
-              <SelectItem value="Peak District">Peak District</SelectItem>
-              <SelectItem value="Sheffield">Sheffield</SelectItem>
-              <SelectItem value="Chesterfield">Chesterfield</SelectItem>
-              <SelectItem value="Nottingham">Nottingham</SelectItem>
+              <SelectItem value="all">All Segments</SelectItem>
+              <SelectItem value="Supercars">Supercars</SelectItem>
+              <SelectItem value="Luxury SUVs">Luxury SUVs</SelectItem>
+              <SelectItem value="Motorhomes & Caravans">Motorhomes &amp; Caravans</SelectItem>
+              <SelectItem value="Motorcycles">Motorcycles</SelectItem>
             </SelectContent>
           </Select>
           
@@ -226,7 +228,7 @@ export function MarketTrends() {
                   <Input 
                     value={newTrend.title}
                     onChange={(e) => setNewTrend({ ...newTrend, title: e.target.value })}
-                    placeholder="e.g., Price increase in Peak District"
+                    placeholder="e.g., Rise in keyless theft of luxury SUVs"
                   />
                 </div>
                 <div className="space-y-2">
@@ -323,10 +325,10 @@ export function MarketTrends() {
                   Active
                 </Badge>
               </div>
-              <p className="text-2xl font-bold text-foreground">
+              <p className="text-2xl font-light text-foreground">
                 £{avgPrice > 0 ? avgPrice.toLocaleString() : '—'}
               </p>
-              <p className="text-sm text-muted-foreground">Avg. Market Index</p>
+              <p className="text-sm text-muted-foreground">Avg. Vehicle Value</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -338,8 +340,8 @@ export function MarketTrends() {
                 <BarChart3 className="h-8 w-8 text-accent/60" />
                 <Badge variant="outline">Live</Badge>
               </div>
-              <p className="text-2xl font-bold text-foreground">{activeListings}</p>
-              <p className="text-sm text-muted-foreground">Active Listings</p>
+              <p className="text-2xl font-light text-foreground">{openEnquiries}</p>
+              <p className="text-sm text-muted-foreground">Open Enquiries</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -351,7 +353,7 @@ export function MarketTrends() {
                 <Users className="h-8 w-8 text-accent/60" />
                 <Badge variant="secondary">Tracked</Badge>
               </div>
-              <p className="text-2xl font-bold text-foreground">{trends?.length || 0}</p>
+              <p className="text-2xl font-light text-foreground">{trends?.length || 0}</p>
               <p className="text-sm text-muted-foreground">Market Trends</p>
             </CardContent>
           </Card>
@@ -362,10 +364,10 @@ export function MarketTrends() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-2">
                 <MapPin className="h-8 w-8 text-accent/60" />
-                <Badge variant="outline">Areas</Badge>
+                <Badge variant="outline">Segments</Badge>
               </div>
-              <p className="text-2xl font-bold text-foreground">{Object.keys(areaBreakdown).length}</p>
-              <p className="text-sm text-muted-foreground">Coverage Areas</p>
+              <p className="text-2xl font-light text-foreground">{Object.keys(areaBreakdown).length}</p>
+              <p className="text-sm text-muted-foreground">Vehicle Segments</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -375,8 +377,8 @@ export function MarketTrends() {
       {areaData.length > 0 && (
         <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle>Area Breakdown</CardTitle>
-            <CardDescription>Market performance by segment</CardDescription>
+            <CardTitle>Vehicle Segment Breakdown</CardTitle>
+            <CardDescription>Enquiry volume and average vehicle value by segment</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -397,12 +399,12 @@ export function MarketTrends() {
                       {area.demand}
                     </Badge>
                   </div>
-                  <h4 className="font-semibold text-foreground">{area.area}</h4>
-                  <p className="text-lg font-bold text-accent">
+                  <h4 className="font-light text-foreground capitalize">{area.area}</h4>
+                  <p className="text-lg font-light text-accent">
                     £{(area.avgPrice / 1000).toFixed(0)}k
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {area.count} listing{area.count !== 1 ? 's' : ''}
+                    {area.count} enquir{area.count !== 1 ? 'ies' : 'y'}
                   </p>
                 </motion.div>
               ))}
@@ -425,7 +427,7 @@ export function MarketTrends() {
           ) : trends?.length === 0 ? (
             <div className="text-center py-8">
               <TrendingUp className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="font-semibold text-foreground mb-2">No Trends Recorded</h3>
+              <h3 className="font-light text-foreground mb-2">No Trends Recorded</h3>
               <p className="text-muted-foreground mb-4">
                 Start recording market trends to track changes over time
               </p>
@@ -447,7 +449,7 @@ export function MarketTrends() {
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-semibold text-foreground">{trend.title}</h4>
+                        <h4 className="font-light text-foreground">{trend.title}</h4>
                         <Badge 
                           variant={
                             trend.impact_level === 'high' ? 'destructive' : 
@@ -502,7 +504,7 @@ export function MarketTrends() {
               )}
               {aiInsights.keyInsights && (
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-foreground">Key Insights:</h4>
+                  <h4 className="font-light text-foreground">Key Insights:</h4>
                   <ul className="space-y-1">
                     {aiInsights.keyInsights.map((insight: string, i: number) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -515,7 +517,7 @@ export function MarketTrends() {
               )}
               {aiInsights.recommendations && (
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-foreground">Recommendations:</h4>
+                  <h4 className="font-light text-foreground">Recommendations:</h4>
                   <ul className="space-y-1">
                     {aiInsights.recommendations.map((rec: string, i: number) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -528,7 +530,7 @@ export function MarketTrends() {
               )}
               {aiInsights.actionItems && (
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-foreground">Action Items:</h4>
+                  <h4 className="font-light text-foreground">Action Items:</h4>
                   <ul className="space-y-1">
                     {aiInsights.actionItems.map((action: string, i: number) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">

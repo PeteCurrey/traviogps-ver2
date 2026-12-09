@@ -7,29 +7,23 @@ import { Menu, X, ChevronDown, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { TravioLogo } from "./TravioLogo";
 
-const protectionDropdown = [
-  { label: "Thatcham S5", desc: "Premium protection", href: "/products/s5-protection" },
-  { label: "Thatcham S7", desc: "Essential protection", href: "/products/s7-protection" },
-  { label: "Remote Immobilisation", desc: "Stop your vehicle anywhere", href: "/products/remote-immobilisation" },
-  { label: "24/7 Monitoring", desc: "Always watching", href: "/app" },
-];
-
-const vehiclesDropdown = [
-  { label: "Supercars & Sports Cars", href: "/vehicles/supercars" },
-  { label: "Luxury SUVs", href: "/vehicles/luxury-suvs" },
-  { label: "Motorhomes & Caravans", href: "/vehicles/motorhomes-caravans" },
-  { label: "Motorcycles", href: "/vehicles/motorcycles" },
+const solutionsDropdown = [
+  { label: "Construction", desc: "Plant, vehicles and equipment", href: "/solutions/construction" },
+  { label: "Logistics & Distribution", desc: "Routes, fuel and ETAs", href: "/solutions/logistics" },
+  { label: "Delivery & Courier", desc: "More drops per day", href: "/solutions/delivery" },
+  { label: "Field Service", desc: "Faster first-time fixes", href: "/solutions/field-service" },
 ];
 
 const leftNavLinks = [
-  { label: "Protection", href: "/products/s5-protection", dropdown: protectionDropdown },
-  { label: "Vehicles", href: "/vehicles/supercars", dropdown: vehiclesDropdown },
-  { label: "How It Works", href: "/how-it-works" },
+  { label: "Vehicle Tracking", href: "/vehicle-tracking" },
+  { label: "Fleet Management", href: "/fleet-management" },
+  { label: "Dash Cams", href: "/dash-cams" },
 ];
 
 const rightNavLinks = [
+  { label: "Solutions", href: "/solutions", dropdown: solutionsDropdown },
+  { label: "Store", href: "/store" },
   { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -63,7 +57,7 @@ function NavItem({ link, closeAll }: { link: NavLink; closeAll: () => void }) {
     return (
       <Link
         href={link.href}
-        className="px-3 py-2 text-sm font-medium text-[#999999] hover:text-[#F5F5F5] transition-colors duration-200"
+        className="px-3 py-2 text-sm font-light text-[#999999] hover:text-[#F5F5F5] transition-colors duration-200"
         onClick={closeAll}
       >
         {link.label}
@@ -79,7 +73,7 @@ function NavItem({ link, closeAll }: { link: NavLink; closeAll: () => void }) {
       onMouseLeave={() => setOpen(false)}
     >
       <button
-        className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-[#999999] hover:text-[#F5F5F5] transition-colors duration-200"
+        className="flex items-center gap-1 px-3 py-2 text-sm font-light text-[#999999] hover:text-[#F5F5F5] transition-colors duration-200"
         onClick={() => setOpen(!open)}
       >
         {link.label}
@@ -101,7 +95,7 @@ function NavItem({ link, closeAll }: { link: NavLink; closeAll: () => void }) {
                 className="block px-5 py-3 hover:bg-[#1E2533] transition-colors duration-150 group"
                 onClick={() => { setOpen(false); closeAll(); }}
               >
-                <div className="text-sm font-medium text-[#F5F5F5] group-hover:text-[#FF6B1A] transition-colors">
+                <div className="text-sm font-light text-[#F5F5F5] group-hover:text-[#FF6B1A] transition-colors">
                   {item.label}
                 </div>
                 {item.desc && (
@@ -176,7 +170,7 @@ export function Navigation() {
                 className="ml-4 btn-gold text-sm py-2.5 px-5"
               >
                 <Shield className="h-3.5 w-3.5" />
-                Get Protected
+                Get a Quote
               </Link>
             </div>
 
@@ -205,20 +199,19 @@ export function Navigation() {
             </div>
 
             <nav className="p-6 space-y-1">
-              <div className="overline mb-4 pb-2 border-b border-[#262D3D]">Protection</div>
-              {protectionDropdown.map((item) => (
+              {leftNavLinks.map((link) => (
                 <Link
-                  key={item.label}
-                  href={item.href}
+                  key={link.label}
+                  href={link.href}
                   className="block py-2.5 text-[#F5F5F5] hover:text-[#FF6B1A] transition-colors"
                   onClick={closeAll}
                 >
-                  {item.label}
+                  {link.label}
                 </Link>
               ))}
 
-              <div className="overline mb-4 pb-2 border-b border-[#262D3D] pt-6">Vehicles</div>
-              {vehiclesDropdown.map((item) => (
+              <div className="overline mb-4 pb-2 border-b border-[#262D3D] pt-6">Solutions</div>
+              {solutionsDropdown.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
@@ -230,7 +223,7 @@ export function Navigation() {
               ))}
 
               <div className="pt-6 space-y-2">
-                {[{ label: "How It Works", href: "/how-it-works" }, ...rightNavLinks].map((link) => (
+                {rightNavLinks.filter((l) => l.label !== "Solutions").map((link) => (
                   <Link
                     key={link.label}
                     href={link.href}
@@ -246,7 +239,7 @@ export function Navigation() {
             <div className="p-6 border-t border-[#262D3D]">
               <Link href="/get-quote" className="btn-gold w-full justify-center" onClick={closeAll}>
                 <Shield className="h-4 w-4" />
-                Get Protected
+                Get a Quote
               </Link>
             </div>
           </div>

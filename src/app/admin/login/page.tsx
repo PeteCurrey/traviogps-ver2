@@ -56,7 +56,7 @@ export default function LoginPage() {
           <Link href="/" className="inline-flex justify-center mb-6">
             <TravioLogo size="lg" />
           </Link>
-          <h1 className="text-2xl font-bold text-foreground mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Admin Portal</h1>
+          <h1 className="text-2xl font-light text-foreground mb-2">Admin Portal</h1>
           <p className="text-muted-foreground text-sm">
             Sign in to manage your fleet tracking website
           </p>
@@ -66,7 +66,7 @@ export default function LoginPage() {
         <div className="bg-card border border-border rounded-xl p-8 shadow-glow">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-muted-foreground block">
+              <label className="text-sm font-light text-muted-foreground block">
                 Email Address
               </label>
               <Input
@@ -80,7 +80,7 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-muted-foreground block">
+              <label className="text-sm font-light text-muted-foreground block">
                 Password
               </label>
               <div className="relative">
@@ -109,7 +109,7 @@ export default function LoginPage() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-light"
             >
               {isLoading ? (
                 <>

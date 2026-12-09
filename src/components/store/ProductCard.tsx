@@ -77,7 +77,7 @@ export function ProductCard({
       >
         <Link
           href={`/store/p/${product.slug}`}
-          className="media-frame block aspect-[4/3] sm:aspect-square"
+          className="media-frame r-card block aspect-[4/3] sm:aspect-square"
           tabIndex={-1}
           aria-hidden
         >
@@ -140,7 +140,7 @@ export function ProductCard({
       <div className="relative">
         <Link
           href={`/store/p/${product.slug}`}
-          className="media-frame block aspect-[4/3] rounded-b-none"
+          className="media-frame r-card-top block aspect-[4/3]"
           tabIndex={-1}
           aria-hidden
         >
@@ -251,7 +251,7 @@ export function ProductGrid({
   return (
     <div
       className={cn(
-        "grid gap-px bg-av-line",
+        "grid gap-5",
         columns === 2 && "sm:grid-cols-2",
         columns === 3 && "sm:grid-cols-2 lg:grid-cols-3",
         columns === 4 && "sm:grid-cols-2 lg:grid-cols-4",

@@ -46,14 +46,14 @@ export function CartView() {
   if (lines.length === 0) {
     return (
       <div className="container-premium py-20">
-        <h1 className="mb-10 text-3xl font-extralight text-[#F5F5F5] md:text-4xl">Your basket</h1>
+        <h1 className="mb-10 text-3xl font-extralight text-av-ivory md:text-4xl">Your basket</h1>
         <EmptyState
           title="Nothing in the basket yet"
           description="Browse the departments, or tell us the vehicle and what your insurer asked for and we will point you straight at the right product."
           action={
             <Link
               href="/store"
-              className="inline-flex items-center gap-2 rounded-full bg-[#FF6B1A] px-6 py-3 text-sm font-light text-[#0B0F19] transition-colors hover:bg-[#FF8533]"
+              className="btn btn-primary"
             >
               Shop the store
               <ArrowRight className="h-4 w-4" />
@@ -66,13 +66,13 @@ export function CartView() {
 
   return (
     <div className="container-premium py-14 md:py-20">
-      <h1 className="text-3xl font-extralight text-[#F5F5F5] md:text-4xl">Your basket</h1>
-      <p className="mt-2 text-sm font-light text-[#777E8E]">
+      <h1 className="text-3xl font-extralight text-av-ivory md:text-4xl">Your basket</h1>
+      <p className="mt-2 text-sm font-light text-av-graphite">
         {lines.length} line{lines.length === 1 ? "" : "s"} · prices include VAT
       </p>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="divide-y divide-[#262D3D] overflow-hidden rounded-2xl border border-[#262D3D] bg-[#111625]">
+        <div className="divide-y divide-av-line overflow-hidden r-card border border-av-line bg-av-panel">
           {lines.map((line) => (
             <div
               key={`${line.productId}-${line.variantId ?? "base"}`}
@@ -80,13 +80,13 @@ export function CartView() {
             >
               <Link
                 href={`/store/p/${line.slug}`}
-                className="h-28 w-28 shrink-0 overflow-hidden rounded-xl border border-[#262D3D] bg-[#0B0F19]"
+                className="h-28 w-28 shrink-0 overflow-hidden r-card border border-av-line bg-av-canvas"
               >
                 {line.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={line.imageUrl} alt={line.name} className="h-full w-full object-cover" />
                 ) : (
-                  <span className="flex h-full w-full items-center justify-center text-sm font-light text-[#FF6B1A]/60">
+                  <span className="flex h-full w-full items-center justify-center text-sm font-light text-av-accent/60">
                     {line.name.slice(0, 2).toUpperCase()}
                   </span>
                 )}
@@ -97,39 +97,39 @@ export function CartView() {
                   <div>
                     <Link
                       href={`/store/p/${line.slug}`}
-                      className="text-base font-light text-[#F5F5F5] hover:text-[#FF6B1A]"
+                      className="text-base font-light text-av-ivory hover:text-av-accent"
                     >
                       {line.name}
                     </Link>
                     {line.variantName && (
-                      <p className="mt-1 text-sm font-light text-[#777E8E]">{line.variantName}</p>
+                      <p className="mt-1 text-sm font-light text-av-graphite">{line.variantName}</p>
                     )}
                     {line.subscriptionPricePence ? (
-                      <p className="mt-2 text-xs font-light text-[#999999]">
+                      <p className="mt-2 text-xs font-light text-av-mist">
                         Then {formatPrice(line.subscriptionPricePence)}{" "}
                         {line.subscriptionInterval === "month" ? "a month" : "a year"} for monitoring
                       </p>
                     ) : null}
                     {line.requiresInstallation && (
-                      <p className="mt-1 text-xs font-light text-[#4ADE80]">Fitting included</p>
+                      <p className="mt-1 text-xs font-light text-av-ok">Fitting included</p>
                     )}
                   </div>
-                  <p className="text-lg font-extralight text-[#F5F5F5]">
+                  <p className="text-lg font-extralight text-av-ivory">
                     {formatPrice(line.pricePence * line.quantity)}
                   </p>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between">
-                  <div className="flex items-center rounded-full border border-[#262D3D]">
+                  <div className="flex items-center r-control border border-av-line">
                     <button
                       type="button"
                       aria-label="Decrease quantity"
                       onClick={() => setQuantity(line.productId, line.variantId, line.quantity - 1)}
-                      className="px-3 py-2 text-[#999999] hover:text-[#F5F5F5]"
+                      className="px-3 py-2 text-av-mist hover:text-av-ivory"
                     >
                       <Minus className="h-3 w-3" />
                     </button>
-                    <span className="min-w-10 text-center text-sm font-light text-[#F5F5F5]">
+                    <span className="min-w-10 text-center text-sm font-light text-av-ivory">
                       {line.quantity}
                     </span>
                     <button
@@ -137,7 +137,7 @@ export function CartView() {
                       aria-label="Increase quantity"
                       disabled={!!line.maxQuantity && line.quantity >= line.maxQuantity}
                       onClick={() => setQuantity(line.productId, line.variantId, line.quantity + 1)}
-                      className="px-3 py-2 text-[#999999] hover:text-[#F5F5F5] disabled:cursor-not-allowed disabled:text-[#3A4253]"
+                      className="px-3 py-2 text-av-mist hover:text-av-ivory disabled:cursor-not-allowed disabled:text-av-line-strong"
                     >
                       <Plus className="h-3 w-3" />
                     </button>
@@ -145,7 +145,7 @@ export function CartView() {
                   <button
                     type="button"
                     onClick={() => removeItem(line.productId, line.variantId)}
-                    className="flex items-center gap-1.5 text-xs font-light text-[#777E8E] transition-colors hover:text-[#FF6B6B]"
+                    className="flex items-center gap-1.5 text-xs font-light text-av-graphite transition-colors hover:text-av-bad"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Remove
@@ -158,8 +158,8 @@ export function CartView() {
 
         {/* Summary */}
         <aside>
-          <div className="rounded-2xl border border-[#262D3D] bg-[#111625] p-6">
-            <h2 className="text-sm font-light uppercase tracking-[0.18em] text-[#F5F5F5]">Summary</h2>
+          <div className="r-card border border-av-line bg-av-panel p-6">
+            <h2 className="t-label-lg text-av-ivory">Summary</h2>
 
             <div className="mt-5 space-y-3 text-sm font-light">
               <Row label="Subtotal" value={formatPrice(subtotalPence)} />
@@ -173,13 +173,13 @@ export function CartView() {
               />
             </div>
 
-            <div className="mt-5 flex items-baseline justify-between border-t border-[#262D3D] pt-5">
-              <span className="text-sm font-light text-[#999999]">Total today</span>
-              <span className="text-2xl font-extralight text-[#F5F5F5]">{formatPrice(total)}</span>
+            <div className="mt-5 flex items-baseline justify-between border-t border-av-line pt-5">
+              <span className="text-sm font-light text-av-mist">Total today</span>
+              <span className="text-2xl font-extralight text-av-ivory">{formatPrice(total)}</span>
             </div>
 
             {(subscriptionTotals.yearly > 0 || subscriptionTotals.monthly > 0) && (
-              <p className="mt-2 text-xs font-light text-[#777E8E]">
+              <p className="mt-2 text-xs font-light text-av-graphite">
                 Then{" "}
                 {subscriptionTotals.yearly > 0 && `${formatPrice(subscriptionTotals.yearly)} a year`}
                 {subscriptionTotals.yearly > 0 && subscriptionTotals.monthly > 0 && " and "}
@@ -189,10 +189,10 @@ export function CartView() {
             )}
 
             {/* Discount code */}
-            <div className="mt-6 border-t border-[#262D3D] pt-6">
+            <div className="mt-6 border-t border-av-line pt-6">
               <label
                 htmlFor="discount"
-                className="mb-2 flex items-center gap-2 text-[11px] font-light uppercase tracking-[0.18em] text-[#777E8E]"
+                className="mb-2 flex items-center gap-2 t-label text-av-graphite"
               >
                 <Tag className="h-3 w-3" /> Discount code
               </label>
@@ -202,20 +202,20 @@ export function CartView() {
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
                   placeholder="TRAVIO10"
-                  className="h-11 min-w-0 flex-1 rounded-full border border-[#262D3D] bg-[#0B0F19] px-4 text-sm font-light uppercase text-[#F5F5F5] placeholder:text-[#555C6B] focus:border-[#FF6B1A] focus:outline-none"
+                  className="field min-w-0 flex-1 uppercase"
                 />
                 <button
                   type="button"
                   onClick={applyCode}
                   disabled={isChecking}
-                  className="shrink-0 rounded-full border border-[#262D3D] px-4 text-sm font-light text-[#F5F5F5] transition-colors hover:border-[#FF6B1A]/50 hover:text-[#FF6B1A] disabled:opacity-60"
+                  className="btn btn-secondary shrink-0 disabled:opacity-60"
                 >
                   {isChecking ? "…" : "Apply"}
                 </button>
               </div>
-              {codeError && <p className="mt-2 text-xs font-light text-[#FF6B6B]">{codeError}</p>}
+              {codeError && <p className="mt-2 text-xs font-light text-av-bad">{codeError}</p>}
               {applied && (
-                <p className="mt-2 text-xs font-light text-[#4ADE80]">
+                <p className="mt-2 text-xs font-light text-av-ok">
                   {applied.freeShipping ? "Free delivery applied." : `${applied.code} applied.`}
                 </p>
               )}
@@ -223,21 +223,21 @@ export function CartView() {
 
             <Link
               href="/store/checkout"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#FF6B1A] px-6 py-3.5 text-sm font-light text-[#0B0F19] transition-colors hover:bg-[#FF8533]"
+              className="btn btn-primary w-full mt-6"
             >
               Checkout
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/store"
-              className="mt-3 block text-center text-xs font-light text-[#777E8E] transition-colors hover:text-[#F5F5F5]"
+              className="mt-3 block text-center text-xs font-light text-av-graphite transition-colors hover:text-av-ivory"
             >
               Continue shopping
             </Link>
 
             {subtotalPence < settings.free_shipping_threshold_pence && (
-              <p className="mt-5 flex items-start gap-2 border-t border-[#262D3D] pt-5 text-xs font-light text-[#999999]">
-                <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF6B1A]" />
+              <p className="mt-5 flex items-start gap-2 border-t border-av-line pt-5 text-xs font-light text-av-mist">
+                <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-av-accent" />
                 Spend {formatPrice(settings.free_shipping_threshold_pence - subtotalPence)} more for free
                 delivery.
               </p>
@@ -254,8 +254,8 @@ export function CartView() {
 function Row({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="flex items-baseline justify-between">
-      <span className="text-[#999999]">{label}</span>
-      <span className={accent ? "text-[#4ADE80]" : "text-[#F5F5F5]"}>{value}</span>
+      <span className="text-av-mist">{label}</span>
+      <span className={accent ? "text-av-ok" : "text-av-ivory"}>{value}</span>
     </div>
   );
 }

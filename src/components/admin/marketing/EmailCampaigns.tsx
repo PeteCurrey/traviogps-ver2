@@ -161,7 +161,7 @@ export function EmailCampaigns() {
                     <stat.icon className="h-5 w-5 text-accent" />
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                    <p className="text-2xl font-light text-foreground">{stat.value}</p>
                     <p className="text-sm text-muted-foreground">{stat.label}</p>
                   </div>
                 </div>
@@ -204,7 +204,7 @@ export function EmailCampaigns() {
                     <Input 
                       value={newCampaign.subject}
                       onChange={(e) => setNewCampaign({ ...newCampaign, subject: e.target.value })}
-                      placeholder="e.g., New Spring Listings in the Peak District"
+                      placeholder="e.g., Protect Your Supercar This Winter"
                     />
                   </div>
                   <div className="space-y-2">
@@ -262,7 +262,7 @@ export function EmailCampaigns() {
           ) : campaigns?.length === 0 ? (
             <div className="text-center py-8">
               <Mail className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="font-semibold text-foreground mb-2">No Campaigns Yet</h3>
+              <h3 className="font-light text-foreground mb-2">No Campaigns Yet</h3>
               <p className="text-muted-foreground mb-4">
                 Create your first email campaign to engage your audience
               </p>
@@ -289,7 +289,7 @@ export function EmailCampaigns() {
                   <TableRow key={campaign.id}>
                     <TableCell>
                       <div>
-                        <p className="font-medium text-foreground">{campaign.name}</p>
+                        <p className="font-light text-foreground">{campaign.name}</p>
                         <p className="text-sm text-muted-foreground">{campaign.subject}</p>
                       </div>
                     </TableCell>

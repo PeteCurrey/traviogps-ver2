@@ -30,12 +30,6 @@ export default function SupercarsPage() {
           desc: "Most specialist insurers now require S5 for vehicles above £50,000. Without it, your claim may be rejected.",
         },
       ]}
-      testimonial={{
-        quote:
-          "My Ferrari 296 needed an S5 tracker for insurance — Travio had an engineer at my home in 24 hours. The app is genuinely beautiful.",
-        name: "James W.",
-        vehicle: "Ferrari 296 GTB Owner",
-      }}
       faqs={[
         {
           q: "Does my insurer require Thatcham S5 for my car?",

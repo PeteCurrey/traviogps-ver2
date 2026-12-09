@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   Bike,
@@ -9,7 +9,6 @@ import {
   Caravan,
   Truck,
   Boxes,
-  Check,
   Quote,
   Sparkles,
   PackageSearch,
@@ -18,218 +17,288 @@ import {
 import { useCatalog } from "./CatalogProvider";
 import { ProductCard } from "./ProductCard";
 import { PlatformSection } from "./PlatformSection";
-import { Badge, CategoryIcon, Overline, PriceBlock, ProductMedia, Rating, SectionHeading, TrustRow } from "./ui";
+import { ProtectionFinder } from "./ProtectionFinder";
+import {
+  Badge,
+  CategoryIcon,
+  Overline,
+  PriceBlock,
+  ProductMedia,
+  Rating,
+  SectionHeading,
+  TrustRow,
+} from "./ui";
 import { displayPrice, formatPrice, hasPriceRange } from "@/lib/store/format";
 import { queryCatalog } from "@/lib/store/catalog";
+import { fetchLatestReviews } from "@/lib/store/queries";
+import type { StoreReview } from "@/lib/store/types";
 
 const VEHICLE_SHORTCUTS = [
   { label: "Supercars", icon: Car, vehicle: "Supercars" },
   { label: "Luxury SUVs", icon: Car, vehicle: "Luxury SUVs" },
   { label: "Motorcycles", icon: Bike, vehicle: "Motorcycles" },
   { label: "Motorhomes", icon: Caravan, vehicle: "Motorhomes" },
-  { label: "Vans & fleet", icon: Truck, vehicle: "Vans" },
-  { label: "Plant & trailers", icon: Boxes, vehicle: "Plant" },
+  { label: "Vans and fleet", icon: Truck, vehicle: "Vans" },
+  { label: "Plant and trailers", icon: Boxes, vehicle: "Plant" },
+];
+
+const THATCHAM_GUIDE = [
+  {
+    tag: "S5",
+    title: "Driver recognition included",
+    href: "/store/c/thatcham-s5-trackers",
+    points: [
+      "The usual requirement above £50,000 of value",
+      "Reads a tow or a relay attack as it happens",
+      "Remote immobilisation available",
+    ],
+  },
+  {
+    tag: "S7",
+    title: "Certified essentials",
+    href: "/store/c/thatcham-s7-trackers",
+    points: [
+      "The common requirement below £50,000",
+      "Live position and movement alerts",
+      "Lower annual monitoring cost",
+    ],
+  },
 ];
 
 export function StoreHome() {
   const { products, categories, tree } = useCatalog();
 
   const featured = useMemo(
-    () => queryCatalog(products, categories, {}, "featured").products.slice(0, 8),
+    () => queryCatalog(products, categories, {}, "featured").products.slice(0, 6),
     [products, categories]
   );
   const hero = featured[0];
   const bundles = useMemo(
-    () => queryCatalog(products, categories, { categorySlug: "bundles" }, "featured").products.slice(0, 2),
+    () =>
+      queryCatalog(products, categories, { categorySlug: "bundles" }, "featured").products.slice(
+        0,
+        2
+      ),
     [products, categories]
   );
   const selfFit = useMemo(
     () =>
-      queryCatalog(products, categories, { fitting: ["self-fit", "plug-and-play"] }, "rating").products.slice(
-        0,
-        4
-      ),
+      queryCatalog(
+        products,
+        categories,
+        { fitting: ["self-fit", "plug-and-play"] },
+        "price-asc"
+      ).products.slice(0, 3),
     [products, categories]
   );
   const newIn = useMemo(
-    () => queryCatalog(products, categories, {}, "newest").products.slice(0, 4),
+    () => queryCatalog(products, categories, {}, "newest").products.slice(0, 3),
     [products, categories]
   );
 
+  /** The cheapest live price in a category, so no price is ever hardcoded. */
+  const fromPrice = (slug: string): number | null => {
+    const inCategory = queryCatalog(products, categories, { categorySlug: slug }, "price-asc")
+      .products;
+    return inCategory.length ? displayPrice(inCategory[0]) : null;
+  };
+
+  // Real proof only: the section renders when published reviews exist and is
+  // left out entirely when they do not.
+  const [reviews, setReviews] = useState<StoreReview[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    fetchLatestReviews(3).then((rows) => {
+      if (!cancelled) setReviews(rows);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
-    <div className="bg-[#0B0F19]">
-      {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative overflow-hidden border-b border-[#262D3D]">
-        <div className="pointer-events-none absolute -left-40 -top-24 h-[30rem] w-[30rem] rounded-full bg-[#FF6B1A]/[0.08] blur-3xl" />
-        <div className="container-premium relative py-16 md:py-24">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center">
+    <div>
+      {/* ============================================================ Hero
+          An asymmetric split: the claim on the left, the product people
+          actually come for on the right. */}
+      <section className="relative overflow-hidden">
+        <div className="container-premium pb-16 pt-14 md:pb-24 md:pt-20">
+          <div className="grid gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-20">
             <div>
               <Overline>The Travio store</Overline>
-              <h1 className="mt-5 text-4xl font-extralight leading-[1.05] text-[#F5F5F5] md:text-6xl">
-                Hardware that keeps
-                <br />
-                the car on your drive.
+              <h1 className="t-display mt-6 text-av-ivory" data-split>
+                Hardware that keeps the car on your drive.
               </h1>
-              <p className="mt-6 max-w-xl text-lg font-light leading-relaxed text-[#999999]">
+              <p className="t-lead mt-8 text-av-mist" data-reveal>
                 Thatcham-approved trackers, evidence-grade cameras and the monitoring behind them.
                 Fitted by our own engineers, usually within 48 hours, anywhere in mainland UK.
               </p>
-
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                {[
-                  "Insurance-approved S5 and S7",
-                  "Fitting included, not an extra",
-                  "Self-fit options from £89",
-                  "Cancel monitoring any time",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm font-light text-[#C9CFDB]">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF6B1A]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/store/c/vehicle-trackers"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FF6B1A] px-7 py-3.5 text-sm font-light text-[#0B0F19] transition-colors hover:bg-[#FF8533]"
-                >
+              <div className="mt-10 flex flex-wrap items-center gap-4" data-reveal>
+                <Link href="/store/c/vehicle-trackers" className="btn btn-primary group">
                   Shop trackers
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="btn-arrow h-4 w-4" aria-hidden />
                 </Link>
-                <Link
-                  href="/store/c/bundles"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#262D3D] px-7 py-3.5 text-sm font-light text-[#F5F5F5] transition-colors hover:border-[#FF6B1A]/50 hover:text-[#FF6B1A]"
-                >
+                <Link href="/store/c/bundles" className="btn btn-secondary">
                   See bundles
                 </Link>
               </div>
             </div>
 
-            {/* Hero product */}
             {hero && (
-              <Link
-                href={`/store/p/${hero.slug}`}
-                className="group relative overflow-hidden rounded-3xl border border-[#262D3D] bg-[#111625]"
-              >
-                <ProductMedia
-                  product={hero}
-                  className="aspect-[4/3]"
-                  imageClassName="transition-transform duration-[1200ms] group-hover:scale-105"
-                  priority
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                />
-                <div className="absolute left-5 top-5 flex gap-2">
+              <article className="group relative" data-reveal-media>
+                <Link
+                  href={`/store/p/${hero.slug}`}
+                  className="media-frame r-card block aspect-[5/4]"
+                  tabIndex={-1}
+                  aria-hidden
+                >
+                  <ProductMedia
+                    product={hero}
+                    className="h-full w-full"
+                    imageClassName="media-zoom"
+                    priority
+                    sizes="(min-width: 1024px) 42vw, 100vw"
+                  />
+                </Link>
+                <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap gap-2">
                   <Badge>{hero.badge ?? "Most fitted"}</Badge>
-                  {hero.thatcham_category && <Badge tone="dark">Thatcham {hero.thatcham_category}</Badge>}
+                  {hero.thatcham_category && (
+                    <Badge tone="dark">Thatcham {hero.thatcham_category}</Badge>
+                  )}
                 </div>
-                <div className="border-t border-[#262D3D] p-6">
-                  <div className="flex items-start justify-between gap-6">
-                    <div>
-                      <h2 className="text-xl font-light text-[#F5F5F5] group-hover:text-[#FF6B1A]">
+                <div className="mt-6 flex flex-wrap items-start justify-between gap-6">
+                  <div>
+                    <h2 className="t-h4">
+                      <Link
+                        href={`/store/p/${hero.slug}`}
+                        className="text-av-ivory transition-colors hover:text-av-accent"
+                      >
                         {hero.name}
-                      </h2>
-                      {hero.subtitle && (
-                        <p className="mt-1 text-sm font-light text-[#999999]">{hero.subtitle}</p>
-                      )}
-                      <Rating value={hero.rating} count={hero.review_count} className="mt-3" />
-                    </div>
-                    <PriceBlock
-                      pricePence={displayPrice(hero)}
-                      compareAtPence={hero.compare_at_price_pence}
-                      fromLabel={hasPriceRange(hero)}
-                      subscriptionPence={hero.subscription_required ? hero.subscription_price_pence : null}
-                      subscriptionInterval={hero.subscription_interval}
-                    />
+                      </Link>
+                    </h2>
+                    {hero.subtitle && <p className="t-small mt-1 text-av-mist">{hero.subtitle}</p>}
+                    <Rating value={hero.rating} count={hero.review_count} className="mt-3" />
                   </div>
+                  <PriceBlock
+                    pricePence={displayPrice(hero)}
+                    compareAtPence={hero.compare_at_price_pence}
+                    fromLabel={hasPriceRange(hero)}
+                    subscriptionPence={
+                      hero.subscription_required ? hero.subscription_price_pence : null
+                    }
+                    subscriptionInterval={hero.subscription_interval}
+                  />
                 </div>
-              </Link>
+              </article>
             )}
           </div>
+        </div>
 
-          <TrustRow className="mt-14" />
+        {/* Full-bleed hairline strip: the four things people ask first. */}
+        <div className="border-y border-av-line">
+          <div className="container-premium">
+            <TrustRow className="border-x border-av-line" />
+          </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------- Departments */}
-      <section className="container-premium py-20 md:py-24">
-        <SectionHeading
-          overline="Browse"
-          title="Shop by department"
-          description="Seven departments, no maze. Every product says plainly whether we fit it or you do, and whether a subscription is required."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {tree.map((dept, index) => (
-            <Link
-              key={dept.id}
-              href={`/store/c/${dept.slug}`}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#262D3D] bg-[#111625] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3A4253] ${
-                index === 0 ? "lg:col-span-2 lg:row-span-2 lg:p-8" : ""
-              }`}
-            >
-              {index === 0 && dept.image_url && (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={dept.image_url}
-                    alt=""
-                    className="absolute inset-0 h-full w-full object-cover opacity-25 transition-transform duration-[1200ms] group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/80 to-transparent" />
-                </>
-              )}
-              <div className="relative">
-                <CategoryIcon name={dept.icon} className="h-5 w-5 text-[#FF6B1A]" />
-                <h3
-                  className={`mt-5 font-light text-[#F5F5F5] transition-colors group-hover:text-[#FF6B1A] ${
-                    index === 0 ? "text-2xl md:text-3xl" : "text-lg"
-                  }`}
-                >
-                  {dept.name}
-                </h3>
-                {dept.headline && (
-                  <p className="mt-2 max-w-md text-sm font-light leading-relaxed text-[#999999]">
-                    {dept.headline}
-                  </p>
+      {/* ===================================================== Departments
+          A flush mosaic held together by hairlines, not a row of floating
+          cards. The first department takes the large tile. */}
+      <section className="section-rhythm">
+        <div className="container-premium">
+          <SectionHeading
+            overline="Browse"
+            title="Seven departments, no maze"
+            description="Every product says plainly whether we fit it or you do, and whether monitoring is required."
+          />
+          <div className="mt-14 grid gap-px bg-av-line sm:grid-cols-2 lg:grid-cols-4">
+            {tree.map((dept, index) => (
+              <Link
+                key={dept.id}
+                href={`/store/c/${dept.slug}`}
+                className={`group relative flex flex-col justify-between overflow-hidden bg-av-canvas p-7 transition-colors duration-200 hover:bg-av-panel ${
+                  index === 0 ? "lg:col-span-2 lg:row-span-2 lg:p-10" : ""
+                }`}
+                data-reveal
+              >
+                {index === 0 && dept.image_url && (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={dept.image_url}
+                      alt=""
+                      className="media-zoom absolute inset-0 h-full w-full object-cover opacity-30"
+                      aria-hidden
+                    />
+                    <div className="scrim-bottom absolute inset-0" aria-hidden />
+                  </>
                 )}
-              </div>
-              <div className="relative mt-8 flex items-center justify-between">
-                <span className="text-xs font-light text-[#777E8E]">
-                  {dept.productCount} product{dept.productCount === 1 ? "" : "s"}
-                </span>
-                <ArrowRight className="h-4 w-4 text-[#777E8E] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#FF6B1A]" />
-              </div>
-            </Link>
-          ))}
+                <div className="relative">
+                  <CategoryIcon name={dept.icon} className="h-5 w-5 text-av-accent" aria-hidden />
+                  <h3
+                    className={`mt-6 font-extralight leading-tight text-av-ivory transition-colors group-hover:text-av-accent ${
+                      index === 0 ? "t-h3" : "text-lg"
+                    }`}
+                  >
+                    {dept.name}
+                  </h3>
+                  {dept.headline && (
+                    <p
+                      className={`mt-3 text-sm font-light leading-relaxed text-av-mist ${
+                        index === 0 ? "max-w-sm" : ""
+                      }`}
+                    >
+                      {dept.headline}
+                    </p>
+                  )}
+                </div>
+                <div className="relative mt-10 flex items-center justify-between">
+                  <span className="t-num t-meta text-av-graphite">
+                    {dept.productCount} product{dept.productCount === 1 ? "" : "s"}
+                  </span>
+                  <ArrowRight
+                    className="btn-arrow h-4 w-4 text-av-graphite group-hover:text-av-accent"
+                    aria-hidden
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ----------------------------------------------------- By vehicle */}
-      <section className="border-y border-[#262D3D] bg-[#111625]/50">
-        <div className="container-premium py-14">
-          <div className="flex flex-wrap items-center justify-between gap-6">
+      {/* =============================================== The one interaction */}
+      <div className="border-y border-av-line bg-av-panel/40">
+        <ProtectionFinder />
+      </div>
+
+      {/* ======================================================= By vehicle
+          A quiet horizontal band of six shortcuts. */}
+      <section className="section-rhythm-tight">
+        <div className="container-premium">
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <Overline>Start with the vehicle</Overline>
-              <h2 className="mt-3 text-2xl font-extralight text-[#F5F5F5] md:text-3xl">
-                What are we protecting?
-              </h2>
+              <Overline>Or start with the vehicle</Overline>
+              <h2 className="t-h3 mt-3 text-av-ivory">Jump straight to a shortlist</h2>
             </div>
-            <Link
-              href="/get-quote"
-              className="text-sm font-light text-[#FF6B1A] hover:underline"
-            >
-              Not sure? Tell us the vehicle →
+            <Link href="/get-quote" className="link-draw t-button" data-reveal>
+              Send us the policy wording instead
             </Link>
           </div>
-          <div className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-9 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {VEHICLE_SHORTCUTS.map(({ label, icon: Icon, vehicle }) => (
               <Link
                 key={label}
                 href={`/store/search?vehicle=${encodeURIComponent(vehicle)}`}
-                className="group flex flex-col items-center gap-3 rounded-2xl border border-[#262D3D] bg-[#0B0F19] px-4 py-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF6B1A]/40"
+                className="pick group flex flex-col items-center gap-3 px-4 py-6 text-center"
+                data-reveal
               >
-                <Icon className="h-5 w-5 text-[#777E8E] transition-colors group-hover:text-[#FF6B1A]" />
-                <span className="text-sm font-light text-[#C9CFDB] group-hover:text-[#F5F5F5]">
+                <Icon
+                  className="h-5 w-5 text-av-graphite transition-colors group-hover:text-av-accent"
+                  aria-hidden
+                />
+                <span className="text-sm font-light text-av-mist group-hover:text-av-ivory">
                   {label}
                 </span>
               </Link>
@@ -238,236 +307,258 @@ export function StoreHome() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ Featured products */}
-      <section className="container-premium py-20 md:py-24">
-        <SectionHeading
-          overline="Fitted most often"
-          title="Our engineers' most-fitted hardware"
-          description="Ranked by what actually goes on driveways each month, not by what we would like to shift."
-          href="/store/search"
-          hrefLabel="Shop everything"
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.slice(0, 8).map((p, i) => (
-            <ProductCard key={p.id} product={p} priority={i < 4} />
-          ))}
-        </div>
-      </section>
-
-      {/* ------------------------------------------------- S5 vs S7 editorial */}
-      <section className="border-y border-[#262D3D] bg-[#111625]">
-        <div className="container-premium py-20 md:py-24">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-            <div>
-              <Overline>Buying guide</Overline>
-              <h2 className="mt-4 text-3xl font-extralight leading-tight text-[#F5F5F5] md:text-4xl">
-                S5 or S7? Your insurer has
-                <br />
-                already decided.
+      {/* ================================================= Engineers' picks
+          Offset heading: the column on the left holds the voice, the grid on
+          the right holds the goods. */}
+      <section className="section-rhythm">
+        <div className="container-premium">
+          <div className="hairline-rule mb-14 w-full" data-hairline aria-hidden />
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="lg:sticky lg:top-40 lg:self-start">
+              <Overline>Picked by our engineers</Overline>
+              <h2 className="t-h2 mt-4 text-av-ivory" data-split>
+                The range we reach for first
               </h2>
-              <p className="mt-6 text-base font-light leading-relaxed text-[#999999]">
-                The two Thatcham categories are not better and worse — they answer different
-                requirements. Check your policy wording, or send it to us and we will read it for
-                you.
+              <p className="t-body mt-5 text-av-mist" data-reveal>
+                A short list our fitters recommend before anything else, kept current from the
+                admin desk rather than by whatever we would like to shift.
               </p>
-              <Link
-                href="/how-it-works"
-                className="mt-7 inline-flex items-center gap-2 text-sm font-light text-[#FF6B1A] hover:underline"
-              >
-                How tracking and recovery actually works
-                <ArrowRight className="h-3.5 w-3.5" />
+              <Link href="/store/search" className="link-draw t-button mt-8" data-reveal>
+                Shop the whole range
+                <span className="btn-arrow" aria-hidden>
+                  →
+                </span>
               </Link>
             </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              {[
-                {
-                  tag: "Thatcham S5",
-                  title: "Driver tags included",
-                  points: [
-                    "Usually required above £50,000",
-                    "Detects a tow or relay theft instantly",
-                    "Remote immobilisation available",
-                  ],
-                  href: "/store/c/thatcham-s5-trackers",
-                  from: 49900,
-                },
-                {
-                  tag: "Thatcham S7",
-                  title: "Certified essentials",
-                  points: [
-                    "The common requirement under £50,000",
-                    "Live tracking and movement alerts",
-                    "Lower annual monitoring cost",
-                  ],
-                  href: "/store/c/thatcham-s7-trackers",
-                  from: 24900,
-                },
-              ].map((card) => (
-                <Link
-                  key={card.tag}
-                  href={card.href}
-                  className="group flex flex-col rounded-2xl border border-[#262D3D] bg-[#0B0F19] p-6 transition-colors hover:border-[#FF6B1A]/40"
-                >
-                  <Badge tone="neutral">{card.tag}</Badge>
-                  <h3 className="mt-4 text-lg font-light text-[#F5F5F5] group-hover:text-[#FF6B1A]">
-                    {card.title}
-                  </h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {card.points.map((p) => (
-                      <li key={p} className="flex gap-2 text-sm font-light leading-relaxed text-[#999999]">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF6B1A]" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-6 text-sm font-light text-[#777E8E]">
-                    From <span className="text-[#F5F5F5]">{formatPrice(card.from)}</span> fitted
-                  </p>
-                </Link>
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {featured.map((p, i) => (
+                <ProductCard key={p.id} product={p} priority={i < 3} />
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------- Bundles */}
-      {bundles.length > 0 && (
-        <section className="container-premium py-20 md:py-24">
-          <SectionHeading
-            overline="Bundles"
-            title="Priced together, fitted together"
-            description="One visit, two devices, one invoice — and less than buying the parts separately."
-            href="/store/c/bundles"
-            hrefLabel="All bundles"
-          />
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            {bundles.map((p) => (
-              <Link
-                key={p.id}
-                href={`/store/p/${p.slug}`}
-                className="group grid overflow-hidden rounded-3xl border border-[#262D3D] bg-[#111625] sm:grid-cols-2"
-              >
-                <ProductMedia
-                  product={p}
-                  className="aspect-[4/3] sm:aspect-auto sm:h-full"
-                  imageClassName="transition-transform duration-[1200ms] group-hover:scale-105"
-                  sizes="(min-width: 1024px) 25vw, 50vw"
-                />
-                <div className="flex flex-col p-7">
-                  {p.badge && <Badge className="self-start">{p.badge}</Badge>}
-                  <h3 className="mt-4 text-xl font-light text-[#F5F5F5] group-hover:text-[#FF6B1A]">
-                    {p.name}
-                  </h3>
-                  {p.short_description && (
-                    <p className="mt-3 line-clamp-3 text-sm font-light leading-relaxed text-[#999999]">
-                      {p.short_description}
-                    </p>
-                  )}
-                  <div className="mt-auto pt-6">
-                    <PriceBlock
-                      pricePence={displayPrice(p)}
-                      compareAtPence={p.compare_at_price_pence}
-                      subscriptionPence={p.subscription_required ? p.subscription_price_pence : null}
-                      subscriptionInterval={p.subscription_interval}
-                      size="md"
-                    />
-                  </div>
-                </div>
+      {/* ==================================================== Buying guide
+          Hairline comparison rows rather than another pair of cards. */}
+      <section className="border-y border-av-line bg-av-panel">
+        <div className="section-rhythm container-premium">
+          <div className="grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <div>
+              <Overline>Buying guide</Overline>
+              <h2 className="t-h2 mt-4 text-av-ivory" data-split>
+                S5 or S7? Your insurer has already decided
+              </h2>
+              <p className="t-body mt-6 text-av-mist" data-reveal>
+                The two Thatcham categories are not better and worse. They answer different
+                requirements. Check the policy wording, or send it to us and we will read it for
+                you.
+              </p>
+              <Link href="/how-it-works" className="link-draw t-button mt-8" data-reveal>
+                How tracking and recovery actually works
+                <span className="btn-arrow" aria-hidden>
+                  →
+                </span>
               </Link>
-            ))}
-          </div>
-        </section>
-      )}
+            </div>
 
-      {/* ------------------------------------------------------ Platform */}
-      <PlatformSection />
-
-      {/* ------------------------------------------------------- Self-fit */}
-      {selfFit.length > 0 && (
-        <section className="container-premium py-20 md:py-24">
-          <SectionHeading
-            overline="No installer needed"
-            title="Fit it yourself this afternoon"
-            description="Plug-in and battery trackers that need no wiring. Not insurance-certified — but live in minutes, and they move between vehicles freely."
-            href="/store/c/self-fit-trackers"
-            hrefLabel="All self-fit"
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {selfFit.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ---------------------------------------------------------- Reviews */}
-      <section className="border-y border-[#262D3D] bg-[#111625]">
-        <div className="container-premium py-20">
-          <SectionHeading
-            overline="From the driveway"
-            title="What owners say after the first year"
-          />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {[
-              {
-                quote:
-                  "Bike was lifted into a van at 4am. Control room had the police at the lock-up before 6. I had it back the same day.",
-                name: "Daniel R.",
-                vehicle: "Ducati Panigale · Moto S7",
-              },
-              {
-                quote:
-                  "Insurer wanted S5 before they would quote. Travio fitted it two days after I ordered and sent the certificate while the engineer was still on the drive.",
-                name: "Priya N.",
-                vehicle: "Range Rover Sport · S5 Pro",
-              },
-              {
-                quote:
-                  "Nineteen vans on the platform. Idling alone paid for the whole thing in about four months.",
-                name: "Mark T.",
-                vehicle: "Fleet of 19 · Fleet OBD",
-              },
-            ].map((r) => (
-              <figure
-                key={r.name}
-                className="flex flex-col rounded-2xl border border-[#262D3D] bg-[#0B0F19] p-7"
-              >
-                <Quote className="h-5 w-5 text-[#FF6B1A]" />
-                <blockquote className="mt-5 flex-1 text-sm font-light leading-relaxed text-[#C9CFDB]">
-                  “{r.quote}”
-                </blockquote>
-                <figcaption className="mt-6 border-t border-[#262D3D] pt-4">
-                  <p className="text-sm font-light text-[#F5F5F5]">{r.name}</p>
-                  <p className="mt-0.5 text-xs font-light text-[#777E8E]">{r.vehicle}</p>
-                </figcaption>
-              </figure>
-            ))}
+            <div>
+              {THATCHAM_GUIDE.map((card) => {
+                const from = fromPrice(
+                  card.tag === "S5" ? "thatcham-s5-trackers" : "thatcham-s7-trackers"
+                );
+                return (
+                  <Link
+                    key={card.tag}
+                    href={card.href}
+                    className="group block border-t border-av-line py-8 transition-colors last:border-b hover:bg-av-raised/40"
+                    data-reveal
+                  >
+                    <div className="grid gap-6 sm:grid-cols-[7rem_1fr] sm:gap-10">
+                      <div>
+                        <span className="block text-4xl font-extralight leading-none text-av-accent">
+                          {card.tag}
+                        </span>
+                        {from != null && (
+                          <span className="t-num t-meta mt-3 block text-av-graphite">
+                            from {formatPrice(from)}
+                          </span>
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="t-h4 text-av-ivory transition-colors group-hover:text-av-accent">
+                          {card.title}
+                        </h3>
+                        <ul className="mt-4 space-y-2">
+                          {card.points.map((p) => (
+                            <li key={p} className="t-small flex gap-3 text-av-mist">
+                              <span
+                                className="mt-2.5 h-px w-4 shrink-0 bg-av-accent"
+                                aria-hidden
+                              />
+                              {p}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ---------------------------------------------------------- New in */}
-      {newIn.length > 0 && (
-        <section className="container-premium py-20 md:py-24">
-          <SectionHeading
-            overline="New in"
-            title="Just added to the range"
-            href="/store/search?sort=newest"
-            hrefLabel="See what's new"
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {newIn.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
+      {/* ========================================================== Bundles
+          Two wide plates, media and words side by side. */}
+      {bundles.length > 0 && (
+        <section className="section-rhythm">
+          <div className="container-premium">
+            <SectionHeading
+              overline="Bundles"
+              title="Priced together, fitted together"
+              description="One visit, two devices, one invoice, and less than buying the parts separately."
+              href="/store/c/bundles"
+              hrefLabel="All bundles"
+            />
+            <div className="mt-14 space-y-px bg-av-line">
+              {bundles.map((p, index) => (
+                <article
+                  key={p.id}
+                  className="group grid items-stretch gap-0 bg-av-canvas md:grid-cols-2"
+                  data-reveal
+                >
+                  <Link
+                    href={`/store/p/${p.slug}`}
+                    className={`media-frame block aspect-[16/10] md:aspect-auto md:min-h-[22rem] ${
+                      index % 2 === 1 ? "md:order-2" : ""
+                    }`}
+                    tabIndex={-1}
+                    aria-hidden
+                  >
+                    <ProductMedia
+                      product={p}
+                      className="h-full w-full"
+                      imageClassName="media-zoom"
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  </Link>
+                  <div className="flex flex-col justify-center p-8 md:p-12">
+                    {p.badge && <Badge className="self-start">{p.badge}</Badge>}
+                    <h3 className="t-h3 mt-5">
+                      <Link
+                        href={`/store/p/${p.slug}`}
+                        className="text-av-ivory transition-colors hover:text-av-accent"
+                      >
+                        {p.name}
+                      </Link>
+                    </h3>
+                    {p.short_description && (
+                      <p className="t-body mt-4 text-av-mist">{p.short_description}</p>
+                    )}
+                    <div className="mt-8">
+                      <PriceBlock
+                        pricePence={displayPrice(p)}
+                        compareAtPence={p.compare_at_price_pence}
+                        subscriptionPence={
+                          p.subscription_required ? p.subscription_price_pence : null
+                        }
+                        subscriptionInterval={p.subscription_interval}
+                        size="md"
+                      />
+                    </div>
+                    <Link
+                      href={`/store/p/${p.slug}`}
+                      className="btn btn-secondary group/btn mt-8 self-start"
+                    >
+                      See what is in it
+                      <ArrowRight className="btn-arrow h-4 w-4" aria-hidden />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* -------------------------------------------------------- Concierge */}
-      <section className="border-t border-[#262D3D] bg-[#0B0F19]">
+      {/* ========================================================= Platform */}
+      <PlatformSection />
+
+      {/* ========================================================= Self-fit
+          Stacked rows, so this reads differently from every grid above. */}
+      {selfFit.length > 0 && (
+        <section className="section-rhythm">
+          <div className="container-premium">
+            <SectionHeading
+              overline="No installer needed"
+              title="Fit it yourself this afternoon"
+              description="Plug-in and battery trackers that need no wiring. Not insurance-certified, but live in minutes, and they move between vehicles freely."
+              href="/store/c/self-fit-trackers"
+              hrefLabel="All self-fit"
+            />
+            <div className="mt-14 space-y-5">
+              {selfFit.map((p) => (
+                <ProductCard key={p.id} product={p} layout="list" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ========================================================== Proof
+          Real published reviews only. No reviews, no section. */}
+      {reviews.length > 0 && (
+        <section className="border-y border-av-line bg-av-panel">
+          <div className="section-rhythm container-premium">
+            <SectionHeading
+              overline="From the driveway"
+              title="What owners say"
+              align="centre"
+            />
+            <div className="mt-14 grid gap-px bg-av-line lg:grid-cols-3">
+              {reviews.map((r) => (
+                <figure key={r.id} className="flex flex-col bg-av-panel p-8" data-reveal>
+                  <Quote className="h-5 w-5 text-av-accent" aria-hidden />
+                  <blockquote className="t-small mt-6 flex-1 text-av-mist">{r.body}</blockquote>
+                  <figcaption className="mt-7 border-t border-av-line pt-5">
+                    <p className="text-sm font-light text-av-ivory">{r.author_name}</p>
+                    {r.author_vehicle && (
+                      <p className="t-meta mt-1 text-av-graphite">{r.author_vehicle}</p>
+                    )}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ========================================================== New in */}
+      {newIn.length > 0 && (
+        <section className="section-rhythm-tight">
+          <div className="container-premium">
+            <SectionHeading
+              overline="New in"
+              title="Just added to the range"
+              href="/store/search?sort=newest"
+              hrefLabel="See what is new"
+              align="centre"
+            />
+            <div className="mx-auto mt-14 grid max-w-5xl gap-5 sm:grid-cols-3">
+              {newIn.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ======================================================= Concierge */}
+      <section className="border-t border-av-line bg-av-abyss">
         <div className="container-premium py-20">
-          <div className="grid gap-px overflow-hidden rounded-3xl bg-[#262D3D] md:grid-cols-3">
+          <div className="grid gap-px bg-av-line md:grid-cols-3">
             {[
               {
                 icon: Sparkles,
@@ -486,18 +577,23 @@ export function StoreHome() {
               {
                 icon: PackageSearch,
                 title: "Track an order",
-                body: "Order number and email is all it takes — see fitting dates, dispatch and tracking.",
+                body: "An order number and an email address is all it takes. Fitting dates, dispatch and tracking.",
                 href: "/store/order",
                 cta: "Track my order",
               },
             ].map(({ icon: Icon, title, body, href, cta }) => (
-              <Link key={title} href={href} className="group bg-[#111625] p-8 transition-colors hover:bg-[#1E2533]">
-                <Icon className="h-5 w-5 text-[#FF6B1A]" />
-                <h3 className="mt-5 text-lg font-light text-[#F5F5F5]">{title}</h3>
-                <p className="mt-3 text-sm font-light leading-relaxed text-[#999999]">{body}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-light text-[#FF6B1A]">
+              <Link
+                key={title}
+                href={href}
+                className="group bg-av-abyss p-9 transition-colors duration-200 hover:bg-av-panel"
+                data-reveal
+              >
+                <Icon className="h-5 w-5 text-av-accent" aria-hidden />
+                <h3 className="t-h4 mt-6 text-av-ivory">{title}</h3>
+                <p className="t-small mt-3 text-av-mist">{body}</p>
+                <span className="t-button mt-7 inline-flex items-center gap-2 text-av-accent">
                   {cta}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="btn-arrow h-3.5 w-3.5" aria-hidden />
                 </span>
               </Link>
             ))}

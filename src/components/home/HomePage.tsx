@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useReveal } from "@/components/motion/useReveal";
 import Link from "next/link";
 import {
   Shield,
@@ -9,7 +10,6 @@ import {
   Zap,
   AlertTriangle,
   ChevronRight,
-  Star,
   Check,
   Smartphone,
   Bell,
@@ -19,6 +19,9 @@ import {
   Users,
 } from "lucide-react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import { HeroFilm } from "@/components/hero/HeroFilm";
+import { HeroBands } from "@/components/hero/HeroBands";
+import "@/components/hero/hero.css";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -27,148 +30,7 @@ if (typeof window !== "undefined") {
 }
 
 /* ─── Scroll animation hook ────────────────── */
-function useScrollReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!ref.current) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ref.current!.querySelectorAll("[data-reveal]"),
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 85%",
-          },
-        }
-      );
-    }, ref);
-    return () => ctx.revert();
-  }, []);
-
-  return ref;
-}
-
 /* ─── Section 1: Hero ───────────────────────── */
-function HeroSection() {
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!heroRef.current) return;
-    const cards = heroRef.current.querySelectorAll("[data-hero-card]");
-    gsap.fromTo(
-      cards,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.15 }
-    );
-  }, []);
-
-  const panels = [
-    {
-      image:
-        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80",
-      overline: "THATCHAM S5 CERTIFIED",
-      line1: "Supercar",
-      line2: "Protection",
-      href: "/vehicles/supercars",
-    },
-    {
-      image:
-        "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80",
-      overline: "NATIONWIDE INSTALLATION",
-      line1: "Adventure",
-      line2: "Secured",
-      href: "/vehicles/motorhomes-caravans",
-    },
-    {
-      image:
-        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-      overline: "24/7 MONITORING",
-      line1: "Ride with",
-      line2: "Confidence",
-      href: "/vehicles/motorcycles",
-    },
-  ];
-
-  return (
-    <section className="relative min-h-screen bg-[#0B0F19] pt-20 lg:pt-[104px] pb-48 md:pb-56" ref={heroRef}>
-      <div className="h-[calc(100vh-280px)] md:h-[calc(100vh-320px)] lg:h-[calc(100vh-340px)] grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 p-4 md:p-8">
-        {panels.map((panel, i) => (
-          <div key={i} data-hero-card className="relative h-full">
-            <Link
-              href={panel.href}
-              className="group relative block h-full overflow-hidden rounded-xl"
-            >
-              {/* Background image */}
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{ backgroundImage: `url(${panel.image})` }}
-              />
-              {/* Dark overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
-              {/* Gold border on hover */}
-              <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#FF6B1A] transition-all duration-300 pointer-events-none z-10 rounded-xl" />
-
-              {/* Content */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8 z-10">
-                <span className="text-xs uppercase tracking-[0.25em] text-[#FF6B1A]/80 group-hover:text-[#FF6B1A] mb-3 transition-colors" style={{ fontFamily: "DM Sans, sans-serif" }}>
-                  {panel.overline}
-                </span>
-                <h3
-                  className="text-3xl md:text-4xl lg:text-5xl text-[#F5F5F5] leading-tight"
-                  style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
-                >
-                  {panel.line1}
-                  <br />
-                  <span className="text-[#FF6B1A]">{panel.line2}</span>
-                </h3>
-
-                <div className="mt-8 transition-all duration-300 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0">
-                  <span className="btn-gold py-2 px-6 text-xs uppercase tracking-wider font-semibold rounded-lg">
-                    Get Protected
-                  </span>
-                </div>
-              </div>
-            </Link>
-          </div>
-        ))}
-      </div>
-
-      {/* Header Statement at the bottom */}
-      <div className="absolute bottom-0 left-0 right-0 border-t border-[#262D3D]">
-        <div className="container-premium py-6 md:py-8">
-          <div className="text-center">
-            <p className="text-xs uppercase tracking-[0.2em] md:tracking-[0.3em] text-[#999999] mb-2 md:mb-3" style={{ fontFamily: "DM Sans, sans-serif" }}>
-              TRAVIO VEHICLE SECURITY
-            </p>
-            <h2 className="font-bold text-xl md:text-2xl lg:text-3xl text-[#F5F5F5] px-4" style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>
-              The ultimate protection <span className="text-[#FF6B1A]">for your vehicle.</span>
-            </h2>
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div
-        className="hidden md:flex absolute bottom-32 left-1/2 -translate-x-1/2 flex-col items-center gap-2 cursor-pointer z-20"
-        onClick={() => window.scrollTo({ top: window.innerHeight, behavior: "smooth" })}
-      >
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#555555]" style={{ fontFamily: "DM Sans, sans-serif" }}>Scroll</span>
-        <div className="w-6 h-10 rounded-full border border-[#262D3D] flex items-start justify-center p-2">
-          <div className="w-1.5 h-1.5 bg-[#FF6B1A] rounded-full animate-bounce" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Section 2: Trust Marquee ──────────────── */
 function TrustMarquee() {
   const items = [
     "Thatcham S5 Certified",
@@ -192,7 +54,6 @@ function TrustMarquee() {
           <span key={i} className="flex items-center flex-shrink-0">
             <span
               className="text-[#999999] uppercase tracking-widest text-[11px] px-6"
-              style={{ fontFamily: "DM Sans, sans-serif", fontWeight: 500 }}
             >
               {item}
             </span>
@@ -206,7 +67,7 @@ function TrustMarquee() {
 
 /* ─── Section 3: Brand Statement ───────────── */
 function BrandStatement() {
-  const ref = useScrollReveal();
+  const ref = useReveal();
 
   const stats = [
     { value: "S5", label: "Thatcham Certified" },
@@ -226,23 +87,21 @@ function BrandStatement() {
               <span
                 className="absolute -left-4 -top-10 text-[180px] leading-none select-none pointer-events-none"
                 style={{
-                  fontFamily: "Syne, sans-serif",
-                  fontWeight: 800,
                   color: "#FF6B1A",
-                  opacity: 0.06,
-                }}
+                  opacity: 0.06 }}
               >
                 01
               </span>
               <h2
                 className="text-4xl md:text-5xl mb-8 relative z-10"
-                style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
               >
-                Protection that matches
+            <span className="reveal-mask"><span data-reveal="line">
+              Protection that matches
                 <span className="text-[#FF6B1A]"> your vehicle.</span>
-              </h2>
+            </span></span>
+          </h2>
             </div>
-            <div className="space-y-5" style={{ fontFamily: "DM Sans, sans-serif" }}>
+            <div className="space-y-5">
               <p className="text-[#999999] leading-relaxed">
                 Your car is an investment. Whether it&apos;s a Porsche 911 on the
                 driveway, a McLaren in the garage, or a £120,000 motorhome on
@@ -263,11 +122,10 @@ function BrandStatement() {
             {stats.map((stat) => (
               <div
                 key={stat.value}
-                className="bg-[#111625] border border-[#262D3D] rounded-2xl p-6"
+                className="bg-[#111625] border border-[#262D3D] rounded-2xl p-6 hover-surface"
               >
                 <div
                   className="text-4xl md:text-5xl text-[#FF6B1A] mb-2 leading-none"
-                  style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
                 >
                   {stat.value}
                 </div>
@@ -285,7 +143,7 @@ function BrandStatement() {
 
 /* ─── Section 4: Product Categories Grid ───── */
 function ProductCategoriesGrid() {
-  const ref = useScrollReveal();
+  const ref = useReveal();
 
   const categories = [
     {
@@ -329,9 +187,8 @@ function ProductCategoriesGrid() {
           <p className="overline mb-4">BUILT FOR YOUR VEHICLE</p>
           <h2
             className="text-4xl md:text-5xl"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
           >
-            What do you want to protect?
+            <span className="reveal-mask"><span data-reveal="line">What do you want to protect?</span></span>
           </h2>
         </div>
 
@@ -340,7 +197,7 @@ function ProductCategoriesGrid() {
             <Link
               key={cat.name}
               href={cat.href}
-              className="glass-card group relative overflow-hidden"
+              className="glass-card hover-surface group relative overflow-hidden"
               data-reveal
             >
               {/* Background image */}
@@ -352,17 +209,15 @@ function ProductCategoriesGrid() {
                 <cat.icon className="h-8 w-8 text-[#FF6B1A] mb-5" />
                 <h3
                   className="text-2xl mb-2"
-                  style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
                 >
                   {cat.name}
                 </h3>
                 <p
                   className="text-[#555555] mb-5"
-                  style={{ fontFamily: "DM Sans, sans-serif" }}
                 >
                   {cat.desc}
                 </p>
-                <span className="text-[#FF6B1A] text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                <span className="text-[#FF6B1A] text-sm font-light flex items-center gap-1 group-hover:gap-2 transition-all">
                   Explore <ChevronRight className="h-4 w-4" />
                 </span>
               </div>
@@ -376,7 +231,7 @@ function ProductCategoriesGrid() {
 
 /* ─── Section 5: Threat Reality ─────────────── */
 function ThreatReality() {
-  const ref = useScrollReveal();
+  const ref = useReveal();
 
   return (
     <section className="section-padding bg-[#0B0F19]" ref={ref}>
@@ -388,8 +243,7 @@ function ThreatReality() {
               className="absolute inset-0 bg-cover bg-center"
               style={{
                 backgroundImage:
-                  "url(https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80)",
-              }}
+                  "url(https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80)" }}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-transparent to-[#0B0F19]/30" />
           </div>
@@ -399,14 +253,14 @@ function ThreatReality() {
             <p className="overline text-[#FF4444] mb-4">THE THREAT IS REAL</p>
             <h2
               className="text-3xl md:text-4xl mb-6"
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
             >
+            <span className="reveal-mask"><span data-reveal="line">
               A car is stolen every{" "}
               <span className="text-[#FF6B1A]">3 minutes</span> in the UK.
-            </h2>
+            </span></span>
+          </h2>
             <p
               className="text-[#999999] leading-relaxed mb-8"
-              style={{ fontFamily: "DM Sans, sans-serif" }}
             >
               Organised crime gangs target high-value vehicles specifically. They
               use relay devices to clone your keyless entry signal and are gone in
@@ -424,11 +278,10 @@ function ThreatReality() {
                 <div key={s.val} className="text-center">
                   <div
                     className="text-xl md:text-2xl text-[#FF6B1A] mb-1"
-                    style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
                   >
                     {s.val}
                   </div>
-                  <div className="text-[#555555] text-xs" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <div className="text-[#555555] text-xs">
                     {s.label}
                   </div>
                 </div>
@@ -447,7 +300,7 @@ function ThreatReality() {
 
 /* ─── Section 6: How It Works ───────────────── */
 function HowItWorks() {
-  const ref = useScrollReveal();
+  const ref = useReveal();
 
   const steps = [
     {
@@ -477,9 +330,8 @@ function HowItWorks() {
           <p className="overline mb-4">SIMPLE. SEAMLESS. CERTAIN.</p>
           <h2
             className="text-4xl md:text-5xl"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
           >
-            How Travio Works
+            <span className="reveal-mask"><span data-reveal="line">How Travio Works</span></span>
           </h2>
         </div>
 
@@ -494,11 +346,8 @@ function HowItWorks() {
                 <span
                   className="absolute text-[80px] leading-none select-none"
                   style={{
-                    fontFamily: "Syne, sans-serif",
-                    fontWeight: 800,
                     color: "#FF6B1A",
-                    opacity: 0.08,
-                  }}
+                    opacity: 0.08 }}
                 >
                   {step.num}
                 </span>
@@ -508,11 +357,10 @@ function HowItWorks() {
               </div>
               <h3
                 className="text-xl mb-3"
-                style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
               >
                 {step.title}
               </h3>
-              <p className="text-[#555555] text-sm leading-relaxed max-w-xs mx-auto" style={{ fontFamily: "DM Sans, sans-serif" }}>
+              <p className="text-[#555555] text-sm leading-relaxed max-w-xs mx-auto">
                 {step.desc}
               </p>
             </div>
@@ -525,7 +373,7 @@ function HowItWorks() {
 
 /* ─── Section 7: App Preview ─────────────────── */
 function AppPreview() {
-  const ref = useScrollReveal();
+  const ref = useReveal();
 
   const features = [
     { icon: Navigation, text: "Real-time location on a beautifully dark map" },
@@ -557,7 +405,7 @@ function AppPreview() {
                     <div className="bg-[#111625] rounded-xl p-3 mb-3">
                       <div className="flex items-center gap-2 mb-1">
                         <div className="w-2 h-2 rounded-full bg-[#FF6B1A] animate-pulse" />
-                        <span className="text-[8px] text-[#FF6B1A] font-medium tracking-widest uppercase" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                        <span className="text-[8px] text-[#FF6B1A] font-light tracking-widest uppercase">
                           PROTECTED · STATIONARY · LONDON, SW3
                         </span>
                       </div>
@@ -596,7 +444,7 @@ function AppPreview() {
                           key={action}
                           className="bg-[#111625] rounded-lg p-2 text-center border border-[#262D3D]"
                         >
-                          <div className="text-[7px] text-[#999999] font-medium" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                          <div className="text-[7px] text-[#999999] font-light">
                             {action}
                           </div>
                         </div>
@@ -615,11 +463,12 @@ function AppPreview() {
             <p className="overline mb-4">THE TRAVIO APP</p>
             <h2
               className="text-4xl md:text-5xl mb-6"
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
             >
+            <span className="reveal-mask"><span data-reveal="line">
               Total control.{" "}
               <span className="text-[#FF6B1A]">One app.</span>
-            </h2>
+            </span></span>
+          </h2>
 
             <ul className="space-y-4 mb-10">
               {features.map((feat) => (
@@ -627,7 +476,7 @@ function AppPreview() {
                   <div className="w-8 h-8 rounded-lg bg-[#1E2533] border border-[#262D3D] flex items-center justify-center flex-shrink-0 mt-0.5">
                     <feat.icon className="h-4 w-4 text-[#FF6B1A]" />
                   </div>
-                  <span className="text-[#999999] text-sm leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <span className="text-[#999999] text-sm leading-relaxed">
                     {feat.text}
                   </span>
                 </li>
@@ -642,10 +491,10 @@ function AppPreview() {
                 >
                   <Smartphone className="h-4 w-4 text-[#999999]" />
                   <div>
-                    <div className="text-[9px] text-[#555555]" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                    <div className="text-[9px] text-[#555555]">
                       Coming to
                     </div>
-                    <div className="text-xs text-[#F5F5F5] font-medium" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                    <div className="text-xs text-[#F5F5F5] font-light">
                       {store}
                     </div>
                   </div>
@@ -689,7 +538,6 @@ function VehicleMarquee() {
               className={`text-2xl px-8 flex-shrink-0 ${
                 i % 3 === 0 ? "text-[#FF6B1A]" : "text-[#262D3D]"
               }`}
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 400 }}
             >
               {v}
             </span>
@@ -701,95 +549,9 @@ function VehicleMarquee() {
   );
 }
 
-/* ─── Section 9: Testimonials ────────────────── */
-function Testimonials() {
-  const ref = useScrollReveal();
-
-  const testimonials = [
-    {
-      quote:
-        "My Ferrari 296 needed an S5 tracker for insurance — Travio had an engineer at my home in 24 hours. The app is genuinely beautiful.",
-      name: "James W.",
-      vehicle: "Ferrari 296 GTB Owner",
-    },
-    {
-      quote:
-        "We tour the UK in our Bürstner motorhome. Knowing Travio is monitoring it 24/7 while we sleep is priceless.",
-      name: "Sandra & Keith R.",
-      vehicle: "Motorhome Owners",
-    },
-    {
-      quote:
-        "The immobilisation feature alone is worth it. My Lamborghini Urus is in a public car park every day — I wouldn't leave it without Travio.",
-      name: "Daniel M.",
-      vehicle: "Lamborghini Urus Owner",
-    },
-  ];
-
-  return (
-    <section className="section-padding bg-[#0B0F19]" ref={ref}>
-      <div className="container-premium">
-        <div className="text-center mb-14" data-reveal>
-          <p className="overline mb-4">TRUSTED BY OWNERS</p>
-          <h2
-            className="text-4xl md:text-5xl"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
-          >
-            What our customers say
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map((t) => (
-            <div
-              key={t.name}
-              className="bg-[#111625] border border-[#262D3D] rounded-2xl p-8 relative hover:border-[#FF6B1A]/30 transition-colors duration-300"
-              data-reveal
-            >
-              {/* Gold quote mark */}
-              <div
-                className="absolute top-6 right-8 text-6xl leading-none select-none text-[#FF6B1A] opacity-20"
-                style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
-              >
-                "
-              </div>
-              {/* Stars */}
-              <div className="flex gap-1 mb-5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-[#FF6B1A] text-[#FF6B1A]" />
-                ))}
-              </div>
-              <p
-                className="text-[#F5F5F5] italic leading-relaxed mb-6 relative z-10"
-                style={{ fontFamily: "DM Sans, sans-serif" }}
-              >
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <div>
-                <div
-                  className="text-[#FF6B1A] font-bold"
-                  style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
-                >
-                  {t.name}
-                </div>
-                <div
-                  className="text-[#555555] text-sm"
-                  style={{ fontFamily: "DM Sans, sans-serif" }}
-                >
-                  {t.vehicle}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Section 10: Final CTA ──────────────────── */
+/* ─── Section 9: Final CTA ─────────────────────── */
 function FinalCTA() {
-  const ref = useScrollReveal();
+  const ref = useReveal();
 
   return (
     <section className="relative py-32 md:py-40 overflow-hidden" ref={ref}>
@@ -798,8 +560,7 @@ function FinalCTA() {
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage:
-            "url(https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&q=80)",
-        }}
+            "url(https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&q=80)" }}
       />
       <div className="absolute inset-0 bg-black/75" />
 
@@ -807,14 +568,14 @@ function FinalCTA() {
         <p className="overline mb-5">GET STARTED TODAY</p>
         <h2
           className="text-5xl md:text-6xl lg:text-7xl mb-6 max-w-3xl mx-auto leading-tight"
-          style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
         >
-          Your vehicle deserves{" "}
+            <span className="reveal-mask"><span data-reveal="line">
+              Your vehicle deserves{" "}
           <span className="text-[#FF6B1A]">the best protection.</span>
-        </h2>
+            </span></span>
+          </h2>
         <p
           className="text-[#999999] text-lg mb-10 max-w-lg mx-auto"
-          style={{ fontFamily: "DM Sans, sans-serif" }}
         >
           Thatcham-certified. App-controlled. Installed at your door.
         </p>
@@ -835,7 +596,9 @@ function FinalCTA() {
 export function HomePage() {
   return (
     <PageWrapper>
-      <HeroSection />
+      <HeroFilm>
+        <HeroBands />
+      </HeroFilm>
       <TrustMarquee />
       <BrandStatement />
       <ProductCategoriesGrid />
@@ -843,7 +606,6 @@ export function HomePage() {
       <HowItWorks />
       <AppPreview />
       <VehicleMarquee />
-      <Testimonials />
       <FinalCTA />
     </PageWrapper>
   );

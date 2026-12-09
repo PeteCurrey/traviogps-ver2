@@ -1,0 +1,283 @@
+/* ---------------------------------------------------------------
+   Hero film: four-layer legibility system.
+   Layers: global base scrim -> per-band scrim -> text-shadow -> chip.
+   Measured against the worst frame, not the average one.
+   --------------------------------------------------------------- */
+
+.hero-film { height: 1000vh; }
+
+.hero-stage { background: var(--av-abyss); }
+
+/* Poster paints first and wins the bandwidth race. */
+.hero-poster { z-index: 0; }
+
+/* The film fades in over the poster only once it can actually play,
+   so a slow connection never shows a black hole where the hero is. */
+.hero-video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity var(--av-dur-base) var(--av-ease-out);
+}
+.hero-video.is-ready { opacity: 1; }
+
+/* Layer 1: a quiet global base. Does the constant work so the per-band
+   scrims only have to cover the difference. */
+.hero-basescrim {
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom,
+      rgba(var(--av-scrim-rgb), .56) 0%,
+      rgba(var(--av-scrim-rgb), .30) 38%,
+      rgba(var(--av-scrim-rgb), .34) 72%,
+      rgba(var(--av-scrim-rgb), .62) 100%);
+}
+
+/* Layer 2: per-band scrim. --peak is set per band from the measured
+   worst frame beneath it; it is not a taste value and must not be
+   softened without re-running the contrast audit. */
+.hero-band {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  padding: clamp(1.5rem, 6vw, 7rem);
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at var(--sx, 28%) var(--sy, 46%),
+      rgba(var(--av-scrim-rgb), var(--peak, .62)) 0%,
+      rgba(var(--av-scrim-rgb), calc(var(--peak, .62) * .62)) 42%,
+      rgba(var(--av-scrim-rgb), 0) 78%);
+}
+
+/* Band 5 sits where segment 3's shadow actually fell: lower-right. */
+.hero-band[data-anchor='end'] {
+  --sx: 72%;
+  --sy: 68%;
+  align-content: end;
+  justify-items: end;
+  text-align: right;
+  padding-bottom: clamp(3rem, 9vh, 7rem);
+}
+.hero-band[data-anchor='end'] .hero-line,
+.hero-band[data-anchor='end'] .hero-lead { margin-left: auto; }
+.hero-band[data-anchor='end'] .hero-cta { justify-content: flex-end; }
+
+/* Below the fold-width where a right-anchored column gets cramped,
+   fall back to the full width so the CTA never crowds the edge. */
+@media (max-width: 720px) {
+  .hero-band[data-anchor='end'] {
+    --sx: 50%;
+    --sy: 64%;
+    justify-items: stretch;
+    text-align: left;
+  }
+  .hero-band[data-anchor='end'] .hero-cta { justify-content: flex-start; }
+}
+.hero-band > * { position: relative; }
+
+/* Interactive children of the live band must be clickable again. */
+.hero-band[data-live='true'] { pointer-events: auto; }
+
+/* Layer 3: the text-shadow token. Carries the small bright specks a
+   scrim cannot catch, like a lamp flaring behind a thin stroke. */
+.hero-copy { text-shadow: var(--av-tshadow); }
+
+.hero-line {
+  max-width: 18ch;
+  font-weight: 200;
+  line-height: .96;
+  letter-spacing: -.02em;
+  font-size: clamp(2.4rem, 7vw, 6.4rem);
+  color: var(--av-ivory);
+}
+.hero-lead {
+  max-width: 46ch;
+  margin-top: 1.4rem;
+  font-weight: 300;
+  line-height: 1.5;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: var(--av-ivory);
+}
+
+/* Masked line rise. Each line sits in its own clipping box so it
+   travels out from behind an edge rather than simply fading. */
+.hero-mask { overflow: hidden; display: block; }
+.hero-mask > span {
+  display: block;
+  transform: translate3d(0, calc((1 - var(--k, 1)) * 100%), 0);
+  will-change: transform;
+}
+
+/* ---------------------------------------------------------------
+   The end cards. They resolve over the film's final frame, so the
+   scrub hands straight to the choice rather than cutting to a new
+   section. --cards-k is written by the drive loop, 0 to 1.
+   --------------------------------------------------------------- */
+.hero-cards {
+  --cards-k: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  gap: clamp(.5rem, 1vw, 1rem);
+  padding: clamp(.5rem, 1.6vw, 1.75rem);
+  padding-top: calc(var(--nav-h, 4.25rem) + clamp(.4rem, 1.2vw, 1.75rem));
+  /* minmax(0,…) lets the rows actually shrink to the stage, instead of
+     being floored by content and pushing the last card off screen. */
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  box-sizing: border-box;
+  pointer-events: none;
+  opacity: var(--cards-k);
+}
+@media (min-width: 768px) {
+  .hero-cards {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: calc(var(--nav-h, 5rem) + clamp(.75rem, 1.6vw, 1.75rem));
+  }
+}
+
+.hero-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--av-line);
+  /* Each card lags the one before it, so they land as a sequence. */
+  --lag: calc(var(--cards-k) * 1.35 - var(--i) * 0.175);
+  --k2: clamp(0, var(--lag), 1);
+  opacity: var(--k2);
+  transform: translate3d(0, calc((1 - var(--k2)) * 26px), 0);
+  will-change: transform, opacity;
+}
+.hero-card:focus-visible {
+  outline: 2px solid var(--av-accent);
+  outline-offset: 4px;
+}
+
+.hero-card-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 900ms var(--av-ease-out);
+}
+.hero-card:hover .hero-card-img { transform: scale(1.05); }
+
+.hero-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(var(--av-scrim-rgb), .92) 0%,
+    rgba(var(--av-scrim-rgb), .55) 45%,
+    rgba(var(--av-scrim-rgb), .34) 100%);
+}
+
+.hero-card-body {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+/* The card gradient is only ~.55 alpha at mid-height, which is exactly
+   where the text sits and exactly where these images are brightest
+   (white vans, open sky). This pool carries the copy over them. */
+.hero-card-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(78% 54% at 50% 50%,
+    rgba(var(--av-scrim-rgb), .80) 0%,
+    rgba(var(--av-scrim-rgb), .55) 48%,
+    rgba(var(--av-scrim-rgb), 0) 82%);
+}
+
+.hero-card-overline {
+  font-size: .7rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: .25em;
+  color: var(--av-accent);
+  margin-bottom: .75rem;
+}
+.hero-card-title {
+  font-weight: 200;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  color: var(--av-ivory);
+}
+.hero-card-cta {
+  margin-top: clamp(.9rem, 2vh, 1.6rem);
+  font-size: .78rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--av-ivory);
+  border-bottom: 1px solid var(--av-line-strong);
+  padding-bottom: .3rem;
+  opacity: 0;
+  transition: opacity 300ms var(--av-ease-out), border-color 300ms var(--av-ease-out);
+}
+.hero-card:hover .hero-card-cta { opacity: 1; border-color: var(--av-ivory); }
+
+/* Reduced motion: the cards are simply present, composed with the rest. */
+[data-hero-mode='still'] .hero-cards { opacity: 1; pointer-events: auto; }
+[data-hero-mode='still'] .hero-card { opacity: 1; transform: none; }
+[data-hero-mode='still'] .hero-card-cta { opacity: 1; }
+
+/* Band one's entrance belongs to page load. It rises once, then stays put
+   while the scrub takes over. Reduced motion skips it entirely. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-band[data-first='true'] .hero-mask > span {
+    animation: hero-rise 1.15s var(--av-ease-out) both;
+  }
+  .hero-band[data-first='true'] .hero-mask:nth-of-type(2) > span {
+    animation-delay: .09s;
+  }
+}
+@keyframes hero-rise {
+  from { transform: translate3d(0, 100%, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+/* The loading ring: honest progress, never a fake spinner. */
+.hero-ring {
+  position: absolute;
+  right: clamp(1.5rem, 4vw, 3rem);
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  z-index: 4;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--av-accent) calc(var(--p) * 360deg),
+                             rgba(169,178,195,.16) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+}
+
+/* Reduced motion: no pin, no film, no scrub. One composed frame that
+   says the same thing, with every band's final state already in place. */
+[data-hero-mode='still'] .hero-film { height: auto; }
+[data-hero-mode='still'] .hero-stage { position: relative; height: 100svh; }
+[data-hero-mode='still'] .hero-video,
+[data-hero-mode='still'] .hero-ring { display: none; }
+[data-hero-mode='still'] .hero-band { position: absolute; }
+[data-hero-mode='still'] .hero-band:not(:last-child) { display: none; }
+[data-hero-mode='still'] .hero-band:last-child { opacity: 1; }
+[data-hero-mode='still'] .hero-mask > span { transform: none; }

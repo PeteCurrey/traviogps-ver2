@@ -51,7 +51,7 @@ export default function SolutionsPage() {
             transition={{ duration: 0.7 }}
           >
             <p className="text-sm uppercase tracking-[0.3em] text-accent mb-4">Industry Solutions</p>
-            <h1 className="font-bold text-display-2 md:text-display-1 text-foreground mb-6 leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+            <h1 className="font-light text-display-2 md:text-display-1 text-foreground mb-6 leading-tight">
               Fleet Tracking for <span className="text-accent">Every Industry</span>
             </h1>
             <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto leading-relaxed">
@@ -77,7 +77,7 @@ export default function SolutionsPage() {
                 <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
                   <industry.icon className="h-8 w-8 text-accent" />
                 </div>
-                <h2 className="font-bold text-2xl text-foreground mb-4" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                <h2 className="font-light text-2xl text-foreground mb-4">
                   {industry.title}
                 </h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">{industry.description}</p>
@@ -89,7 +89,7 @@ export default function SolutionsPage() {
                     </li>
                   ))}
                 </ul>
-                <Button asChild variant="ghost" className="text-accent hover:text-accent/80 p-0 h-auto group-hover:gap-3 transition-all font-semibold">
+                <Button asChild variant="ghost" className="text-accent hover:text-accent/80 p-0 h-auto group-hover:gap-3 transition-all font-light">
                   <Link href={industry.href} className="flex items-center gap-2">
                     Learn more <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -103,17 +103,17 @@ export default function SolutionsPage() {
       {/* CTA Section */}
       <section className="section-padding bg-accent/5">
         <div className="container-premium text-center">
-          <h2 className="font-bold text-display-3 text-foreground mb-4" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+          <h2 className="font-light text-display-3 text-foreground mb-4">
             Not Sure Which Solution Fits?
           </h2>
           <p className="text-muted-foreground mb-10 max-w-lg mx-auto text-lg leading-relaxed">
             Talk to our team and we'll recommend the right setup for your business requirements.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
+            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-light">
               <Link href="/get-quote">Get a Free Quote</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="font-semibold">
+            <Button asChild variant="outline" size="lg" className="font-light">
               <Link href="/book-demo">Book a Live Demo</Link>
             </Button>
           </div>

@@ -84,19 +84,16 @@ export function TiltCard({
       ref={ref}
       className={cn("relative overflow-hidden", className)}
       style={{
-        transformStyle: "preserve-3d",
-      }}
+        transformStyle: "preserve-3d" }}
       animate={{
         rotateX: transform.rotateX,
         rotateY: transform.rotateY,
-        scale: transform.scale,
-      }}
+        scale: transform.scale }}
       transition={{
         type: "spring",
         stiffness: 300,
         damping: 30,
-        mass: 0.5,
-      }}
+        mass: 0.5 }}
     >
       {children}
 
@@ -105,8 +102,7 @@ export function TiltCard({
         <motion.div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(255,255,255,${glareOpacity}) 0%, transparent 60%)`,
-          }}
+            background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(255,255,255,${glareOpacity}) 0%, transparent 60%)` }}
           animate={{ opacity: isHovered ? 1 : 0 }}
           transition={{ duration: 0.3 }}
         />

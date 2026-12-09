@@ -65,7 +65,7 @@ export default function BookDemoPage() {
               transition={{ duration: 0.7 }}
             >
               <p className="text-sm uppercase tracking-[0.3em] text-accent mb-4">Book a Demo</p>
-              <h1 className="font-bold text-display-3 md:text-display-2 text-foreground mb-6" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <h1 className="font-light text-display-3 md:text-display-2 text-foreground mb-6">
                 See Travio <span className="text-accent">in Action</span>
               </h1>
               <p className="text-muted-foreground mb-10 text-lg">
@@ -84,7 +84,7 @@ export default function BookDemoPage() {
                   >
                     <b.icon className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
                     <div>
-                      <h3 className="font-semibold text-foreground text-sm mb-1">{b.title}</h3>
+                      <h3 className="font-light text-foreground text-sm mb-1">{b.title}</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">{b.description}</p>
                     </div>
                   </motion.div>
@@ -99,7 +99,7 @@ export default function BookDemoPage() {
               transition={{ duration: 0.7, delay: 0.2 }}
             >
               <div className="bg-card border border-border/50 rounded-2xl p-8 shadow-glow">
-                <h3 className="font-bold text-xl text-foreground mb-6" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Schedule Your Free Session</h3>
+                <h3 className="font-light text-xl text-foreground mb-6">Schedule Your Free Session</h3>
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -123,7 +123,7 @@ export default function BookDemoPage() {
                     <Label htmlFor="message">Anything specific you'd like to see?</Label>
                     <Textarea id="message" rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us about your fleet requirements..." className="bg-background" />
                   </div>
-                  <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" disabled={loading}>
+                  <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-light" disabled={loading}>
                     {loading ? "Scheduling..." : "Book My Free Demo"}
                   </Button>
                 </form>

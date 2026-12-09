@@ -159,8 +159,8 @@ export default function TestimonialsAdminPage() {
             <MessageSquare className="h-7 w-7 text-accent" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Social Validation</h1>
-            <p className="text-muted-foreground font-medium">Manage customer feedback and featured industry partnerships</p>
+            <h1 className="text-3xl font-light text-foreground">Social Validation</h1>
+            <p className="text-muted-foreground font-light">Manage customer feedback and featured industry partnerships</p>
           </div>
         </div>
         <Button
@@ -168,7 +168,7 @@ export default function TestimonialsAdminPage() {
             setEditingTestimonial(defaultTestimonial);
             setIsDialogOpen(true);
           }}
-          className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg rounded-xl shadow-glow"
+          className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-light text-lg rounded-xl shadow-glow"
         >
           <Plus className="h-5 w-5 mr-3" />
           Register Feedback
@@ -204,12 +204,12 @@ export default function TestimonialsAdminPage() {
                   </div>
                   <div className="flex gap-2">
                     {testimonial.is_featured && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-accent text-accent-foreground shadow-sm">
+                      <span className="text-[10px] font-light uppercase tracking-wider px-3 py-1 rounded-full bg-accent text-accent-foreground shadow-sm">
                         Featured Highlight
                       </span>
                     )}
                     {!testimonial.is_published && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-muted text-muted-foreground border">
+                      <span className="text-[10px] font-light uppercase tracking-wider px-3 py-1 rounded-full bg-muted text-muted-foreground border">
                         Draft Status
                       </span>
                     )}
@@ -218,7 +218,7 @@ export default function TestimonialsAdminPage() {
                 
                 <div className="relative mb-8">
                   <Quote className="absolute -left-4 -top-4 h-12 w-12 text-accent/5 -z-10" />
-                  <p className="text-xl font-medium text-foreground leading-relaxed italic" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                  <p className="text-xl font-light text-foreground leading-relaxed italic">
                     "{testimonial.quote}"
                   </p>
                 </div>
@@ -232,15 +232,15 @@ export default function TestimonialsAdminPage() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center font-bold text-accent">
+                      <div className="w-full h-full flex items-center justify-center font-light text-accent">
                         {testimonial.author_name[0]}
                       </div>
                     )}
                   </div>
                   <div>
-                    <p className="font-bold text-foreground text-lg">{testimonial.author_name}</p>
+                    <p className="font-light text-foreground text-lg">{testimonial.author_name}</p>
                     {testimonial.author_location && (
-                      <p className="text-sm font-bold text-accent uppercase tracking-widest">{testimonial.author_location}</p>
+                      <p className="text-sm font-light text-accent uppercase tracking-widest">{testimonial.author_location}</p>
                     )}
                   </div>
                 </div>
@@ -280,14 +280,14 @@ export default function TestimonialsAdminPage() {
         {testimonials.length === 0 && (
           <div className="bg-secondary/20 border border-dashed border-border rounded-2xl py-24 text-center">
             <Quote className="h-16 w-16 mx-auto text-muted-foreground/30 mb-4" />
-            <h3 className="text-xl font-bold text-foreground mb-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Void of validation</h3>
-            <p className="text-muted-foreground max-w-sm mx-auto mb-8 font-medium">Add your first industry endorsement to populate the global social proof platform.</p>
+            <h3 className="text-xl font-light text-foreground mb-1">Void of validation</h3>
+            <p className="text-muted-foreground max-w-sm mx-auto mb-8 font-light">Add your first industry endorsement to populate the global social proof platform.</p>
             <Button
               onClick={() => {
                 setEditingTestimonial(defaultTestimonial);
                 setIsDialogOpen(true);
               }}
-              className="h-12 bg-accent hover:bg-accent/90 text-accent-foreground font-bold px-8 rounded-xl"
+              className="h-12 bg-accent hover:bg-accent/90 text-accent-foreground font-light px-8 rounded-xl"
             >
               <Plus className="h-4 w-4 mr-2" />
               Initialize Feedback
@@ -301,7 +301,7 @@ export default function TestimonialsAdminPage() {
         <DialogContent className="bg-card border-border max-w-2xl max-h-[90vh] overflow-y-auto p-0 rounded-2xl shadow-2xl">
           <div className="sticky top-0 z-10 bg-card/80 backdrop-blur-md border-b border-border p-6 flex items-center justify-between">
             <DialogHeader>
-              <DialogTitle className="text-2xl font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <DialogTitle className="text-2xl font-light">
                 {editingTestimonial?.id ? "Modify Feedback Record" : "Initialize Social Validation"}
               </DialogTitle>
             </DialogHeader>
@@ -311,52 +311,52 @@ export default function TestimonialsAdminPage() {
                   checked={editingTestimonial?.is_published ?? true}
                   onCheckedChange={(checked) => setEditingTestimonial(prev => prev ? { ...prev, is_published: checked } : null)}
                 />
-                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hidden sm:block">Publish</label>
+                <label className="text-[10px] font-light text-muted-foreground uppercase tracking-widest hidden sm:block">Publish</label>
               </div>
               <div className="flex items-center gap-2">
                 <Switch
                   checked={editingTestimonial?.is_featured ?? false}
                   onCheckedChange={(checked) => setEditingTestimonial(prev => prev ? { ...prev, is_featured: checked } : null)}
                 />
-                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hidden sm:block">Feature</label>
+                <label className="text-[10px] font-light text-muted-foreground uppercase tracking-widest hidden sm:block">Feature</label>
               </div>
             </div>
           </div>
 
           <div className="p-8 space-y-8">
             <div className="space-y-2">
-              <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Verbatim Quote *</label>
+              <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Verbatim Quote *</label>
               <Textarea
                 value={editingTestimonial?.quote || ""}
                 onChange={(e) => setEditingTestimonial(prev => prev ? { ...prev, quote: e.target.value } : null)}
-                className="bg-background border-border min-h-[160px] p-6 resize-none focus:ring-accent leading-relaxed italic text-lg font-medium"
+                className="bg-background border-border min-h-[160px] p-6 resize-none focus:ring-accent leading-relaxed italic text-lg font-light"
                 placeholder="Transcribe the professional endorsement exactly..."
               />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Author Nomenclature *</label>
+                <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Author Nomenclature *</label>
                 <Input
                   value={editingTestimonial?.author_name || ""}
                   onChange={(e) => setEditingTestimonial(prev => prev ? { ...prev, author_name: e.target.value } : null)}
-                  className="bg-background border-border h-12 font-bold focus:ring-accent"
+                  className="bg-background border-border h-12 font-light focus:ring-accent"
                   placeholder="e.g. Richard Branson"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Geographical Cluster</label>
+                <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Geographical Cluster</label>
                 <Input
                   value={editingTestimonial?.author_location || ""}
                   onChange={(e) => setEditingTestimonial(prev => prev ? { ...prev, author_location: e.target.value } : null)}
-                  className="bg-background border-border h-12 font-bold focus:ring-accent"
+                  className="bg-background border-border h-12 font-light focus:ring-accent"
                   placeholder="e.g. London HQ"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Author Visual Asset (URL)</label>
+              <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Author Visual Asset (URL)</label>
               <Input
                 value={editingTestimonial?.author_image || ""}
                 onChange={(e) => setEditingTestimonial(prev => prev ? { ...prev, author_image: e.target.value } : null)}
@@ -366,7 +366,7 @@ export default function TestimonialsAdminPage() {
             </div>
 
             <div className="space-y-4">
-              <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">Trust Metric (Star Rating)</label>
+              <label className="text-xs font-light text-muted-foreground uppercase tracking-wider block">Trust Metric (Star Rating)</label>
               <div className="flex gap-4 p-4 bg-secondary/30 rounded-2xl border border-border/50 justify-center">
                 {[1, 2, 3, 4, 5].map((num) => (
                   <button
@@ -387,13 +387,13 @@ export default function TestimonialsAdminPage() {
             </div>
 
             <div className="flex items-center gap-4 pt-8 border-t border-border shadow-[0_-20px_20px_-10px_rgba(0,0,0,0.05)]">
-              <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="h-14 flex-1 font-bold text-lg rounded-xl border-2">
+              <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="h-14 flex-1 font-light text-lg rounded-xl border-2">
                 Discard Changes
               </Button>
               <Button
                 onClick={handleSave}
                 disabled={isSaving}
-                className="h-14 flex-[2] bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg rounded-xl shadow-glow"
+                className="h-14 flex-[2] bg-accent hover:bg-accent/90 text-accent-foreground font-light text-lg rounded-xl shadow-glow"
               >
                 {isSaving ? "Synchronizing Record..." : "Confirm & Commit Feedback"}
               </Button>

@@ -32,14 +32,7 @@ export default function MotorhomesPage() {
       ]}
       uniqueFeature={{
         title: "Battery Health Monitoring",
-        desc: "Crucial for leisure vehicles in storage. The Travio app monitors your vehicle battery level and alerts you before it goes flat, ensuring your tracker (and vehicle) remains active when you need it most.",
-      }}
-      testimonial={{
-        quote:
-          "We tour the UK in our Bürstner motorhome. Knowing Travio is monitoring it 24/7 while we sleep, and even when it's in winter storage, is priceless. The battery alerts are incredibly useful.",
-        name: "Sandra & Keith R.",
-        vehicle: "Bürstner Motorhome Owners",
-      }}
+        desc: "Crucial for leisure vehicles in storage. The Travio app monitors your vehicle battery level and alerts you before it goes flat, ensuring your tracker (and vehicle) remains active when you need it most." }}
       faqs={[
         {
           q: "Is it suitable for caravans without engines?",

@@ -70,12 +70,11 @@ export function AppPage() {
           style={{ backgroundImage: "url(https://images.unsplash.com/photo-1621361365424-06f0e1eb5c49?w=1200&q=80)" }} />
         <div className="relative z-10 container-premium py-32 text-center">
           <p className="overline mb-5">THE TRAVIO APP</p>
-          <h1 className="text-5xl md:text-7xl mb-6 leading-tight"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>
+          <h1 className="text-5xl md:text-7xl mb-6 leading-tight">
             Your vehicle.
             <span className="text-[#FF6B1A] block">Always in your hand.</span>
           </h1>
-          <p className="text-[#999999] max-w-xl mx-auto leading-relaxed mb-4" style={{ fontFamily: "DM Sans, sans-serif" }}>
+          <p className="text-[#999999] max-w-xl mx-auto leading-relaxed mb-4">
             Available iOS and Android — coming soon.
           </p>
         </div>
@@ -86,14 +85,14 @@ export function AppPage() {
         <div className="container-premium">
           <div className="text-center mb-14" data-reveal>
             <p className="overline mb-4">APP FEATURES</p>
-            <h2 className="text-4xl" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Everything you need</h2>
+            <h2 className="text-4xl">Everything you need</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feat) => (
               <div key={feat.title} className="glass-card p-8" data-reveal>
                 <feat.icon className="h-8 w-8 text-[#FF6B1A] mb-5" />
-                <h3 className="text-xl mb-3" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>{feat.title}</h3>
-                <p className="text-[#555555] leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>{feat.desc}</p>
+                <h3 className="text-xl mb-3">{feat.title}</h3>
+                <p className="text-[#555555] leading-relaxed">{feat.desc}</p>
               </div>
             ))}
           </div>
@@ -112,7 +111,7 @@ export function AppPage() {
                     <div className="bg-[#111625] rounded-xl p-3 mb-3">
                       <div className="flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full bg-[#FF6B1A] animate-pulse" />
-                        <span className="text-[8px] text-[#FF6B1A] font-medium tracking-widest uppercase" style={{ fontFamily: "DM Sans, sans-serif" }}>PROTECTED · STATIONARY</span>
+                        <span className="text-[8px] text-[#FF6B1A] font-light tracking-widest uppercase">PROTECTED · STATIONARY</span>
                       </div>
                     </div>
                     <div className="bg-[#0F1923] rounded-xl h-32 mb-3 relative overflow-hidden">
@@ -129,7 +128,7 @@ export function AppPage() {
                     <div className="grid grid-cols-3 gap-1.5">
                       {["Live View", "Geofence", "Immobilise"].map((a) => (
                         <div key={a} className="bg-[#111625] rounded-lg p-2 text-center border border-[#262D3D]">
-                          <div className="text-[7px] text-[#999999]" style={{ fontFamily: "DM Sans, sans-serif" }}>{a}</div>
+                          <div className="text-[7px] text-[#999999]">{a}</div>
                         </div>
                       ))}
                     </div>
@@ -147,15 +146,15 @@ export function AppPage() {
         <div className="container-premium max-w-lg">
           <div className="text-center mb-10">
             <p className="overline mb-4">BE FIRST</p>
-            <h2 className="text-3xl md:text-4xl" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+            <h2 className="text-3xl md:text-4xl">
               Be first to know when Travio launches.
             </h2>
           </div>
           {submitted ? (
             <div className="text-center py-8">
               <div className="text-[#FF6B1A] text-5xl mb-4">✓</div>
-              <p className="text-[#F5F5F5] text-lg" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>You&apos;re on the list!</p>
-              <p className="text-[#999999] mt-2" style={{ fontFamily: "DM Sans, sans-serif" }}>We&apos;ll be in touch as soon as the app launches.</p>
+              <p className="text-[#F5F5F5] text-lg">You&apos;re on the list!</p>
+              <p className="text-[#999999] mt-2">We&apos;ll be in touch as soon as the app launches.</p>
             </div>
           ) : (
             <form onSubmit={handleWaitlist} className="space-y-4">
@@ -166,13 +165,11 @@ export function AppPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
                 className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors"
-                style={{ fontFamily: "DM Sans, sans-serif" }}
               />
               <select
                 value={vehicleType}
                 onChange={(e) => setVehicleType(e.target.value)}
                 className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#999999] focus:outline-none focus:border-[#FF6B1A] transition-colors appearance-none"
-                style={{ fontFamily: "DM Sans, sans-serif" }}
               >
                 <option value="">Vehicle type (optional)</option>
                 <option value="supercar">Supercar</option>

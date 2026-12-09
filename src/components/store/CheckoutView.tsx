@@ -86,14 +86,14 @@ export function CheckoutView() {
   if (lines.length === 0) {
     return (
       <div className="container-premium py-20">
-        <h1 className="mb-10 text-3xl font-extralight text-[#F5F5F5] md:text-4xl">Checkout</h1>
+        <h1 className="mb-10 text-3xl font-extralight text-av-ivory md:text-4xl">Checkout</h1>
         <EmptyState
           title="There is nothing to check out"
           description="Add a tracker, camera or plan to your basket and we will take it from there."
           action={
             <Link
               href="/store"
-              className="inline-flex rounded-full bg-[#FF6B1A] px-6 py-3 text-sm font-light text-[#0B0F19] hover:bg-[#FF8533]"
+              className="btn btn-primary"
             >
               Back to the store
             </Link>
@@ -159,7 +159,7 @@ export function CheckoutView() {
       discount_code: applied?.code ?? null,
       customer_note: [note, `Payment preference: ${paymentMethod === "bank_transfer" ? "bank transfer" : "card when we call"}`]
         .filter(Boolean)
-        .join(" — "),
+        .join(" · "),
       items: lines.map((l) => ({
         product_id: l.productId,
         variant_id: l.variantId,
@@ -175,7 +175,7 @@ export function CheckoutView() {
     }
 
     // The confirmation page needs the email to look the order up, but an email
-    // address does not belong in a URL — hand it over in sessionStorage instead.
+    // address does not belong in a URL, so it is handed over in sessionStorage.
     try {
       window.sessionStorage.setItem(
         "travio.store.last-order",
@@ -191,16 +191,16 @@ export function CheckoutView() {
 
   return (
     <div className="container-premium py-14 md:py-20">
-      <h1 className="text-3xl font-extralight text-[#F5F5F5] md:text-4xl">Checkout</h1>
-      <p className="mt-2 flex items-center gap-2 text-sm font-light text-[#777E8E]">
-        <Lock className="h-3.5 w-3.5 text-[#FF6B1A]" />
+      <h1 className="text-3xl font-extralight text-av-ivory md:text-4xl">Checkout</h1>
+      <p className="mt-2 flex items-center gap-2 text-sm font-light text-av-graphite">
+        <Lock className="h-3.5 w-3.5 text-av-accent" />
         Your details are sent over an encrypted connection. We never store card numbers.
       </p>
 
       {submitError && (
-        <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#FF6B6B]/40 bg-[#FF6B6B]/10 px-5 py-4">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B6B]" />
-          <p className="text-sm font-light text-[#FFC9C9]">{submitError}</p>
+        <div className="mt-8 flex items-start gap-3 r-card border border-av-bad/40 bg-av-bad/10 px-5 py-4">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-av-bad" />
+          <p className="text-sm font-light text-av-bad">{submitError}</p>
         </div>
       )}
 
@@ -245,21 +245,21 @@ export function CheckoutView() {
                   type="button"
                   onClick={() => setFulfilment(value)}
                   className={cn(
-                    "flex flex-col rounded-2xl border p-5 text-left transition-colors",
+                    "flex flex-col r-card border p-5 text-left transition-colors",
                     fulfilment === value
-                      ? "border-[#FF6B1A] bg-[#FF6B1A]/10"
-                      : "border-[#262D3D] hover:border-[#3A4253]"
+                      ? "border-av-accent bg-av-accent/10"
+                      : "border-av-line hover:border-av-line-strong"
                   )}
                 >
-                  <Icon className="h-4 w-4 text-[#FF6B1A]" />
-                  <span className="mt-3 text-sm font-light text-[#F5F5F5]">{title}</span>
-                  <span className="mt-1.5 text-xs font-light leading-relaxed text-[#999999]">{body}</span>
+                  <Icon className="h-4 w-4 text-av-accent" />
+                  <span className="mt-3 text-sm font-light text-av-ivory">{title}</span>
+                  <span className="mt-1.5 text-xs font-light leading-relaxed text-av-mist">{body}</span>
                 </button>
               ))}
             </div>
 
             {requiresFitting && fulfilment === "delivery" && (
-              <p className="mt-4 flex items-start gap-2 rounded-xl border border-[#FFB020]/40 bg-[#FFB020]/10 px-4 py-3 text-xs font-light leading-relaxed text-[#FFD79A]">
+              <p className="mt-4 flex items-start gap-2 r-card border border-av-warn/40 bg-av-warn/10 px-4 py-3 text-xs font-light leading-relaxed text-av-warn">
                 <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 Your basket includes hardware that must be fitted by a Thatcham-trained engineer for
                 your insurer to accept it. Choose “Fitted at my address” unless you have your own
@@ -280,17 +280,17 @@ export function CheckoutView() {
                     type="button"
                     onClick={() => setShippingOption(value)}
                     className={cn(
-                      "flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors",
+                      "flex items-center justify-between r-card border px-4 py-3 text-left transition-colors",
                       shippingOption === value
-                        ? "border-[#FF6B1A] bg-[#FF6B1A]/10"
-                        : "border-[#262D3D] hover:border-[#3A4253]"
+                        ? "border-av-accent bg-av-accent/10"
+                        : "border-av-line hover:border-av-line-strong"
                     )}
                   >
                     <span>
-                      <span className="block text-sm font-light text-[#F5F5F5]">{title}</span>
-                      <span className="block text-xs font-light text-[#777E8E]">{body}</span>
+                      <span className="block text-sm font-light text-av-ivory">{title}</span>
+                      <span className="block text-xs font-light text-av-graphite">{body}</span>
                     </span>
-                    <span className="text-sm font-light text-[#C9CFDB]">
+                    <span className="text-sm font-light text-av-mist">
                       {subtotalPence >= settings.free_shipping_threshold_pence
                         ? "Free"
                         : formatPrice(price)}
@@ -346,18 +346,18 @@ export function CheckoutView() {
               />
             </div>
 
-            <label className="mt-5 flex cursor-pointer items-center gap-3 text-sm font-light text-[#C9CFDB]">
+            <label className="mt-5 flex cursor-pointer items-center gap-3 text-sm font-light text-av-mist">
               <input
                 type="checkbox"
                 checked={billingSame}
                 onChange={(e) => setBillingSame(e.target.checked)}
-                className="h-4 w-4 accent-[#FF6B1A]"
+                className="h-4 w-4 accent-av-accent"
               />
               Billing address is the same
             </label>
 
             {!billingSame && (
-              <div className="mt-5 grid gap-4 border-t border-[#262D3D] pt-5 sm:grid-cols-2">
+              <div className="mt-5 grid gap-4 border-t border-av-line pt-5 sm:grid-cols-2">
                 <Field
                   label="Billing address line 1"
                   value={billing.line1 ?? ""}
@@ -417,7 +417,7 @@ export function CheckoutView() {
 
           {/* 5. Payment */}
           <Section step={fulfilment === "mobile_fitting" ? 5 : 4} title="Payment">
-            <p className="mb-4 text-sm font-light leading-relaxed text-[#999999]">
+            <p className="mb-4 text-sm font-light leading-relaxed text-av-mist">
               Card payment is not taken on this page. Place the order and we will confirm stock and
               your fitting slot, then take payment by the method you choose here.
             </p>
@@ -426,7 +426,7 @@ export function CheckoutView() {
                 [
                   [
                     "card_on_fitting",
-                    "Card — we call you",
+                    "Card, we call you",
                     "We ring to confirm the slot and take payment by card on a recorded line.",
                     CreditCard,
                   ],
@@ -443,28 +443,28 @@ export function CheckoutView() {
                   type="button"
                   onClick={() => setPaymentMethod(value)}
                   className={cn(
-                    "flex flex-col rounded-2xl border p-5 text-left transition-colors",
+                    "flex flex-col r-card border p-5 text-left transition-colors",
                     paymentMethod === value
-                      ? "border-[#FF6B1A] bg-[#FF6B1A]/10"
-                      : "border-[#262D3D] hover:border-[#3A4253]"
+                      ? "border-av-accent bg-av-accent/10"
+                      : "border-av-line hover:border-av-line-strong"
                   )}
                 >
-                  <Icon className="h-4 w-4 text-[#FF6B1A]" />
-                  <span className="mt-3 text-sm font-light text-[#F5F5F5]">{title}</span>
-                  <span className="mt-1.5 text-xs font-light leading-relaxed text-[#999999]">{body}</span>
+                  <Icon className="h-4 w-4 text-av-accent" />
+                  <span className="mt-3 text-sm font-light text-av-ivory">{title}</span>
+                  <span className="mt-1.5 text-xs font-light leading-relaxed text-av-mist">{body}</span>
                 </button>
               ))}
             </div>
 
             <label className="mt-6 block">
-              <span className="mb-2 block text-[11px] font-light uppercase tracking-[0.18em] text-[#777E8E]">
+              <span className="mb-2 block t-label text-av-graphite">
                 Anything we should know? (optional)
               </span>
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 rows={3}
-                className="w-full rounded-xl border border-[#262D3D] bg-[#0B0F19] px-4 py-3 text-sm font-light text-[#F5F5F5] placeholder:text-[#555C6B] focus:border-[#FF6B1A] focus:outline-none"
+                className="field"
                 placeholder="Gated driveway, parking restrictions, insurer requirements…"
               />
             </label>
@@ -474,26 +474,26 @@ export function CheckoutView() {
         {/* Summary */}
         <aside>
           <div className="lg:sticky lg:top-[180px]">
-            <div className="rounded-2xl border border-[#262D3D] bg-[#111625] p-6">
-              <h2 className="text-sm font-light uppercase tracking-[0.18em] text-[#F5F5F5]">
+            <div className="r-card border border-av-line bg-av-panel p-6">
+              <h2 className="t-label-lg text-av-ivory">
                 Order summary
               </h2>
 
-              <ul className="mt-5 space-y-4 border-b border-[#262D3D] pb-5">
+              <ul className="mt-5 space-y-4 border-b border-av-line pb-5">
                 {lines.map((l) => (
                   <li
                     key={`${l.productId}-${l.variantId ?? "base"}`}
                     className="flex items-start justify-between gap-4 text-sm font-light"
                   >
                     <span className="min-w-0">
-                      <span className="block text-[#F5F5F5]">
+                      <span className="block text-av-ivory">
                         {l.quantity} × {l.name}
                       </span>
                       {l.variantName && (
-                        <span className="block text-xs text-[#777E8E]">{l.variantName}</span>
+                        <span className="block text-xs text-av-graphite">{l.variantName}</span>
                       )}
                     </span>
-                    <span className="shrink-0 text-[#C9CFDB]">
+                    <span className="shrink-0 text-av-mist">
                       {formatPrice(l.pricePence * l.quantity)}
                     </span>
                   </li>
@@ -502,33 +502,33 @@ export function CheckoutView() {
 
               <div className="mt-5 space-y-3 text-sm font-light">
                 <div className="flex justify-between">
-                  <span className="text-[#999999]">Subtotal</span>
-                  <span className="text-[#F5F5F5]">{formatPrice(subtotalPence)}</span>
+                  <span className="text-av-mist">Subtotal</span>
+                  <span className="text-av-ivory">{formatPrice(subtotalPence)}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between">
-                    <span className="text-[#999999]">Discount ({applied?.code})</span>
-                    <span className="text-[#4ADE80]">−{formatPrice(discount)}</span>
+                    <span className="text-av-mist">Discount ({applied?.code})</span>
+                    <span className="text-av-ok">−{formatPrice(discount)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span className="text-[#999999]">{isDelivery ? "Delivery" : "Fitting"}</span>
-                  <span className={shipping === 0 ? "text-[#4ADE80]" : "text-[#F5F5F5]"}>
+                  <span className="text-av-mist">{isDelivery ? "Delivery" : "Fitting"}</span>
+                  <span className={shipping === 0 ? "text-av-ok" : "text-av-ivory"}>
                     {shipping === 0 ? (isDelivery ? "Free" : "Included") : formatPrice(shipping)}
                   </span>
                 </div>
               </div>
 
-              <div className="mt-5 flex items-baseline justify-between border-t border-[#262D3D] pt-5">
-                <span className="text-sm font-light text-[#999999]">Total today</span>
-                <span className="text-2xl font-extralight text-[#F5F5F5]">{formatPrice(total)}</span>
+              <div className="mt-5 flex items-baseline justify-between border-t border-av-line pt-5">
+                <span className="text-sm font-light text-av-mist">Total today</span>
+                <span className="text-2xl font-extralight text-av-ivory">{formatPrice(total)}</span>
               </div>
-              <p className="mt-1 text-xs font-light text-[#555C6B]">
+              <p className="mt-1 text-xs font-light text-av-graphite">
                 Includes {formatPrice(vat)} VAT
               </p>
 
               {(subscriptionTotals.yearly > 0 || subscriptionTotals.monthly > 0) && (
-                <p className="mt-3 text-xs font-light text-[#777E8E]">
+                <p className="mt-3 text-xs font-light text-av-graphite">
                   Monitoring starts after installation:{" "}
                   {subscriptionTotals.yearly > 0 && `${formatPrice(subscriptionTotals.yearly)} a year`}
                   {subscriptionTotals.yearly > 0 && subscriptionTotals.monthly > 0 && " and "}
@@ -539,10 +539,10 @@ export function CheckoutView() {
               )}
 
               {/* Discount */}
-              <div className="mt-6 border-t border-[#262D3D] pt-6">
+              <div className="mt-6 border-t border-av-line pt-6">
                 <label
                   htmlFor="checkout-code"
-                  className="mb-2 flex items-center gap-2 text-[11px] font-light uppercase tracking-[0.18em] text-[#777E8E]"
+                  className="mb-2 flex items-center gap-2 t-label text-av-graphite"
                 >
                   <Tag className="h-3 w-3" /> Discount code
                 </label>
@@ -551,19 +551,19 @@ export function CheckoutView() {
                     id="checkout-code"
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
-                    className="h-11 min-w-0 flex-1 rounded-full border border-[#262D3D] bg-[#0B0F19] px-4 text-sm font-light uppercase text-[#F5F5F5] focus:border-[#FF6B1A] focus:outline-none"
+                    className="field min-w-0 flex-1 uppercase"
                   />
                   <button
                     type="button"
                     onClick={applyCode}
-                    className="shrink-0 rounded-full border border-[#262D3D] px-4 text-sm font-light text-[#F5F5F5] hover:border-[#FF6B1A]/50 hover:text-[#FF6B1A]"
+                    className="btn btn-secondary shrink-0"
                   >
                     Apply
                   </button>
                 </div>
-                {codeError && <p className="mt-2 text-xs font-light text-[#FF6B6B]">{codeError}</p>}
+                {codeError && <p className="mt-2 text-xs font-light text-av-bad">{codeError}</p>}
                 {applied && (
-                  <p className="mt-2 flex items-center gap-1.5 text-xs font-light text-[#4ADE80]">
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-light text-av-ok">
                     <Check className="h-3 w-3" />
                     {applied.freeShipping ? "Free delivery applied" : `${applied.code} applied`}
                   </p>
@@ -574,17 +574,17 @@ export function CheckoutView() {
                 type="button"
                 onClick={submit}
                 disabled={isSubmitting}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#FF6B1A] px-6 py-4 text-sm font-light text-[#0B0F19] transition-colors hover:bg-[#FF8533] disabled:opacity-60"
+                className="btn btn-primary w-full mt-6 disabled:opacity-60"
               >
                 {isSubmitting ? "Placing order…" : "Place order"}
               </button>
-              <p className="mt-3 text-center text-xs font-light text-[#555C6B]">
+              <p className="mt-3 text-center text-xs font-light text-av-graphite">
                 By placing this order you accept our{" "}
-                <Link href="/terms" className="underline hover:text-[#999999]">
+                <Link href="/terms" className="underline hover:text-av-mist">
                   terms
                 </Link>{" "}
                 and{" "}
-                <Link href="/privacy" className="underline hover:text-[#999999]">
+                <Link href="/privacy" className="underline hover:text-av-mist">
                   privacy policy
                 </Link>
                 .
@@ -607,9 +607,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-[#262D3D] bg-[#111625] p-6 md:p-8">
-      <h2 className="mb-6 flex items-center gap-3 text-lg font-light text-[#F5F5F5]">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#FF6B1A]/40 text-xs font-light text-[#FF6B1A]">
+    <section className="r-card border border-av-line bg-av-panel p-6 md:p-8">
+      <h2 className="mb-6 flex items-center gap-3 text-lg font-light text-av-ivory">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-av-accent/40 text-xs font-light text-av-accent">
           {step}
         </span>
         {title}
@@ -643,7 +643,7 @@ function Field({
     <div className={className}>
       <label
         htmlFor={id}
-        className="mb-2 block text-[11px] font-light uppercase tracking-[0.14em] text-[#777E8E]"
+        className="mb-2 block t-label text-av-graphite"
       >
         {label}
       </label>
@@ -655,14 +655,14 @@ function Field({
         aria-invalid={!!error}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
-          "h-12 w-full rounded-xl border bg-[#0B0F19] px-4 text-sm font-light text-[#F5F5F5] transition-colors focus:outline-none",
-          error ? "border-[#FF6B6B]" : "border-[#262D3D] focus:border-[#FF6B1A]"
+          "field",
+          error && "field-invalid"
         )}
       />
       {error ? (
-        <p className="mt-1.5 text-xs font-light text-[#FF6B6B]">{error}</p>
+        <p className="mt-1.5 text-xs font-light text-av-bad">{error}</p>
       ) : hint ? (
-        <p className="mt-1.5 text-xs font-light text-[#555C6B]">{hint}</p>
+        <p className="mt-1.5 text-xs font-light text-av-graphite">{hint}</p>
       ) : null}
     </div>
   );

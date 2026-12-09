@@ -85,12 +85,12 @@ export function TheftRiskScorePage() {
               <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
                 <div className="inline-flex items-center gap-2 bg-[#111625] border border-[#262D3D] px-4 py-2 rounded-full mb-6">
                   <Activity className="h-4 w-4 text-[#FF6B1A]" />
-                  <span className="text-xs uppercase tracking-widest text-[#999999]" style={{ fontFamily: "DM Sans, sans-serif" }}>AI-Powered Analysis</span>
+                  <span className="text-xs uppercase tracking-widest text-[#999999]">AI-Powered Analysis</span>
                 </div>
-                <h1 className="text-4xl md:text-6xl mb-6" style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>
+                <h1 className="text-4xl md:text-6xl mb-6">
                   What is your vehicle's <span className="text-[#FF6B1A]">true theft risk?</span>
                 </h1>
-                <p className="text-[#999999] mb-10 text-lg leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                <p className="text-[#999999] mb-10 text-lg leading-relaxed">
                   Our AI engine analyzes national crime databases, local postcode data, and model-specific vulnerabilities to calculate the exact theft probability of your vehicle.
                 </p>
                 
@@ -98,23 +98,23 @@ export function TheftRiskScorePage() {
                   <form onSubmit={handleAnalyze} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-xs text-[#999999] uppercase tracking-wider" style={{ fontFamily: "DM Sans, sans-serif" }}>Make</label>
+                        <label className="text-xs text-[#999999] uppercase tracking-wider">Make</label>
                         <input required value={formData.make} onChange={(e)=>setFormData({...formData, make: e.target.value})} placeholder="e.g. Range Rover" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-xs text-[#999999] uppercase tracking-wider" style={{ fontFamily: "DM Sans, sans-serif" }}>Model</label>
+                        <label className="text-xs text-[#999999] uppercase tracking-wider">Model</label>
                         <input required value={formData.model} onChange={(e)=>setFormData({...formData, model: e.target.value})} placeholder="e.g. Sport SVR" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-xs text-[#999999] uppercase tracking-wider" style={{ fontFamily: "DM Sans, sans-serif" }}>Year</label>
+                        <label className="text-xs text-[#999999] uppercase tracking-wider">Year</label>
                         <input required value={formData.year} onChange={(e)=>setFormData({...formData, year: e.target.value})} placeholder="e.g. 2023" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-xs text-[#999999] uppercase tracking-wider" style={{ fontFamily: "DM Sans, sans-serif" }}>Postcode (First half)</label>
+                        <label className="text-xs text-[#999999] uppercase tracking-wider">Postcode (First half)</label>
                         <input required value={formData.postcode} onChange={(e)=>setFormData({...formData, postcode: e.target.value})} placeholder="e.g. SW3" className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-xs text-[#999999] uppercase tracking-wider" style={{ fontFamily: "DM Sans, sans-serif" }}>Overnight Parking</label>
+                        <label className="text-xs text-[#999999] uppercase tracking-wider">Overnight Parking</label>
                         <select value={formData.parking} onChange={(e)=>setFormData({...formData, parking: e.target.value})} className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors appearance-none">
                           <option value="garage">Secure Garage</option>
                           <option value="driveway">Driveway</option>
@@ -122,7 +122,7 @@ export function TheftRiskScorePage() {
                         </select>
                       </div>
                       <div className="space-y-2">
-                        <label className="text-xs text-[#999999] uppercase tracking-wider" style={{ fontFamily: "DM Sans, sans-serif" }}>Keyless Entry / Start?</label>
+                        <label className="text-xs text-[#999999] uppercase tracking-wider">Keyless Entry / Start?</label>
                         <select value={formData.keyless} onChange={(e)=>setFormData({...formData, keyless: e.target.value})} className="w-full bg-[#0B0F19] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A] transition-colors appearance-none">
                           <option value="yes">Yes</option>
                           <option value="no">No</option>
@@ -144,9 +144,9 @@ export function TheftRiskScorePage() {
                   <div className="absolute inset-0 border-4 border-[#FF6B1A] rounded-full border-t-transparent animate-spin" />
                   <Activity className="h-10 w-10 text-[#FF6B1A] animate-pulse" />
                 </div>
-                <h2 className="text-3xl mb-4" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>AI is analyzing your risk...</h2>
+                <h2 className="text-3xl mb-4">AI is analyzing your risk...</h2>
                 <div className="h-6 overflow-hidden">
-                  <div className="animate-[slideUp_2s_ease-in-out_infinite] flex flex-col text-[#999999]" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <div className="animate-[slideUp_2s_ease-in-out_infinite] flex flex-col text-[#999999]">
                     <span>Cross-referencing DVLA theft statistics...</span>
                     <span>Analyzing postcode crime rates...</span>
                     <span>Checking known keyless vulnerabilities...</span>
@@ -167,7 +167,7 @@ export function TheftRiskScorePage() {
                   <p className="overline mb-6">RISK ANALYSIS COMPLETE</p>
                   
                   <div className="flex flex-col items-center justify-center mb-8">
-                    <div className="text-[120px] leading-none mb-4" style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>
+                    <div className="text-[120px] leading-none mb-4">
                       <span className={riskLevel === 'critical' || riskLevel === 'high' ? 'text-[#FF4444]' : 'text-[#FF6B1A]'}>
                         {score}
                       </span>
@@ -177,13 +177,13 @@ export function TheftRiskScorePage() {
                       borderColor: riskLevel === 'critical' || riskLevel === 'high' ? '#FF4444' : '#FF6B1A'
                     }}>
                       <ShieldAlert className={`h-4 w-4 ${riskLevel === 'critical' || riskLevel === 'high' ? 'text-[#FF4444]' : 'text-[#FF6B1A]'}`} />
-                      <span className="text-xs uppercase tracking-widest text-[#F5F5F5]" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                      <span className="text-xs uppercase tracking-widest text-[#F5F5F5]">
                         {riskLevel} RISK
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-[#F5F5F5] text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <p className="text-[#F5F5F5] text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto">
                     {analysisText}
                   </p>
 

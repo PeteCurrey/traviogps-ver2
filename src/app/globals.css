@@ -13,15 +13,48 @@
 @layer base {
   :root {
     /* Core palette */
-    --travio-bg: #0B0F19;
-    --travio-surface: #111625;
-    --travio-surface-raised: #1E2533;
+    /* ---- Avorria house roles, Travio colour override ---- */
+    /* Surfaces */
+    --av-abyss:   #060A12;
+    --av-canvas:  #0B0F19;
+    --av-panel:   #111625;
+    --av-raised:  #1E2533;
+    --av-line:        rgba(169, 178, 195, .14);
+    --av-line-strong: rgba(169, 178, 195, .32);
+
+    /* Text (measured on --av-canvas) */
+    --av-ivory:    #F5F5F5;  /* 15.8:1 */
+    --av-mist:     #999999;  /*  6.4:1 */
+    --av-graphite: #7C869A;  /*  4.6:1 */
+
+    /* Accent: Travio orange, 6.7:1 on canvas */
+    --av-accent:      #FF6B1A;
+    --av-accent-hover:#FF8533;
+    --av-accent-soft: color-mix(in oklab, var(--av-accent) 22%, transparent);
+
+    /* Scrim over footage */
+    --av-scrim-rgb: 6, 10, 18;
+    --av-tshadow: 0 1px 2px rgba(6, 10, 18, .95),
+                  0 3px 12px rgba(6, 10, 18, .78),
+                  0 10px 44px rgba(6, 10, 18, .8);
+
+    /* Motion tokens */
+    --av-ease-out:   cubic-bezier(.16, 1, .3, 1);
+    --av-ease-inout: cubic-bezier(.65, 0, .35, 1);
+    --av-dur-fast: 240ms;
+    --av-dur-base: 700ms;
+    --av-dur-slow: 1400ms;
+
+    /* Legacy aliases, kept so existing components keep compiling */
+    --travio-bg: var(--av-canvas);
+    --travio-surface: var(--av-panel);
+    --travio-surface-raised: var(--av-raised);
     --travio-border: #262D3D;
-    --travio-gold: #FF6B1A;
-    --travio-gold-hover: #FF8533;
-    --travio-text: #F5F5F5;
-    --travio-text-secondary: #999999;
-    --travio-text-muted: #555555;
+    --travio-gold: var(--av-accent);
+    --travio-gold-hover: var(--av-accent-hover);
+    --travio-text: var(--av-ivory);
+    --travio-text-secondary: var(--av-mist);
+    --travio-text-muted: var(--av-graphite);
     --travio-white: #FFFFFF;
     --travio-danger: #FF4444;
 
@@ -45,7 +78,7 @@
     --border: 220 15% 18%;
     --input: 220 15% 16%;
     --ring: 24 95% 53%;
-    --radius: 1rem;
+    --radius: 4px;
 
     /* Sidebar tokens */
     --sidebar-background: 220 22% 10%;
@@ -60,6 +93,8 @@
 }
 
 @layer base {
+  strong, b, th { font-weight: 300; }
+
   * {
     @apply border-border;
     box-sizing: border-box;
@@ -74,7 +109,7 @@
     background-color: #0B0F19;
     color: #F5F5F5;
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-    font-weight: 400;
+    font-weight: 300;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -82,7 +117,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Syne', sans-serif;
-    font-weight: 700;
+    font-weight: 300;
     color: #F5F5F5;
     letter-spacing: -0.02em;
   }
@@ -111,7 +146,7 @@
     background-color: #FF6B1A;
     color: #0B0F19;
     font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
+    font-weight: 300;
     border-radius: 9999px;
     padding: 0.75rem 2rem;
     transition: background-color 200ms ease-out, transform 200ms ease-out;
@@ -132,7 +167,7 @@
     background-color: transparent;
     color: #F5F5F5;
     font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
+    font-weight: 300;
     border-radius: 9999px;
     padding: 0.75rem 2rem;
     transition: all 200ms ease-out;
@@ -153,7 +188,7 @@
   .overline {
     font-family: 'DM Sans', sans-serif;
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 300;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: #FF6B1A;
@@ -192,7 +227,7 @@
   .gold-tick-list li::before {
     content: '✓';
     color: #FF6B1A;
-    font-weight: 700;
+    font-weight: 300;
     flex-shrink: 0;
     margin-top: 0.05rem;
   }
@@ -361,4 +396,94 @@
   .bg-surface-raised { background-color: #1E2533; }
   .border-gold { border-color: #FF6B1A; }
   .border-travio { border-color: #262D3D; }
+}
+
+/* ---------------------------------------------------------------
+   Brand layer. The Travio wordmark is a logo, not running text,
+   so it keeps its Space Grotesk 700 and is deliberately exempt
+   from the 200/300 weight rule that governs everything else.
+   --------------------------------------------------------------- */
+.brand-wordmark {
+  font-family: var(--font-brand), system-ui, sans-serif;
+  font-weight: 700;
+}
+
+/* While the splash is up, nothing underneath should scroll past it. */
+html[data-splash="on"], html[data-splash="on"] body {
+  overflow: hidden;
+}
+
+
+/* ───────────────────────────────────────────────────────────
+   Section motion: masked line rise, and the house hover set.
+   Entrances live in useReveal.ts; these are the resting and
+   hover states they land in.
+   ─────────────────────────────────────────────────────────── */
+
+/* A masked line needs a clipping parent, or the rise shows the
+   text sliding in from outside its own box. */
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+}
+
+/* Surfaces lift a little and their edge brightens. Deliberately
+   small: the film is the drama, these are supporting. */
+.hover-surface {
+  transition:
+    transform var(--av-dur-fast) var(--av-ease-out),
+    border-color var(--av-dur-fast) var(--av-ease-out),
+    background-color var(--av-dur-fast) var(--av-ease-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hover-surface:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: var(--av-line-strong);
+    background-color: var(--av-raised);
+  }
+}
+/* Reduced motion still gets the state change, just not the travel. */
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .hover-surface:hover {
+    border-color: var(--av-line-strong);
+    background-color: var(--av-raised);
+  }
+}
+
+/* Media inside a hovered surface eases in rather than snapping. */
+.hover-surface img,
+.hover-surface .hover-zoom {
+  transition: transform var(--av-dur-base) var(--av-ease-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hover-surface:hover img,
+  .hover-surface:hover .hover-zoom { transform: scale(1.035); }
+}
+
+/* Text links draw their rule from the leading edge. */
+.hover-rule {
+  position: relative;
+}
+.hover-rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--av-dur-fast) var(--av-ease-out);
+}
+@media (hover: hover) {
+  .hover-rule:hover::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-rule::after { transition: none; }
+}
+
+/* Everything that reveals must still be reachable without motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
 }

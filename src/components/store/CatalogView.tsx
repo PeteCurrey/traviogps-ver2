@@ -154,27 +154,27 @@ export function CatalogView({
   const blurb = description ?? current?.description ?? null;
 
   return (
-    <div className="bg-[#0B0F19]">
+    <div className="bg-av-canvas">
       {/* Breadcrumb + heading */}
-      <header className="border-b border-[#262D3D]">
+      <header className="border-b border-av-line">
         <div className="container-premium py-10 md:py-14">
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-light text-[#777E8E]">
-            <Link href="/store" className="transition-colors hover:text-[#FF6B1A]">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-light text-av-graphite">
+            <Link href="/store" className="transition-colors hover:text-av-accent">
               Store
             </Link>
             {mode === "search" && (
               <>
                 <ChevronRight className="h-3 w-3" />
-                <span className="text-[#C9CFDB]">Search</span>
+                <span className="text-av-mist">Search</span>
               </>
             )}
             {path.map((c, i) => (
               <span key={c.id} className="flex items-center gap-1.5">
                 <ChevronRight className="h-3 w-3" />
                 {i === path.length - 1 ? (
-                  <span className="text-[#C9CFDB]">{c.name}</span>
+                  <span className="text-av-mist">{c.name}</span>
                 ) : (
-                  <Link href={`/store/c/${c.slug}`} className="transition-colors hover:text-[#FF6B1A]">
+                  <Link href={`/store/c/${c.slug}`} className="transition-colors hover:text-av-accent">
                     {c.name}
                   </Link>
                 )}
@@ -185,16 +185,16 @@ export function CatalogView({
           {current?.headline && <Overline className="mb-3">{current.headline}</Overline>}
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <h1 className="text-3xl font-extralight leading-tight text-[#F5F5F5] md:text-5xl">
+              <h1 className="text-3xl font-extralight leading-tight text-av-ivory md:text-5xl">
                 {mode === "search" && filters.query
                   ? `“${filters.query}”`
                   : title}
               </h1>
               {blurb && (
-                <p className="mt-4 text-base font-light leading-relaxed text-[#999999]">{blurb}</p>
+                <p className="mt-4 text-base font-light leading-relaxed text-av-mist">{blurb}</p>
               )}
             </div>
-            <p className="text-sm font-light text-[#777E8E]">
+            <p className="text-sm font-light text-av-graphite">
               {isLoading && result.total === 0
                 ? "Loading…"
                 : `${result.total} product${result.total === 1 ? "" : "s"}`}
@@ -207,7 +207,7 @@ export function CatalogView({
               {current?.parent_id && (
                 <Link
                   href={`/store/c/${categories.find((c) => c.id === current.parent_id)?.slug ?? ""}`}
-                  className="rounded-full border border-[#262D3D] px-4 py-2 text-sm font-light text-[#999999] transition-colors hover:border-[#3A4253] hover:text-[#F5F5F5]"
+                  className="btn btn-secondary"
                 >
                   All {categories.find((c) => c.id === current.parent_id)?.name}
                 </Link>
@@ -217,10 +217,10 @@ export function CatalogView({
                   key={c.id}
                   href={`/store/c/${c.slug}`}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-sm font-light transition-colors",
+                    "r-control border px-4 py-2 text-sm font-light transition-colors",
                     c.slug === categorySlug
-                      ? "border-[#FF6B1A] bg-[#FF6B1A]/10 text-[#FF6B1A]"
-                      : "border-[#262D3D] text-[#999999] hover:border-[#3A4253] hover:text-[#F5F5F5]"
+                      ? "border-av-accent bg-av-accent/10 text-av-accent"
+                      : "border-av-line text-av-mist hover:border-av-line-strong hover:text-av-ivory"
                   )}
                 >
                   {c.name}
@@ -236,7 +236,7 @@ export function CatalogView({
                 <Link
                   key={dept.id}
                   href={`/store/c/${dept.slug}`}
-                  className="rounded-full border border-[#262D3D] px-4 py-2 text-sm font-light text-[#999999] transition-colors hover:border-[#3A4253] hover:text-[#F5F5F5]"
+                  className="btn btn-secondary"
                 >
                   {dept.name}
                 </Link>
@@ -252,9 +252,9 @@ export function CatalogView({
           <aside className="hidden lg:block">
             <div className="sticky top-[180px]">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-sm font-light uppercase tracking-[0.18em] text-[#F5F5F5]">Filter</h2>
+                <h2 className="t-label-lg text-av-ivory">Filter</h2>
                 {activeCount > 0 && (
-                  <span className="rounded-full bg-[#FF6B1A] px-2 py-0.5 text-[11px] text-[#0B0F19]">
+                  <span className="rounded-full bg-av-accent px-2 py-0.5 text-[11px] text-av-canvas">
                     {activeCount}
                   </span>
                 )}
@@ -274,24 +274,24 @@ export function CatalogView({
               <button
                 type="button"
                 onClick={() => setIsFilterOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#262D3D] px-4 py-2.5 text-sm font-light text-[#F5F5F5] lg:hidden"
+                className="btn btn-secondary lg:hidden"
               >
                 <SlidersHorizontal className="h-4 w-4" />
                 Filter
                 {activeCount > 0 && (
-                  <span className="rounded-full bg-[#FF6B1A] px-2 text-[11px] text-[#0B0F19]">
+                  <span className="rounded-full bg-av-accent px-2 text-[11px] text-av-canvas">
                     {activeCount}
                   </span>
                 )}
               </button>
 
               <div className="ml-auto flex items-center gap-3">
-                <label className="flex items-center gap-2 text-xs font-light text-[#777E8E]">
+                <label className="flex items-center gap-2 text-xs font-light text-av-graphite">
                   Sort
                   <select
                     value={sort}
                     onChange={(e) => pushParams((p) => p.set("sort", e.target.value))}
-                    className="rounded-full border border-[#262D3D] bg-[#111625] px-3 py-2 text-sm font-light text-[#F5F5F5] focus:border-[#FF6B1A] focus:outline-none"
+                    className="field h-11 min-h-0 w-auto py-0 text-sm"
                   >
                     {mode === "search" && <option value="relevance">Best match</option>}
                     {SORT_OPTIONS.map((o) => (
@@ -302,7 +302,7 @@ export function CatalogView({
                   </select>
                 </label>
 
-                <div className="hidden items-center rounded-full border border-[#262D3D] sm:flex">
+                <div className="hidden items-center r-control border border-av-line sm:flex">
                   <button
                     type="button"
                     aria-label="Grid view"
@@ -310,7 +310,7 @@ export function CatalogView({
                     onClick={() => setLayout("grid")}
                     className={cn(
                       "px-3 py-2 transition-colors",
-                      layout === "grid" ? "text-[#FF6B1A]" : "text-[#777E8E] hover:text-[#F5F5F5]"
+                      layout === "grid" ? "text-av-accent" : "text-av-graphite hover:text-av-ivory"
                     )}
                   >
                     <LayoutGrid className="h-4 w-4" />
@@ -322,7 +322,7 @@ export function CatalogView({
                     onClick={() => setLayout("list")}
                     className={cn(
                       "px-3 py-2 transition-colors",
-                      layout === "list" ? "text-[#FF6B1A]" : "text-[#777E8E] hover:text-[#F5F5F5]"
+                      layout === "list" ? "text-av-accent" : "text-av-graphite hover:text-av-ivory"
                     )}
                   >
                     <List className="h-4 w-4" />
@@ -349,7 +349,7 @@ export function CatalogView({
                           [key]: (values ?? []).filter((v) => v !== value),
                         } as Partial<CatalogFilters>)
                       }
-                      className="inline-flex items-center gap-2 rounded-full border border-[#FF6B1A]/40 bg-[#FF6B1A]/10 px-3 py-1.5 text-xs font-light text-[#FF6B1A]"
+                      className="inline-flex items-center gap-2 r-control border border-av-accent/40 bg-av-accent/10 px-3 py-1.5 text-xs font-light text-av-accent"
                     >
                       {value}
                       <X className="h-3 w-3" />
@@ -360,7 +360,7 @@ export function CatalogView({
                   <button
                     type="button"
                     onClick={() => applyPatch({ minPence: null, maxPence: null })}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FF6B1A]/40 bg-[#FF6B1A]/10 px-3 py-1.5 text-xs font-light text-[#FF6B1A]"
+                    className="inline-flex items-center gap-2 r-control border border-av-accent/40 bg-av-accent/10 px-3 py-1.5 text-xs font-light text-av-accent"
                   >
                     Price
                     <X className="h-3 w-3" />
@@ -370,7 +370,7 @@ export function CatalogView({
                   <button
                     type="button"
                     onClick={() => applyPatch({ inStockOnly: false })}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FF6B1A]/40 bg-[#FF6B1A]/10 px-3 py-1.5 text-xs font-light text-[#FF6B1A]"
+                    className="inline-flex items-center gap-2 r-control border border-av-accent/40 bg-av-accent/10 px-3 py-1.5 text-xs font-light text-av-accent"
                   >
                     In stock
                     <X className="h-3 w-3" />
@@ -380,7 +380,7 @@ export function CatalogView({
                   <button
                     type="button"
                     onClick={() => applyPatch({ noSubscription: false })}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FF6B1A]/40 bg-[#FF6B1A]/10 px-3 py-1.5 text-xs font-light text-[#FF6B1A]"
+                    className="inline-flex items-center gap-2 r-control border border-av-accent/40 bg-av-accent/10 px-3 py-1.5 text-xs font-light text-av-accent"
                   >
                     No subscription
                     <X className="h-3 w-3" />
@@ -390,7 +390,7 @@ export function CatalogView({
                   <button
                     type="button"
                     onClick={() => applyPatch({ onOfferOnly: false })}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FF6B1A]/40 bg-[#FF6B1A]/10 px-3 py-1.5 text-xs font-light text-[#FF6B1A]"
+                    className="inline-flex items-center gap-2 r-control border border-av-accent/40 bg-av-accent/10 px-3 py-1.5 text-xs font-light text-av-accent"
                   >
                     On offer
                     <X className="h-3 w-3" />
@@ -400,7 +400,7 @@ export function CatalogView({
                   <button
                     type="button"
                     onClick={() => applyPatch({ minRating: null })}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FF6B1A]/40 bg-[#FF6B1A]/10 px-3 py-1.5 text-xs font-light text-[#FF6B1A]"
+                    className="inline-flex items-center gap-2 r-control border border-av-accent/40 bg-av-accent/10 px-3 py-1.5 text-xs font-light text-av-accent"
                   >
                     {filters.minRating}★ and up
                     <X className="h-3 w-3" />
@@ -417,19 +417,19 @@ export function CatalogView({
                     ? `Nothing matched “${filters.query}”`
                     : "Nothing matches those filters"
                 }
-                description="Try removing a filter, or tell us the vehicle and what your insurer asked for — we will point you at the right product."
+                description="Try removing a filter, or tell us the vehicle and what your insurer asked for. We will point you at the right product."
                 action={
                   <div className="flex flex-wrap justify-center gap-3">
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="rounded-full border border-[#262D3D] px-5 py-2.5 text-sm font-light text-[#F5F5F5] transition-colors hover:border-[#FF6B1A]/50"
+                      className="btn btn-secondary"
                     >
                       Clear filters
                     </button>
                     <Link
                       href="/get-quote"
-                      className="rounded-full bg-[#FF6B1A] px-5 py-2.5 text-sm font-light text-[#0B0F19] transition-colors hover:bg-[#FF8533]"
+                      className="btn btn-primary"
                     >
                       Ask us what fits
                     </Link>
@@ -450,13 +450,13 @@ export function CatalogView({
 
                 {visible.length < result.total && (
                   <div className="mt-10 flex flex-col items-center gap-3">
-                    <p className="text-xs font-light text-[#777E8E]">
+                    <p className="text-xs font-light text-av-graphite">
                       Showing {visible.length} of {result.total}
                     </p>
                     <button
                       type="button"
                       onClick={() => setPage((p) => Math.min(p + 1, pageCount))}
-                      className="rounded-full border border-[#262D3D] px-7 py-3 text-sm font-light text-[#F5F5F5] transition-colors hover:border-[#FF6B1A]/50 hover:text-[#FF6B1A]"
+                      className="btn btn-secondary"
                     >
                       Load more
                     </button>
@@ -472,14 +472,14 @@ export function CatalogView({
       {isFilterOpen && (
         <div className="fixed inset-0 z-[70] lg:hidden">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setIsFilterOpen(false)} />
-          <div className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-[#262D3D] bg-[#111625]">
-            <div className="flex items-center justify-between border-b border-[#262D3D] px-5 py-4">
-              <h2 className="text-sm font-light uppercase tracking-[0.18em] text-[#F5F5F5]">Filter</h2>
+          <div className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-av-line bg-av-panel">
+            <div className="flex items-center justify-between border-b border-av-line px-5 py-4">
+              <h2 className="t-label-lg text-av-ivory">Filter</h2>
               <button
                 type="button"
                 aria-label="Close filters"
                 onClick={() => setIsFilterOpen(false)}
-                className="p-1 text-[#999999] hover:text-[#F5F5F5]"
+                className="p-1 text-av-mist hover:text-av-ivory"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -492,11 +492,11 @@ export function CatalogView({
                 onReset={resetFilters}
               />
             </div>
-            <div className="border-t border-[#262D3D] p-5">
+            <div className="border-t border-av-line p-5">
               <button
                 type="button"
                 onClick={() => setIsFilterOpen(false)}
-                className="w-full rounded-full bg-[#FF6B1A] px-6 py-3 text-sm font-light text-[#0B0F19]"
+                className="btn btn-primary w-full"
               >
                 Show {result.total} product{result.total === 1 ? "" : "s"}
               </button>

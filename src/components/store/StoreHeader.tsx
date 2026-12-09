@@ -25,15 +25,15 @@ export function StoreHeader() {
   return (
     <>
       {settings.announcement && (
-        <div className="border-b border-[#262D3D] bg-[#0B0F19]">
-          <div className="container-premium py-2.5 text-center text-[11px] font-light tracking-wide text-[#999999]">
+        <div className="border-b border-av-line bg-av-canvas">
+          <div className="container-premium py-2.5 text-center t-meta tracking-wide text-av-mist">
             {settings.announcement}
           </div>
         </div>
       )}
 
       <div
-        className="sticky top-[72px] z-40 border-b border-[#262D3D] bg-[#0B0F19]/95 backdrop-blur-md lg:top-[80px]"
+        className="sticky top-[72px] z-40 border-b border-av-line bg-av-canvas/95 backdrop-blur-md lg:top-[80px]"
         onMouseLeave={() => setOpenDept(null)}
       >
         <div className="container-premium">
@@ -42,7 +42,7 @@ export function StoreHeader() {
               type="button"
               onClick={() => setIsMobileOpen(true)}
               aria-label="Browse store categories"
-              className="flex items-center gap-2 rounded-full border border-[#262D3D] px-3 py-2 text-sm font-light text-[#F5F5F5] lg:hidden"
+              className="btn btn-sm btn-secondary lg:hidden"
             >
               <Menu className="h-4 w-4" />
               Shop
@@ -50,7 +50,7 @@ export function StoreHeader() {
 
             <Link
               href="/store"
-              className="hidden shrink-0 items-center gap-2 text-sm font-light tracking-[0.18em] text-[#F5F5F5] transition-colors hover:text-[#FF6B1A] lg:flex"
+              className="hidden shrink-0 items-center gap-2 t-label-lg text-av-ivory transition-colors hover:text-av-accent lg:flex"
             >
               STORE
             </Link>
@@ -66,7 +66,7 @@ export function StoreHeader() {
                       onClick={() => setOpenDept(openDept === dept.id ? null : dept.id)}
                       className={cn(
                         "flex items-center gap-1 px-3 py-2 text-sm font-light transition-colors",
-                        openDept === dept.id ? "text-[#FF6B1A]" : "text-[#999999] hover:text-[#F5F5F5]"
+                        openDept === dept.id ? "text-av-accent" : "text-av-mist hover:text-av-ivory"
                       )}
                     >
                       {dept.name}
@@ -80,7 +80,7 @@ export function StoreHeader() {
                   ) : (
                     <Link
                       href={`/store/c/${dept.slug}`}
-                      className="px-3 py-2 text-sm font-light text-[#999999] transition-colors hover:text-[#F5F5F5]"
+                      className="px-3 py-2 text-sm font-light text-av-mist transition-colors hover:text-av-ivory"
                     >
                       {dept.name}
                     </Link>
@@ -94,7 +94,7 @@ export function StoreHeader() {
             <Link
               href="/store/order"
               aria-label="Track an order"
-              className="hidden items-center gap-2 rounded-full border border-[#262D3D] px-3 py-2 text-xs font-light text-[#999999] transition-colors hover:border-[#3A4253] hover:text-[#F5F5F5] md:flex"
+              className="pick hidden items-center gap-2 px-3 py-2 text-xs font-light text-av-mist hover:text-av-accent md:flex"
             >
               <PackageSearch className="h-4 w-4" />
               Track order
@@ -104,12 +104,12 @@ export function StoreHeader() {
               type="button"
               onClick={openDrawer}
               aria-label={`Open basket, ${count} item${count === 1 ? "" : "s"}`}
-              className="relative flex items-center gap-2 rounded-full bg-[#FF6B1A] px-4 py-2.5 text-sm font-light text-[#0B0F19] transition-colors hover:bg-[#FF8533]"
+              className="btn btn-sm btn-primary"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="hidden sm:inline">Basket</span>
               {count > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0B0F19] px-1.5 text-[11px] text-[#FF6B1A]">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-av-canvas px-1.5 text-[11px] text-av-accent">
                   {count}
                 </span>
               )}
@@ -120,18 +120,18 @@ export function StoreHeader() {
         {/* Mega menu */}
         {tree.map((dept) =>
           openDept === dept.id && dept.children.length > 0 ? (
-            <div key={dept.id} className="absolute left-0 right-0 top-full border-b border-[#262D3D] bg-[#111625] shadow-2xl">
+            <div key={dept.id} className="absolute left-0 right-0 top-full border-b border-av-line-strong bg-av-panel">
               <div className="container-premium grid gap-8 py-8 lg:grid-cols-[1fr_280px]">
                 <div>
                   <div className="mb-5 flex items-center gap-3">
-                    <CategoryIcon name={dept.icon} className="h-4 w-4 text-[#FF6B1A]" />
+                    <CategoryIcon name={dept.icon} className="h-4 w-4 text-av-accent" />
                     <Link
                       href={`/store/c/${dept.slug}`}
-                      className="text-sm font-light tracking-[0.12em] text-[#F5F5F5] hover:text-[#FF6B1A]"
+                      className="t-label-lg text-av-ivory hover:text-av-accent"
                     >
                       ALL {dept.name.toUpperCase()}
                     </Link>
-                    <span className="text-xs font-light text-[#555C6B]">
+                    <span className="text-xs font-light text-av-graphite">
                       {dept.productCount} product{dept.productCount === 1 ? "" : "s"}
                     </span>
                   </div>
@@ -140,19 +140,19 @@ export function StoreHeader() {
                       <li key={child.id}>
                         <Link
                           href={`/store/c/${child.slug}`}
-                          className="group flex items-baseline justify-between gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[#1E2533]"
+                          className="group flex items-baseline justify-between gap-3 r-control px-3 py-2.5 transition-colors hover:bg-av-raised"
                         >
                           <span>
-                            <span className="block text-sm font-light text-[#F5F5F5] group-hover:text-[#FF6B1A]">
+                            <span className="block text-sm font-light text-av-ivory group-hover:text-av-accent">
                               {child.name}
                             </span>
                             {child.headline && (
-                              <span className="mt-0.5 block text-xs font-light leading-relaxed text-[#777E8E]">
+                              <span className="mt-0.5 block text-xs font-light leading-relaxed text-av-graphite">
                                 {child.headline}
                               </span>
                             )}
                           </span>
-                          <span className="shrink-0 text-xs font-light text-[#555C6B]">
+                          <span className="shrink-0 text-xs font-light text-av-graphite">
                             {child.productCount}
                           </span>
                         </Link>
@@ -161,17 +161,17 @@ export function StoreHeader() {
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-[#262D3D] bg-[#0B0F19] p-6">
-                  <p className="text-[11px] font-light uppercase tracking-[0.2em] text-[#FF6B1A]">
+                <div className="r-card border border-av-line bg-av-canvas p-6">
+                  <p className="t-label text-av-accent">
                     Not sure what fits?
                   </p>
-                  <p className="mt-3 text-sm font-light leading-relaxed text-[#C9CFDB]">
+                  <p className="mt-3 text-sm font-light leading-relaxed text-av-mist">
                     Tell us the vehicle and what your insurer has asked for. We will tell you the
-                    exact category you need — and nothing more.
+                    exact category you need, and nothing more.
                   </p>
                   <Link
                     href="/get-quote"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-light text-[#FF6B1A] hover:underline"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-light text-av-accent hover:underline"
                   >
                     Get a recommendation →
                   </Link>
@@ -189,14 +189,14 @@ export function StoreHeader() {
             className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setIsMobileOpen(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-full max-w-sm overflow-y-auto border-r border-[#262D3D] bg-[#111625]">
-            <div className="flex items-center justify-between border-b border-[#262D3D] p-5">
-              <span className="text-sm font-light tracking-[0.18em] text-[#F5F5F5]">SHOP</span>
+          <div className="absolute inset-y-0 left-0 w-full max-w-sm overflow-y-auto border-r border-av-line bg-av-panel">
+            <div className="flex items-center justify-between border-b border-av-line p-5">
+              <span className="t-label-lg text-av-ivory">SHOP</span>
               <button
                 type="button"
                 aria-label="Close"
                 onClick={() => setIsMobileOpen(false)}
-                className="p-1 text-[#999999] hover:text-[#F5F5F5]"
+                className="p-1 text-av-mist hover:text-av-ivory"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -211,7 +211,7 @@ export function StoreHeader() {
               <Link
                 href="/store/order"
                 onClick={() => setIsMobileOpen(false)}
-                className="mt-6 flex items-center gap-2 text-sm font-light text-[#999999]"
+                className="mt-6 flex items-center gap-2 text-sm font-light text-av-mist"
               >
                 <PackageSearch className="h-4 w-4" /> Track an order
               </Link>
@@ -236,25 +236,25 @@ function MobileDept({
       <Link
         href={`/store/c/${dept.slug}`}
         onClick={onNavigate}
-        className="flex items-center justify-between border-b border-[#262D3D] py-3.5 text-sm font-light text-[#F5F5F5]"
+        className="flex items-center justify-between border-b border-av-line py-3.5 text-sm font-light text-av-ivory"
       >
         {dept.name}
       </Link>
     );
   }
   return (
-    <div className="border-b border-[#262D3D]">
+    <div className="border-b border-av-line">
       <button
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between py-3.5 text-sm font-light text-[#F5F5F5]"
+        className="flex w-full items-center justify-between py-3.5 text-sm font-light text-av-ivory"
       >
         <span className="flex items-center gap-3">
-          <CategoryIcon name={dept.icon} className="h-4 w-4 text-[#FF6B1A]" />
+          <CategoryIcon name={dept.icon} className="h-4 w-4 text-av-accent" />
           {dept.name}
         </span>
-        <ChevronDown className={cn("h-4 w-4 text-[#777E8E] transition-transform", open && "rotate-180")} />
+        <ChevronDown className={cn("h-4 w-4 text-av-graphite transition-transform", open && "rotate-180")} />
       </button>
       {open && (
         <ul className="pb-3">
@@ -262,7 +262,7 @@ function MobileDept({
             <Link
               href={`/store/c/${dept.slug}`}
               onClick={onNavigate}
-              className="block py-2 pl-7 text-sm font-light text-[#FF6B1A]"
+              className="block py-2 pl-7 text-sm font-light text-av-accent"
             >
               All {dept.name}
             </Link>
@@ -272,10 +272,10 @@ function MobileDept({
               <Link
                 href={`/store/c/${child.slug}`}
                 onClick={onNavigate}
-                className="flex items-center justify-between py-2 pl-7 pr-1 text-sm font-light text-[#C9CFDB]"
+                className="flex items-center justify-between py-2 pl-7 pr-1 text-sm font-light text-av-mist"
               >
                 {child.name}
-                <span className="text-xs text-[#555C6B]">{child.productCount}</span>
+                <span className="text-xs text-av-graphite">{child.productCount}</span>
               </Link>
             </li>
           ))}

@@ -121,7 +121,7 @@ export default function AdminDashboardPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Admin Dashboard</h1>
+        <h1 className="text-3xl font-light text-foreground">Admin Dashboard</h1>
         <p className="text-muted-foreground mt-1">Welcome back. Here's an overview of your fleet tracking platform performance.</p>
       </div>
 
@@ -140,8 +140,8 @@ export default function AdminDashboardPage() {
                 <stat.icon className={cn("h-6 w-6", stat.color)} />
               </div>
             </div>
-            <p className="text-4xl font-bold text-foreground mb-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{stat.value}</p>
-            <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{stat.label}</p>
+            <p className="text-4xl font-light text-foreground mb-1">{stat.value}</p>
+            <p className="text-sm font-light text-muted-foreground uppercase tracking-wider">{stat.label}</p>
           </motion.div>
         ))}
       </div>
@@ -154,8 +154,8 @@ export default function AdminDashboardPage() {
         className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm"
       >
         <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Recent Enquiries</h2>
-          <Button asChild variant="ghost" size="sm" className="text-accent font-semibold">
+          <h2 className="text-xl font-light text-foreground">Recent Enquiries</h2>
+          <Button asChild variant="ghost" size="sm" className="text-accent font-light">
             <Link href="/admin/leads" className="flex items-center gap-2">
               View All Enquiries
               <ArrowRight className="h-4 w-4" />
@@ -168,7 +168,7 @@ export default function AdminDashboardPage() {
               <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
                 <MessageSquare className="h-8 w-8 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-medium text-foreground">No enquiries yet</h3>
+              <h3 className="text-lg font-light text-foreground">No enquiries yet</h3>
               <p className="text-muted-foreground max-w-xs mx-auto">
                 They'll appear here when visitors submit the contact, quote, or demo forms.
               </p>
@@ -177,10 +177,10 @@ export default function AdminDashboardPage() {
             <table className="w-full">
               <thead className="bg-secondary/50">
                 <tr>
-                  <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Contact Details</th>
-                  <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider hidden md:table-cell">Submission Source</th>
-                  <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider hidden lg:table-cell">Date Received</th>
-                  <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Status</th>
+                  <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider">Contact Details</th>
+                  <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider hidden md:table-cell">Submission Source</th>
+                  <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider hidden lg:table-cell">Date Received</th>
+                  <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -188,7 +188,7 @@ export default function AdminDashboardPage() {
                   <tr key={lead.id} className="hover:bg-secondary/30 transition-colors group">
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
-                        <span className="font-semibold text-foreground group-hover:text-accent transition-colors">
+                        <span className="font-light text-foreground group-hover:text-accent transition-colors">
                           {lead.first_name} {lead.last_name}
                         </span>
                         <span className="text-sm text-muted-foreground">{lead.email}</span>
@@ -207,7 +207,7 @@ export default function AdminDashboardPage() {
                     </td>
                     <td className="px-6 py-4">
                       <span className={cn(
-                        "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold capitalize",
+                        "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-light capitalize",
                         statusColors[lead.status] || "bg-muted text-muted-foreground"
                       )}>
                         {lead.status}

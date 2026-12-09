@@ -140,7 +140,7 @@ export function SEODashboard() {
                 <p className="text-sm text-muted-foreground">Overall SEO Score</p>
                 <CheckCircle className="h-5 w-5 text-green-500" />
               </div>
-              <div className="text-3xl font-bold text-foreground mb-2">{seoScore}/100</div>
+              <div className="text-3xl font-light text-foreground mb-2">{seoScore}/100</div>
               <Progress value={seoScore} className="h-2" />
             </CardContent>
           </Card>
@@ -153,7 +153,7 @@ export function SEODashboard() {
                 <p className="text-sm text-muted-foreground">Keywords Tracked</p>
                 <Search className="h-5 w-5 text-accent" />
               </div>
-              <div className="text-3xl font-bold text-foreground">{keywordData.length}</div>
+              <div className="text-3xl font-light text-foreground">{keywordData.length}</div>
               <p className="text-sm text-muted-foreground">Active keywords</p>
             </CardContent>
           </Card>
@@ -166,7 +166,7 @@ export function SEODashboard() {
                 <p className="text-sm text-muted-foreground">Avg. Position</p>
                 <Target className="h-5 w-5 text-accent" />
               </div>
-              <div className="text-3xl font-bold text-foreground">{avgRank}</div>
+              <div className="text-3xl font-light text-foreground">{avgRank}</div>
               <p className="text-sm text-green-500 flex items-center gap-1">
                 <TrendingUp className="h-3 w-3" /> Improving
               </p>
@@ -181,7 +181,7 @@ export function SEODashboard() {
                 <p className="text-sm text-muted-foreground">Top 10 Rankings</p>
                 <TrendingUp className="h-5 w-5 text-green-500" />
               </div>
-              <div className="text-3xl font-bold text-foreground">{rankingKeywords}</div>
+              <div className="text-3xl font-light text-foreground">{rankingKeywords}</div>
               <p className="text-sm text-muted-foreground">of {keywordData.length} keywords</p>
             </CardContent>
           </Card>
@@ -197,7 +197,7 @@ export function SEODashboard() {
                 <Zap className="h-6 w-6 text-accent" />
               </div>
               <div>
-                <h3 className="font-semibold text-foreground">AI SEO Analysis</h3>
+                <h3 className="font-light text-foreground">AI SEO Analysis</h3>
                 <p className="text-sm text-muted-foreground">
                   Get AI-powered recommendations to improve your search rankings
                 </p>
@@ -240,7 +240,7 @@ export function SEODashboard() {
               
               {aiRecommendations.priorityKeywords?.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-foreground">Priority Keywords:</h4>
+                  <h4 className="font-light text-foreground">Priority Keywords:</h4>
                   <div className="flex flex-wrap gap-2">
                     {aiRecommendations.priorityKeywords.map((kw: string, i: number) => (
                       <Badge key={i} variant="secondary">{kw}</Badge>
@@ -251,7 +251,7 @@ export function SEODashboard() {
               
               {aiRecommendations.quickWins?.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-foreground">Quick Wins:</h4>
+                  <h4 className="font-light text-foreground">Quick Wins:</h4>
                   <ul className="space-y-1">
                     {aiRecommendations.quickWins.map((win: string, i: number) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -265,7 +265,7 @@ export function SEODashboard() {
               
               {aiRecommendations.contentIdeas?.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-foreground">Content Ideas:</h4>
+                  <h4 className="font-light text-foreground">Content Ideas:</h4>
                   <ul className="space-y-1">
                     {aiRecommendations.contentIdeas.map((idea: string, i: number) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -326,7 +326,7 @@ export function SEODashboard() {
               ) : keywordData.length === 0 ? (
                 <div className="text-center py-8">
                   <Search className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                  <h3 className="font-semibold text-foreground mb-2">No Keywords Tracked</h3>
+                  <h3 className="font-light text-foreground mb-2">No Keywords Tracked</h3>
                   <p className="text-muted-foreground mb-4">
                     Add keywords to start tracking your search rankings
                   </p>
@@ -345,7 +345,7 @@ export function SEODashboard() {
                   <TableBody>
                     {keywordData.map((kw, index) => (
                       <TableRow key={index}>
-                        <TableCell className="font-medium">{kw.keyword}</TableCell>
+                        <TableCell className="font-light">{kw.keyword}</TableCell>
                         <TableCell className="text-center">
                           {kw.rank ? (
                             <Badge variant="outline" className="font-mono">
@@ -410,9 +410,9 @@ export function SEODashboard() {
               <div className="flex items-start gap-3">
                 <Lightbulb className="h-5 w-5 text-accent mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">Add local keywords</p>
+                  <p className="text-sm font-light text-foreground">Add vehicle keywords</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Target phrases like "estate agents [area name]" for local search visibility
+                    Target phrases like "Thatcham S5 tracker [vehicle make]" to capture buying intent
                   </p>
                 </div>
               </div>
@@ -422,9 +422,9 @@ export function SEODashboard() {
               <div className="flex items-start gap-3">
                 <FileText className="h-5 w-5 text-muted-foreground mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">Create area guides</p>
+                  <p className="text-sm font-light text-foreground">Create theft guides</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Detailed local content helps rank for location-based searches
+                    Guides on keyless theft and model-specific risk earn links and rank well
                   </p>
                 </div>
               </div>
@@ -434,9 +434,9 @@ export function SEODashboard() {
               <div className="flex items-start gap-3">
                 <Target className="h-5 w-5 text-muted-foreground mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">Optimize property pages</p>
+                  <p className="text-sm font-light text-foreground">Optimise vehicle pages</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Include location, property type, and features in titles
+                    Include vehicle category, Thatcham rating, and key features in titles
                   </p>
                 </div>
               </div>

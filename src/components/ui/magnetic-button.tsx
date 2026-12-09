@@ -58,8 +58,7 @@ export function MagneticButton({
         type: "spring",
         stiffness: 150,
         damping: 15,
-        mass: 0.1,
-      }}
+        mass: 0.1 }}
     >
       <Button ref={ref} className={cn("btn-premium", className)} {...props}>
         {children}
@@ -79,7 +78,7 @@ export function PremiumCTA({
       strength={0.3}
       className={cn(
         "relative overflow-hidden bg-accent text-accent-foreground hover:bg-accent/90",
-        "px-8 py-4 text-sm uppercase tracking-[0.15em] font-medium",
+        "px-8 py-4 text-sm uppercase tracking-[0.15em] font-light",
         className
       )}
       {...props}
@@ -93,8 +92,7 @@ export function PremiumCTA({
           duration: 1.5,
           repeat: Infinity,
           repeatDelay: 3,
-          ease: "easeInOut",
-        }}
+          ease: "easeInOut" }}
       />
     </MagneticButton>
   );

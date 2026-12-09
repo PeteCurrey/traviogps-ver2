@@ -16,8 +16,8 @@ function Group({
   children: React.ReactNode;
 }) {
   return (
-    <div className="border-b border-[#262D3D] py-5 last:border-b-0">
-      <h3 className="mb-3 text-[11px] font-light uppercase tracking-[0.18em] text-[#777E8E]">{title}</h3>
+    <div className="border-b border-av-line py-5 last:border-b-0">
+      <h3 className="mb-3 t-label text-av-graphite">{title}</h3>
       {children}
     </div>
   );
@@ -35,15 +35,15 @@ function Check({
   onChange: (next: boolean) => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 py-1.5 text-sm font-light text-[#C9CFDB] transition-colors hover:text-[#F5F5F5]">
+    <label className="flex cursor-pointer items-center gap-3 py-1.5 text-sm font-light text-av-mist transition-colors hover:text-av-ivory">
       <span
         className={cn(
           "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors",
-          checked ? "border-[#FF6B1A] bg-[#FF6B1A]" : "border-[#3A4253] bg-transparent"
+          checked ? "border-av-accent bg-av-accent" : "border-av-line-strong bg-transparent"
         )}
       >
         {checked && (
-          <svg viewBox="0 0 10 8" className="h-2 w-2.5 fill-none stroke-[#0B0F19] stroke-[2]">
+          <svg viewBox="0 0 10 8" className="h-2 w-2.5 fill-none stroke-av-canvas stroke-[2]">
             <path d="M1 4 3.5 6.5 9 1" />
           </svg>
         )}
@@ -55,7 +55,7 @@ function Check({
         onChange={(e) => onChange(e.target.checked)}
       />
       <span className="flex-1">{label}</span>
-      {count !== undefined && <span className="text-xs text-[#555C6B]">{count}</span>}
+      {count !== undefined && <span className="text-xs text-av-graphite">{count}</span>}
     </label>
   );
 }
@@ -83,7 +83,7 @@ export function FilterPanel({
   );
 
   return (
-    <div className={cn("divide-y divide-[#262D3D]", className)}>
+    <div className={cn("divide-y divide-av-line", className)}>
       <Group title="How it is fitted">
         {facets.fitting.map((f) => (
           <Check
@@ -128,7 +128,7 @@ export function FilterPanel({
           ))}
         </div>
         {facets.priceBounds.max > 0 && (
-          <p className="mt-3 text-xs font-light text-[#555C6B]">
+          <p className="mt-3 text-xs font-light text-av-graphite">
             {formatPrice(facets.priceBounds.min)} – {formatPrice(facets.priceBounds.max)} in this
             selection
           </p>
@@ -174,15 +174,15 @@ export function FilterPanel({
         {[4.5, 4].map((min) => (
           <label
             key={min}
-            className="flex cursor-pointer items-center gap-3 py-1.5 text-sm font-light text-[#C9CFDB] hover:text-[#F5F5F5]"
+            className="flex cursor-pointer items-center gap-3 py-1.5 text-sm font-light text-av-mist hover:text-av-ivory"
           >
             <span
               className={cn(
                 "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors",
-                filters.minRating === min ? "border-[#FF6B1A]" : "border-[#3A4253]"
+                filters.minRating === min ? "border-av-accent" : "border-av-line-strong"
               )}
             >
-              {filters.minRating === min && <span className="h-2 w-2 rounded-full bg-[#FF6B1A]" />}
+              {filters.minRating === min && <span className="h-2 w-2 rounded-full bg-av-accent" />}
             </span>
             <input
               type="radio"
@@ -192,7 +192,7 @@ export function FilterPanel({
               onChange={() => onChange({ minRating: filters.minRating === min ? null : min })}
             />
             <span className="flex items-center gap-1.5">
-              <Star className="h-3 w-3 fill-[#FF6B1A] text-[#FF6B1A]" />
+              <Star className="h-3 w-3 fill-av-accent text-av-accent" />
               {min} and up
             </span>
           </label>
@@ -217,7 +217,7 @@ export function FilterPanel({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-2 text-sm font-light text-[#999999] transition-colors hover:text-[#FF6B1A]"
+          className="inline-flex items-center gap-2 text-sm font-light text-av-mist transition-colors hover:text-av-accent"
         >
           <X className="h-3.5 w-3.5" />
           Clear all filters

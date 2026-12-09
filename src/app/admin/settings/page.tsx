@@ -44,14 +44,14 @@ export default function SettingsAdminPage() {
             <ShieldCheck className="h-7 w-7 text-accent" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Platform Node Settings</h1>
-            <p className="text-muted-foreground font-medium">Architect the structural and operational parameters of your Travio workspace</p>
+            <h1 className="text-3xl font-light text-foreground">Platform Node Settings</h1>
+            <p className="text-muted-foreground font-light">Architect the structural and operational parameters of your Travio workspace</p>
           </div>
         </div>
         <Button
           onClick={handleSave}
           disabled={isSaving}
-          className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg rounded-xl shadow-glow min-w-[220px]"
+          className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-light text-lg rounded-xl shadow-glow min-w-[220px]"
         >
           {isSaving ? (
             <div className="flex items-center gap-2">
@@ -76,7 +76,7 @@ export default function SettingsAdminPage() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "w-full flex items-center gap-4 px-6 py-4 rounded-xl text-sm font-bold transition-all duration-300 border",
+                "w-full flex items-center gap-4 px-6 py-4 rounded-xl text-sm font-light transition-all duration-300 border",
                 activeTab === tab.id
                   ? "bg-accent text-accent-foreground border-accent shadow-glow translate-x-2"
                   : "bg-card border-border text-muted-foreground hover:text-foreground hover:border-accent/30"
@@ -90,11 +90,11 @@ export default function SettingsAdminPage() {
           <div className="p-6 mt-8 bg-secondary/30 rounded-2xl border border-border/50">
             <div className="flex items-center gap-2 mb-2">
               <Zap className="h-4 w-4 text-accent" />
-              <p className="text-xs font-bold text-foreground uppercase tracking-wider">System Status</p>
+              <p className="text-xs font-light text-foreground uppercase tracking-wider">System Status</p>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <p className="text-[11px] font-medium text-muted-foreground">All operational nodes active</p>
+              <p className="text-[11px] font-light text-muted-foreground">All operational nodes active</p>
             </div>
           </div>
         </div>
@@ -113,13 +113,13 @@ export default function SettingsAdminPage() {
               {activeTab === "profile" && (
                 <div className="max-w-xl space-y-10">
                   <div className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>User Specification</h2>
-                    <p className="text-muted-foreground font-medium">Manage your personal identification and access tier within the node.</p>
+                    <h2 className="text-2xl font-light text-foreground">User Specification</h2>
+                    <p className="text-muted-foreground font-light">Manage your personal identification and access tier within the node.</p>
                   </div>
                   
                   <div className="space-y-6">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Master Identifier (Email)</label>
+                      <label className="text-xs font-light text-muted-foreground uppercase tracking-widest">Master Identifier (Email)</label>
                       <Input
                         value={user?.email || ""}
                         disabled
@@ -132,21 +132,21 @@ export default function SettingsAdminPage() {
 
                     <div className="grid grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Nomenclature A (First)</label>
-                        <Input className="bg-background border-border h-12 font-bold focus:ring-accent" placeholder="Enter given name" />
+                        <label className="text-xs font-light text-muted-foreground uppercase tracking-widest">Nomenclature A (First)</label>
+                        <Input className="bg-background border-border h-12 font-light focus:ring-accent" placeholder="Enter given name" />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Nomenclature B (Last)</label>
-                        <Input className="bg-background border-border h-12 font-bold focus:ring-accent" placeholder="Enter familial name" />
+                        <label className="text-xs font-light text-muted-foreground uppercase tracking-widest">Nomenclature B (Last)</label>
+                        <Input className="bg-background border-border h-12 font-light focus:ring-accent" placeholder="Enter familial name" />
                       </div>
                     </div>
 
                     <div className="space-y-3">
-                      <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Privilege Assessment</label>
+                      <label className="text-xs font-light text-muted-foreground uppercase tracking-widest">Privilege Assessment</label>
                       <div className="flex items-center gap-3 p-4 bg-accent/5 border border-accent/10 rounded-xl">
                         <Shield className="h-5 w-5 text-accent" />
                         <div>
-                          <p className="text-sm font-bold text-foreground uppercase tracking-wider">{isAdmin ? "Architect (Admin)" : "Operative (Staff)"}</p>
+                          <p className="text-sm font-light text-foreground uppercase tracking-wider">{isAdmin ? "Architect (Admin)" : "Operative (Staff)"}</p>
                           <p className="text-[11px] text-muted-foreground">Full structural access to platform parameters enabled.</p>
                         </div>
                       </div>
@@ -158,41 +158,41 @@ export default function SettingsAdminPage() {
               {activeTab === "company" && (
                 <div className="max-w-xl space-y-10">
                   <div className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Organization Topology</h2>
-                    <p className="text-muted-foreground font-medium">Calibrate the nomenclature and geographical identifiers of your organization.</p>
+                    <h2 className="text-2xl font-light text-foreground">Organization Topology</h2>
+                    <p className="text-muted-foreground font-light">Calibrate the nomenclature and geographical identifiers of your organization.</p>
                   </div>
                   
                   <div className="space-y-6">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Organization Nomenclature</label>
+                      <label className="text-xs font-light text-muted-foreground uppercase tracking-widest">Organization Nomenclature</label>
                       <Input
                         defaultValue="Travio UK Fleet"
-                        className="bg-background border-border h-12 font-bold focus:ring-accent"
+                        className="bg-background border-border h-12 font-light focus:ring-accent"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Central Voice Line</label>
+                        <label className="text-xs font-light text-muted-foreground uppercase tracking-widest">Central Voice Line</label>
                         <Input
                           defaultValue="+44 (0) 800 123 4567"
-                          className="bg-background border-border h-12 font-bold focus:ring-accent"
+                          className="bg-background border-border h-12 font-light focus:ring-accent"
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Central Comms Node</label>
+                        <label className="text-xs font-light text-muted-foreground uppercase tracking-widest">Central Comms Node</label>
                         <Input
-                          defaultValue="hello@travio.co.uk"
-                          className="bg-background border-border h-12 font-bold focus:ring-accent"
+                          defaultValue="info@travio.co.uk"
+                          className="bg-background border-border h-12 font-light focus:ring-accent"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Geographical Headquarters</label>
+                      <label className="text-xs font-light text-muted-foreground uppercase tracking-widest">Geographical Headquarters</label>
                       <Textarea
                         defaultValue="Travio Strategic HQ, Electric Works, Sheffield, UK"
-                        className="bg-background border-border min-h-[100px] font-medium resize-none focus:ring-accent"
+                        className="bg-background border-border min-h-[100px] font-light resize-none focus:ring-accent"
                       />
                     </div>
                   </div>
@@ -202,8 +202,8 @@ export default function SettingsAdminPage() {
               {activeTab === "notifications" && (
                 <div className="max-w-xl space-y-10">
                   <div className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Comms Protocols</h2>
-                    <p className="text-muted-foreground font-medium">Configure internal alert logic for high-value acquisition activities.</p>
+                    <h2 className="text-2xl font-light text-foreground">Comms Protocols</h2>
+                    <p className="text-muted-foreground font-light">Configure internal alert logic for high-value acquisition activities.</p>
                   </div>
                   
                   <div className="space-y-8">
@@ -224,15 +224,15 @@ export default function SettingsAdminPage() {
                         active: false 
                       },
                       { 
-                        title: "Valuation Intent Triggers", 
-                        desc: "Automated alert for high-value fleet valuation requests.",
+                        title: "Quote Intent Triggers", 
+                        desc: "Automated alert for high-value vehicle quote requests.",
                         active: true 
                       }
                     ].map((pref, i) => (
                       <div key={i} className="flex items-center justify-between group p-4 hover:bg-secondary/20 rounded-xl transition-all">
                         <div className="space-y-1">
-                          <p className="text-foreground font-bold">{pref.title}</p>
-                          <p className="text-xs text-muted-foreground font-medium">
+                          <p className="text-foreground font-light">{pref.title}</p>
+                          <p className="text-xs text-muted-foreground font-light">
                             {pref.desc}
                           </p>
                         </div>
@@ -246,26 +246,26 @@ export default function SettingsAdminPage() {
               {activeTab === "security" && (
                 <div className="max-w-xl space-y-10">
                   <div className="space-y-4">
-                    <h2 className="text-2xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Security Protocol</h2>
-                    <p className="text-muted-foreground font-medium">Manage encryption tiers and platform access security parameters.</p>
+                    <h2 className="text-2xl font-light text-foreground">Security Protocol</h2>
+                    <p className="text-muted-foreground font-light">Manage encryption tiers and platform access security parameters.</p>
                   </div>
                   
                   <div className="space-y-8">
                     <div className="p-6 bg-accent/5 border border-accent/10 rounded-2xl flex flex-col gap-6">
                       <div className="flex items-center gap-2">
                         <Globe className="h-5 w-5 text-accent" />
-                        <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">Access Monitoring</h3>
+                        <h3 className="text-sm font-light text-foreground uppercase tracking-wider">Access Monitoring</h3>
                       </div>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         Currently tracking 4 active sessions across 2 geographical locations. All connections are encrypted via TLS 1.3.
                       </p>
-                      <Button variant="outline" className="w-fit font-bold border-2">Rotate Access Keys</Button>
+                      <Button variant="outline" className="w-fit font-light border-2">Rotate Access Keys</Button>
                     </div>
                     
                     <div className="space-y-6">
                       <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-xl">
                         <div>
-                          <p className="text-foreground font-bold">Two-Factor Authentication</p>
+                          <p className="text-foreground font-light">Two-Factor Authentication</p>
                           <p className="text-[11px] text-muted-foreground">Require secondary device verification for all login operations.</p>
                         </div>
                         <Switch defaultChecked />
@@ -273,7 +273,7 @@ export default function SettingsAdminPage() {
                       
                       <div className="flex items-center justify-between p-4 bg-secondary/30 rounded-xl">
                         <div>
-                          <p className="text-foreground font-bold">Advanced Audit Logs</p>
+                          <p className="text-foreground font-light">Advanced Audit Logs</p>
                           <p className="text-[11px] text-muted-foreground">Log every interaction with the master platform database.</p>
                         </div>
                         <Switch defaultChecked />

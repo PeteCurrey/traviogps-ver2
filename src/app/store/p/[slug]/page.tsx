@@ -15,7 +15,9 @@ export async function generateMetadata({
   const product = await fetchProductBySlug(slug);
   if (!product) return { title: "Product not found" };
 
-  const title = product.seo_title ?? `${product.name} | Travio Store`;
+  const title = product.seo_title
+    ? { absolute: product.seo_title }
+    : product.name;
   const description =
     product.seo_description ??
     product.short_description ??

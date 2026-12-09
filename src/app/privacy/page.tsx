@@ -48,10 +48,16 @@ export default function PrivacyPage() {
             <p>We may collect information about you in various ways, including:</p>
             <h3>Personal Data</h3>
             <ul>
-              <li>Name, email address, phone number, and postal address</li>
-              <li>Property search preferences and requirements</li>
-              <li>Financial information for mortgage referrals</li>
-              <li>Identification documents for tenant referencing</li>
+              <li>Name, email address, phone number, and installation address</li>
+              <li>Vehicle details such as make, model, year, registration and estimated value</li>
+              <li>Payment and billing information for subscriptions and hardware purchases</li>
+              <li>Proof of ownership or identity where required for theft recovery</li>
+            </ul>
+            <h3>Vehicle and Location Data</h3>
+            <ul>
+              <li>Real-time and historic GPS location of your tracked vehicle</li>
+              <li>Journey history, speed, ignition status and movement alerts</li>
+              <li>Tracker health data such as battery level, signal strength and tamper events</li>
             </ul>
             <h3>Automatically Collected Data</h3>
             <ul>
@@ -64,10 +70,11 @@ export default function PrivacyPage() {
             <h2>3. How We Use Your Information</h2>
             <p>We use the information we collect to:</p>
             <ul>
-              <li>Provide property search and matching services</li>
-              <li>Process property valuations and sales</li>
-              <li>Manage lettings and tenancy agreements</li>
-              <li>Send you property alerts and marketing communications (with your consent)</li>
+              <li>Supply, install and maintain your GPS tracking hardware</li>
+              <li>Provide live tracking, alerts and 24/7 monitoring through our app</li>
+              <li>Assist you and the police in locating and recovering a stolen vehicle</li>
+              <li>Manage your subscription, billing and Thatcham certification records</li>
+              <li>Send you service notifications and marketing communications (with your consent)</li>
               <li>Comply with legal and regulatory requirements</li>
               <li>Improve our website and services</li>
             </ul>
@@ -77,17 +84,18 @@ export default function PrivacyPage() {
             <ul>
               <li><strong>Consent:</strong> Where you have given explicit consent for marketing communications</li>
               <li><strong>Contract:</strong> Where processing is necessary to fulfill our contractual obligations</li>
-              <li><strong>Legal Obligation:</strong> Where required by law (e.g., anti-money laundering checks)</li>
+              <li><strong>Legal Obligation:</strong> Where required by law (e.g., lawful requests from police or regulators)</li>
               <li><strong>Legitimate Interest:</strong> Where we have a legitimate business interest that doesn't override your rights</li>
             </ul>
 
             <h2>5. Data Sharing</h2>
             <p>We may share your information with:</p>
             <ul>
-              <li>Property portals (Rightmove, Zoopla, OnTheMarket) to market your property</li>
-              <li>Referencing agencies for tenant background checks</li>
-              <li>Solicitors and conveyancers for property transactions</li>
-              <li>Mortgage brokers (with your consent)</li>
+              <li>Our 24/7 secure operating centre, who monitor alerts on your behalf</li>
+              <li>UK police forces and recovery agents in the event of a reported theft</li>
+              <li>Your insurer or broker, where you ask us to confirm your tracker is active</li>
+              <li>Approved engineers who carry out installation and servicing at your address</li>
+              <li>Payment processors and network providers who support the service</li>
               <li>Regulatory bodies where required by law</li>
             </ul>
 
@@ -130,8 +138,8 @@ export default function PrivacyPage() {
             <p>
               <strong>Travio</strong><br />
               Sheffield, UK<br />
-              Email: hello@travio.co.uk<br />
-              Phone: 0800 123 4567
+              Email: info@travio.co.uk<br />
+              Phone: 0330 060 0499
             </p>
 
             <h2>11. Changes to This Policy</h2>

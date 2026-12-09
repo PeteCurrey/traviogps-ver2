@@ -1,38 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Activity,
-  Bell,
-  Clock,
-  Map,
-  Smartphone,
-  ShieldCheck,
-  Users,
-  Gauge,
-} from "lucide-react";
+import { useMemo } from "react";
+import { Bell, Clock, Map, Smartphone, ShieldCheck, Users, Gauge } from "lucide-react";
 import { Overline } from "./ui";
+import { useCatalog } from "./CatalogProvider";
+import { queryCatalog } from "@/lib/store/catalog";
+import { displayPrice, formatPrice } from "@/lib/store/format";
 
 const PILLARS = [
   {
     icon: Map,
-    title: "Live map, 10-second refresh",
+    title: "Live map, ten-second refresh",
     body: "Every vehicle on one map, with trip replay you can scrub through street by street.",
   },
   {
     icon: Bell,
     title: "Alerts that mean something",
-    body: "Geofences, curfews, tow detection and battery tampering — pushed to your phone, not buried in a report.",
+    body: "Geofences, curfews, tow detection and battery tampering, pushed to your phone rather than buried in a report.",
   },
   {
     icon: Gauge,
     title: "Driver scoring",
-    body: "Harsh braking, speed and idling scored per driver, so coaching conversations start with facts.",
+    body: "Harsh braking, speed and idling scored per driver, so coaching starts with facts.",
   },
   {
     icon: Clock,
     title: "History when you need it",
-    body: "90 days as standard, up to seven years on Pro — the audit trail insurers and HMRC ask for.",
+    body: "Ninety days as standard and up to seven years on Pro: the audit trail insurers and HMRC ask for.",
   },
   {
     icon: Users,
@@ -47,84 +42,90 @@ const PILLARS = [
 ];
 
 /**
- * The software half of the proposition. Hardware is what customers put in the
- * basket; this is what they live with afterwards, so the storefront says so
- * plainly rather than leaving it to the product pages.
+ * The software half of the proposition.
+ *
+ * Hardware is what goes in the basket; this is what customers live with
+ * afterwards, so the storefront says so plainly rather than leaving it to the
+ * product pages. The live dot is the section's one living element, at whisper
+ * level, and it stops when the section leaves the screen.
  */
 export function PlatformSection() {
+  const { products, categories } = useCatalog();
+
+  const licenceFrom = useMemo(() => {
+    const licences = queryCatalog(
+      products,
+      categories,
+      { categorySlug: "platform-licences" },
+      "price-asc"
+    ).products;
+    if (!licences.length) return null;
+    const cheapest = licences[0];
+    return cheapest.subscription_price_pence ?? displayPrice(cheapest);
+  }, [products, categories]);
+
   return (
-    <section className="relative overflow-hidden border-y border-[#262D3D] bg-[#0B0F19]">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:linear-gradient(#FF6B1A_1px,transparent_1px),linear-gradient(90deg,#FF6B1A_1px,transparent_1px)] [background-size:56px_56px]" />
-      <div className="pointer-events-none absolute -right-40 top-0 h-[32rem] w-[32rem] rounded-full bg-[#FF6B1A]/[0.07] blur-3xl" />
-
-      <div className="container-premium relative py-20 md:py-28">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
-          <div>
+    <section className="relative overflow-hidden border-y border-av-line bg-av-abyss" data-living>
+      <div className="section-rhythm container-premium relative">
+        <div className="max-w-4xl">
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-2 w-2" aria-hidden>
+              <span className="living-dot absolute inset-0 rounded-full bg-av-accent" />
+              <span className="absolute inset-0 rounded-full bg-av-accent/60" />
+            </span>
             <Overline>The Travio platform</Overline>
-            <h2 className="mt-4 text-3xl font-extralight leading-tight text-[#F5F5F5] md:text-5xl">
-              Every device in this shop
-              <br />
-              reports into one platform.
-            </h2>
-            <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-[#999999] md:text-lg">
-              A tracker is only as good as the software behind it. Whether you buy one S5 for a
-              weekend car or forty OBD units for a van fleet, you get the same platform: live
-              positions, honest history, and alerts that fire while something can still be done
-              about it.
-            </p>
-
-            <dl className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl bg-[#262D3D]">
-              {[
-                { value: "10s", label: "Live refresh" },
-                { value: "99.98%", label: "Platform uptime" },
-                { value: "24/7", label: "UK control room" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-[#111625] px-4 py-5 text-center">
-                  <dt className="text-2xl font-extralight text-[#FF6B1A]">{stat.value}</dt>
-                  <dd className="mt-1 text-[11px] font-light uppercase tracking-[0.14em] text-[#777E8E]">
-                    {stat.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/app"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FF6B1A] px-6 py-3 text-sm font-light text-[#0B0F19] transition-colors hover:bg-[#FF8533]"
-              >
-                <Smartphone className="h-4 w-4" />
-                See the app
-              </Link>
-              <Link
-                href="/store/c/platform-licences"
-                className="inline-flex items-center gap-2 rounded-full border border-[#262D3D] px-6 py-3 text-sm font-light text-[#F5F5F5] transition-colors hover:border-[#FF6B1A]/50 hover:text-[#FF6B1A]"
-              >
-                Platform licences from £12 a month
-              </Link>
-            </div>
           </div>
+          <h2 className="t-display mt-6 text-av-ivory" data-split>
+            Every device in this shop reports into one platform.
+          </h2>
+          <p className="t-lead mt-8 text-av-mist" data-reveal>
+            A tracker is only as good as the software behind it. Whether you buy one S5 for a
+            weekend car or forty OBD units for a van fleet, you get the same platform: live
+            positions, honest history, and alerts that fire while something can still be done
+            about it.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-4" data-reveal>
+            <Link href="/app" className="btn btn-primary">
+              <Smartphone className="h-4 w-4" aria-hidden />
+              See the app
+            </Link>
+            <Link href="/store/c/platform-licences" className="btn btn-secondary group">
+              {licenceFrom != null
+                ? `Platform licences from ${formatPrice(licenceFrom)} a month`
+                : "Platform licences"}
+              <span className="btn-arrow" aria-hidden>
+                →
+              </span>
+            </Link>
+          </div>
+        </div>
 
-          <div className="grid gap-px overflow-hidden rounded-3xl bg-[#262D3D] sm:grid-cols-2">
-            {PILLARS.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="group bg-[#111625] p-6 transition-colors hover:bg-[#1E2533]">
-                <Icon className="h-5 w-5 text-[#FF6B1A]" />
-                <h3 className="mt-4 text-sm font-light text-[#F5F5F5]">{title}</h3>
-                <p className="mt-2 text-sm font-light leading-relaxed text-[#777E8E]">{body}</p>
+        {/* Six numbered rows. Hairlines carry the structure, so nothing floats. */}
+        <ol className="mt-20 grid gap-x-16 md:grid-cols-2">
+          {PILLARS.map(({ icon: Icon, title, body }, i) => (
+            <li
+              key={title}
+              className="flex gap-6 border-t border-av-line py-7 last:border-b md:[&:nth-last-child(2)]:border-b"
+              data-reveal
+            >
+              <span className="t-num t-label shrink-0 pt-1 text-av-graphite">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="flex items-center gap-2.5 text-base font-light text-av-ivory">
+                  <Icon className="h-4 w-4 shrink-0 text-av-accent" aria-hidden />
+                  {title}
+                </h3>
+                <p className="t-small mt-2 text-av-mist">{body}</p>
               </div>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ol>
 
-        <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl border border-[#262D3D] bg-[#111625]/70 px-6 py-5">
-          <span className="flex items-center gap-2 text-sm font-light text-[#C9CFDB]">
-            <Activity className="h-4 w-4 text-[#FF6B1A]" />
-            Included free with every subscription
-          </span>
-          <span className="text-sm font-light text-[#777E8E]">
-            iOS, Android and web · No per-user fees · Data exports and API on Pro · Cancel any time
-          </span>
-        </div>
+        <p className="t-small mt-14 border-l border-av-accent pl-5 text-av-mist" data-reveal>
+          Included with every monitoring subscription. iOS, Android and web. No per-user fees.
+          Data exports and API access on Pro. Cancel any time.
+        </p>
       </div>
     </section>
   );

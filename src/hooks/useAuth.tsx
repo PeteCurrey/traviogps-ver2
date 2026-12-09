@@ -113,8 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isStaff,
         signIn,
         signUp,
-        signOut,
-      }}
+        signOut }}
     >
       {children}
     </AuthContext.Provider>

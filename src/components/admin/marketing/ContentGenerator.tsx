@@ -136,7 +136,7 @@ export function ContentGenerator() {
           <Lightbulb className="h-6 w-6 text-accent" />
         </div>
         <div>
-          <h2 className="text-xl font-semibold text-foreground">AI Content Generator</h2>
+          <h2 className="text-xl font-light text-foreground">AI Content Generator</h2>
           <p className="text-muted-foreground">Create compelling content powered by AI</p>
         </div>
       </div>
@@ -173,7 +173,7 @@ export function ContentGenerator() {
             <div className="space-y-2">
               <Label>Topic / Subject</Label>
               <Textarea
-                placeholder="e.g., 5 tips for first-time home buyers in the Peak District"
+                placeholder="e.g., 5 ways to protect your supercar from keyless theft"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 rows={3}
@@ -184,7 +184,7 @@ export function ContentGenerator() {
             <div className="space-y-2">
               <Label>Target Keywords (comma separated)</Label>
               <Input
-                placeholder="e.g., Peak District, first-time buyers, property tips"
+                placeholder="e.g., keyless theft, Thatcham S5, supercar security"
                 value={keywords}
                 onChange={(e) => setKeywords(e.target.value)}
               />
@@ -276,7 +276,7 @@ export function ContentGenerator() {
                     <Label className="text-xs text-muted-foreground">
                       {generatedContent.subject ? "Subject Line" : "Title"}
                     </Label>
-                    <h3 className="font-semibold text-foreground mt-1">
+                    <h3 className="font-light text-foreground mt-1">
                       {generatedContent.title || generatedContent.subject}
                     </h3>
                   </div>
@@ -332,7 +332,7 @@ export function ContentGenerator() {
             ) : (
               <div className="flex flex-col items-center justify-center py-16 text-center">
                 <Lightbulb className="h-12 w-12 text-muted-foreground/50 mb-4" />
-                <h3 className="font-semibold text-foreground mb-2">Ready to Create</h3>
+                <h3 className="font-light text-foreground mb-2">Ready to Create</h3>
                 <p className="text-muted-foreground text-sm max-w-xs">
                   Enter your topic and settings, then click Generate to create AI-powered content
                 </p>

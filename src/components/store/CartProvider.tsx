@@ -64,7 +64,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
     } catch {
-      /* storage full or blocked — the basket still works for this session */
+      /* storage full or blocked: the basket still works for this session */
     }
   }, [lines, isReady]);
 

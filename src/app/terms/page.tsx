@@ -149,8 +149,8 @@ export default function TermsPage() {
             <p>
               <strong>Travio</strong><br />
               Sheffield, UK<br />
-              Email: hello@travio.co.uk<br />
-              Phone: 0800 123 4567
+              Email: info@travio.co.uk<br />
+              Phone: 0330 060 0499
             </p>
           </motion.div>
         </div>

@@ -48,8 +48,8 @@ export default function MarketingAdminPage() {
             <Zap className="h-7 w-7 text-accent" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Marketing Intelligence</h1>
-            <p className="text-muted-foreground font-medium">
+            <h1 className="text-3xl font-light text-foreground">Marketing Intelligence</h1>
+            <p className="text-muted-foreground font-light">
               AI-powered acquisition analytics, competitive monitoring, and narrative generation
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function MarketingAdminPage() {
               <TabsTrigger
                 key={tab.id}
                 value={tab.id}
-                className="flex items-center gap-2.5 px-6 py-3 rounded-xl data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-glow transition-all font-bold text-sm"
+                className="flex items-center gap-2.5 px-6 py-3 rounded-xl data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-glow transition-all font-light text-sm"
               >
                 <tab.icon className={cn("h-4 w-4", activeTab === tab.id ? "animate-pulse" : "")} />
                 <span>{tab.label}</span>
@@ -110,7 +110,7 @@ export default function MarketingAdminPage() {
           <Lightbulb className="h-5 w-5 text-accent" />
         </div>
         <div>
-          <p className="text-sm font-bold text-foreground">Strategic Intelligence Node</p>
+          <p className="text-sm font-light text-foreground">Strategic Intelligence Node</p>
           <p className="text-xs text-muted-foreground">All marketing metrics are synthesized in real-time using distributed acquisition data from the Travio network.</p>
         </div>
       </div>

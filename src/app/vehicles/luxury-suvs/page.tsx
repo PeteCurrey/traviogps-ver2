@@ -30,12 +30,6 @@ export default function LuxurySuvsPage() {
           desc: "If not recovered quickly, luxury SUVs are often taken to 'chop shops' and stripped for highly valuable parts within hours.",
         },
       ]}
-      testimonial={{
-        quote:
-          "My Range Rover SVR is my daily driver, but I was constantly worried about leaving it parked. The Travio S5 system gives me total peace of mind, and the geofence alerts are brilliant.",
-        name: "Eleanor T.",
-        vehicle: "Range Rover SVR Owner",
-      }}
       faqs={[
         {
           q: "Are Range Rovers really that easy to steal?",

@@ -45,7 +45,7 @@ export function Footer() {
             <Link href="/" className="inline-block mb-6">
               <TravioLogo size="md" />
             </Link>
-            <p className="text-[#555555] text-sm leading-relaxed mb-8 max-w-xs" style={{ fontFamily: "DM Sans, sans-serif" }}>
+            <p className="text-[#555555] text-sm leading-relaxed mb-8 max-w-xs">
               Travio protects what you&apos;ve worked for. Premium GPS tracking, Thatcham-certified, installed at your door.
             </p>
             <div className="space-y-3">
@@ -66,13 +66,13 @@ export function Footer() {
 
           {/* Products */}
           <div>
-            <h4 className="font-syne font-700 text-sm text-[#F5F5F5] mb-5 tracking-wide uppercase" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+            <h4 className="font-syne font-700 text-sm text-[#F5F5F5] mb-5 tracking-wide uppercase">
               Products
             </h4>
             <ul className="space-y-3">
               {footerLinks.products.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-[#555555] hover:text-[#FF6B1A] transition-colors duration-200" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <Link href={link.href} className="text-sm text-[#555555] hover:text-[#FF6B1A] transition-colors duration-200">
                     {link.label}
                   </Link>
                 </li>
@@ -82,13 +82,13 @@ export function Footer() {
 
           {/* Vehicles */}
           <div>
-            <h4 className="font-syne text-sm text-[#F5F5F5] mb-5 tracking-wide uppercase" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+            <h4 className="font-syne text-sm text-[#F5F5F5] mb-5 tracking-wide uppercase">
               Vehicles
             </h4>
             <ul className="space-y-3">
               {footerLinks.vehicles.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-[#555555] hover:text-[#FF6B1A] transition-colors duration-200" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <Link href={link.href} className="text-sm text-[#555555] hover:text-[#FF6B1A] transition-colors duration-200">
                     {link.label}
                   </Link>
                 </li>
@@ -98,13 +98,13 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="font-syne text-sm text-[#F5F5F5] mb-5 tracking-wide uppercase" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+            <h4 className="font-syne text-sm text-[#F5F5F5] mb-5 tracking-wide uppercase">
               Company
             </h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-[#555555] hover:text-[#FF6B1A] transition-colors duration-200" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <Link href={link.href} className="text-sm text-[#555555] hover:text-[#FF6B1A] transition-colors duration-200">
                     {link.label}
                   </Link>
                 </li>
@@ -114,13 +114,13 @@ export function Footer() {
 
           {/* Support */}
           <div>
-            <h4 className="font-syne text-sm text-[#F5F5F5] mb-5 tracking-wide uppercase" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+            <h4 className="font-syne text-sm text-[#F5F5F5] mb-5 tracking-wide uppercase">
               Support
             </h4>
             <ul className="space-y-3">
               {footerLinks.support.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-[#555555] hover:text-[#FF6B1A] transition-colors duration-200" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <Link href={link.href} className="text-sm text-[#555555] hover:text-[#FF6B1A] transition-colors duration-200">
                     {link.label}
                   </Link>
                 </li>
@@ -133,7 +133,7 @@ export function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-[#262D3D]">
         <div className="container-premium py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-xs text-[#555555]" style={{ fontFamily: "DM Sans, sans-serif" }}>
+          <div className="text-xs text-[#555555]">
             © {new Date().getFullYear()} Travio. All rights reserved. Registered in England & Wales.
           </div>
 

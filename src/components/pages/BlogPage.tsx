@@ -56,10 +56,10 @@ export function BlogPage() {
       <section className="bg-[#0B0F19] pt-32 pb-16 md:pt-40 md:pb-24 border-b border-[#262D3D]">
         <div className="container-premium text-center">
           <p className="overline mb-4">TRAVIO JOURNAL</p>
-          <h1 className="text-5xl md:text-6xl mb-6" style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>
+          <h1 className="text-5xl md:text-6xl mb-6">
             Security <span className="text-[#FF6B1A]">Insights.</span>
           </h1>
-          <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg" style={{ fontFamily: "DM Sans, sans-serif" }}>
+          <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg">
             The latest news, tips, and insights on vehicle security, Thatcham categories, and protecting your most valuable assets.
           </p>
         </div>
@@ -73,15 +73,15 @@ export function BlogPage() {
                 <div className="h-48 relative overflow-hidden">
                   <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${post.image})` }} />
                   <div className="absolute inset-0 bg-black/20" />
-                  <div className="absolute top-4 left-4 bg-[#0B0F19]/80 backdrop-blur text-[#FF6B1A] text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-medium" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <div className="absolute top-4 left-4 bg-[#0B0F19]/80 backdrop-blur text-[#FF6B1A] text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-light">
                     {post.category}
                   </div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <div className="text-[#555555] text-xs mb-3" style={{ fontFamily: "DM Sans, sans-serif" }}>{post.date}</div>
-                  <h2 className="text-xl mb-3 text-[#F5F5F5] group-hover:text-[#FF6B1A] transition-colors" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>{post.title}</h2>
-                  <p className="text-[#999999] text-sm leading-relaxed mb-6 flex-1" style={{ fontFamily: "DM Sans, sans-serif" }}>{post.excerpt}</p>
-                  <div className="flex items-center text-[#FF6B1A] text-sm font-medium" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <div className="text-[#555555] text-xs mb-3">{post.date}</div>
+                  <h2 className="text-xl mb-3 text-[#F5F5F5] group-hover:text-[#FF6B1A] transition-colors">{post.title}</h2>
+                  <p className="text-[#999999] text-sm leading-relaxed mb-6 flex-1">{post.excerpt}</p>
+                  <div className="flex items-center text-[#FF6B1A] text-sm font-light">
                     Read Article <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>

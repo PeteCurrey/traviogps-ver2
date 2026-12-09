@@ -32,8 +32,7 @@ export function ScrollProgress({
       )}
       style={{
         scaleX,
-        height,
-      }}
+        height }}
     />
   );
 }
@@ -94,16 +93,14 @@ export function CircularScrollProgress({
           style={{
             pathLength,
             strokeDasharray: circumference,
-            strokeDashoffset: 0,
-          }}
+            strokeDashoffset: 0 }}
         />
       </svg>
       {showPercentage && (
         <motion.span
-          className="absolute inset-0 flex items-center justify-center text-xs font-medium"
+          className="absolute inset-0 flex items-center justify-center text-xs font-light"
           style={{
-            opacity: scrollYProgress,
-          }}
+            opacity: scrollYProgress }}
         >
           {/* Display percentage */}
         </motion.span>

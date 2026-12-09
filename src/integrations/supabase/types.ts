@@ -14,69 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      area_guides: {
-        Row: {
-          average_price: number | null
-          content: string | null
-          created_at: string
-          description: string | null
-          display_order: number | null
-          gallery: string[] | null
-          headline: string | null
-          id: string
-          image: string | null
-          is_published: boolean
-          latitude: number | null
-          longitude: number | null
-          meta_description: string | null
-          meta_title: string | null
-          name: string
-          property_count: number | null
-          slug: string
-          updated_at: string
-        }
-        Insert: {
-          average_price?: number | null
-          content?: string | null
-          created_at?: string
-          description?: string | null
-          display_order?: number | null
-          gallery?: string[] | null
-          headline?: string | null
-          id?: string
-          image?: string | null
-          is_published?: boolean
-          latitude?: number | null
-          longitude?: number | null
-          meta_description?: string | null
-          meta_title?: string | null
-          name: string
-          property_count?: number | null
-          slug: string
-          updated_at?: string
-        }
-        Update: {
-          average_price?: number | null
-          content?: string | null
-          created_at?: string
-          description?: string | null
-          display_order?: number | null
-          gallery?: string[] | null
-          headline?: string | null
-          id?: string
-          image?: string | null
-          is_published?: boolean
-          latitude?: number | null
-          longitude?: number | null
-          meta_description?: string | null
-          meta_title?: string | null
-          name?: string
-          property_count?: number | null
-          slug?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       blog_posts: {
         Row: {
           author_id: string | null
@@ -139,7 +76,6 @@ export type Database = {
           event_type: string
           id: string
           lead_id: string | null
-          property_id: string | null
           recorded_at: string
           user_id: string | null
           visitor_id: string | null
@@ -151,7 +87,6 @@ export type Database = {
           event_type: string
           id?: string
           lead_id?: string | null
-          property_id?: string | null
           recorded_at?: string
           user_id?: string | null
           visitor_id?: string | null
@@ -163,7 +98,6 @@ export type Database = {
           event_type?: string
           id?: string
           lead_id?: string | null
-          property_id?: string | null
           recorded_at?: string
           user_id?: string | null
           visitor_id?: string | null
@@ -181,13 +115,6 @@ export type Database = {
             columns: ["lead_id"]
             isOneToOne: false
             referencedRelation: "leads"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "campaign_analytics_property_id_fkey"
-            columns: ["property_id"]
-            isOneToOne: false
-            referencedRelation: "properties"
             referencedColumns: ["id"]
           },
         ]
@@ -344,90 +271,6 @@ export type Database = {
         }
         Relationships: []
       }
-      developments: {
-        Row: {
-          amenities: string[] | null
-          completion_date: string | null
-          created_at: string
-          description: string | null
-          developer: string
-          display_order: number | null
-          features: string[] | null
-          gallery_images: string[] | null
-          hero_image: string | null
-          highlights: Json | null
-          id: string
-          image: string | null
-          is_featured: boolean | null
-          is_published: boolean | null
-          location: string
-          location_description: string | null
-          name: string
-          overview: string | null
-          price_from: string | null
-          property_types: Json | null
-          slug: string
-          status: string | null
-          tagline: string | null
-          units: string | null
-          updated_at: string
-        }
-        Insert: {
-          amenities?: string[] | null
-          completion_date?: string | null
-          created_at?: string
-          description?: string | null
-          developer: string
-          display_order?: number | null
-          features?: string[] | null
-          gallery_images?: string[] | null
-          hero_image?: string | null
-          highlights?: Json | null
-          id?: string
-          image?: string | null
-          is_featured?: boolean | null
-          is_published?: boolean | null
-          location: string
-          location_description?: string | null
-          name: string
-          overview?: string | null
-          price_from?: string | null
-          property_types?: Json | null
-          slug: string
-          status?: string | null
-          tagline?: string | null
-          units?: string | null
-          updated_at?: string
-        }
-        Update: {
-          amenities?: string[] | null
-          completion_date?: string | null
-          created_at?: string
-          description?: string | null
-          developer?: string
-          display_order?: number | null
-          features?: string[] | null
-          gallery_images?: string[] | null
-          hero_image?: string | null
-          highlights?: Json | null
-          id?: string
-          image?: string | null
-          is_featured?: boolean | null
-          is_published?: boolean | null
-          location?: string
-          location_description?: string | null
-          name?: string
-          overview?: string | null
-          price_from?: string | null
-          property_types?: Json | null
-          slug?: string
-          status?: string | null
-          tagline?: string | null
-          units?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
       email_campaigns: {
         Row: {
           audience_segment: string | null
@@ -535,6 +378,10 @@ export type Database = {
           contacted_at: string | null
           created_at: string
           email: string
+          existing_tracker: string | null
+          keyless_entry: string | null
+          overnight_storage: string | null
+          preferred_contact_time: string | null
           first_name: string
           id: string
           last_name: string
@@ -542,22 +389,26 @@ export type Database = {
           message: string | null
           notes: string | null
           phone: string | null
-          property_id: string | null
           source: string | null
           status: Database["public"]["Enums"]["lead_status"]
           updated_at: string
-          valuation_address: string | null
-          valuation_bedrooms: number | null
-          valuation_postcode: string | null
-          valuation_property_type:
-            | Database["public"]["Enums"]["property_type"]
-            | null
+          installation_address: string | null
+          installation_postcode: string | null
+          vehicle_make: string | null
+          vehicle_model: string | null
+          vehicle_type: Database["public"]["Enums"]["vehicle_type"] | null
+          vehicle_value: number | null
+          vehicle_year: number | null
         }
         Insert: {
           assigned_to?: string | null
           contacted_at?: string | null
           created_at?: string
           email: string
+          existing_tracker?: string | null
+          keyless_entry?: string | null
+          overnight_storage?: string | null
+          preferred_contact_time?: string | null
           first_name: string
           id?: string
           last_name: string
@@ -565,22 +416,26 @@ export type Database = {
           message?: string | null
           notes?: string | null
           phone?: string | null
-          property_id?: string | null
           source?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           updated_at?: string
-          valuation_address?: string | null
-          valuation_bedrooms?: number | null
-          valuation_postcode?: string | null
-          valuation_property_type?:
-            | Database["public"]["Enums"]["property_type"]
-            | null
+          installation_address?: string | null
+          installation_postcode?: string | null
+          vehicle_make?: string | null
+          vehicle_model?: string | null
+          vehicle_type?: Database["public"]["Enums"]["vehicle_type"] | null
+          vehicle_value?: number | null
+          vehicle_year?: number | null
         }
         Update: {
           assigned_to?: string | null
           contacted_at?: string | null
           created_at?: string
           email?: string
+          existing_tracker?: string | null
+          keyless_entry?: string | null
+          overnight_storage?: string | null
+          preferred_contact_time?: string | null
           first_name?: string
           id?: string
           last_name?: string
@@ -588,25 +443,18 @@ export type Database = {
           message?: string | null
           notes?: string | null
           phone?: string | null
-          property_id?: string | null
           source?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           updated_at?: string
-          valuation_address?: string | null
-          valuation_bedrooms?: number | null
-          valuation_postcode?: string | null
-          valuation_property_type?:
-            | Database["public"]["Enums"]["property_type"]
-            | null
+          installation_address?: string | null
+          installation_postcode?: string | null
+          vehicle_make?: string | null
+          vehicle_model?: string | null
+          vehicle_type?: Database["public"]["Enums"]["vehicle_type"] | null
+          vehicle_value?: number | null
+          vehicle_year?: number | null
         }
         Relationships: [
-          {
-            foreignKeyName: "leads_property_id_fkey"
-            columns: ["property_id"]
-            isOneToOne: false
-            referencedRelation: "properties"
-            referencedColumns: ["id"]
-          },
         ]
       }
       market_trends: {
@@ -747,226 +595,6 @@ export type Database = {
         }
         Relationships: []
       }
-      properties: {
-        Row: {
-          area: string
-          available_from: string | null
-          bathrooms: number
-          bedrooms: number
-          city: string
-          council_tax_band: string | null
-          created_at: string
-          created_by: string | null
-          description: string | null
-          epc_rating: Database["public"]["Enums"]["epc_rating"] | null
-          featured: boolean
-          features: string[] | null
-          floor_plan: string | null
-          id: string
-          images: string[] | null
-          latitude: number | null
-          listing_type: Database["public"]["Enums"]["listing_type"]
-          location: string
-          longitude: number | null
-          postcode: string
-          price: number
-          price_formatted: string
-          price_label: string | null
-          property_type: Database["public"]["Enums"]["property_type"]
-          receptions: number
-          short_description: string | null
-          slug: string
-          sqft: number | null
-          status: Database["public"]["Enums"]["property_status"]
-          street: string
-          tenure: Database["public"]["Enums"]["tenure_type"] | null
-          title: string
-          updated_at: string
-          virtual_tour_url: string | null
-        }
-        Insert: {
-          area: string
-          available_from?: string | null
-          bathrooms?: number
-          bedrooms?: number
-          city: string
-          council_tax_band?: string | null
-          created_at?: string
-          created_by?: string | null
-          description?: string | null
-          epc_rating?: Database["public"]["Enums"]["epc_rating"] | null
-          featured?: boolean
-          features?: string[] | null
-          floor_plan?: string | null
-          id?: string
-          images?: string[] | null
-          latitude?: number | null
-          listing_type: Database["public"]["Enums"]["listing_type"]
-          location: string
-          longitude?: number | null
-          postcode: string
-          price: number
-          price_formatted: string
-          price_label?: string | null
-          property_type: Database["public"]["Enums"]["property_type"]
-          receptions?: number
-          short_description?: string | null
-          slug: string
-          sqft?: number | null
-          status?: Database["public"]["Enums"]["property_status"]
-          street: string
-          tenure?: Database["public"]["Enums"]["tenure_type"] | null
-          title: string
-          updated_at?: string
-          virtual_tour_url?: string | null
-        }
-        Update: {
-          area?: string
-          available_from?: string | null
-          bathrooms?: number
-          bedrooms?: number
-          city?: string
-          council_tax_band?: string | null
-          created_at?: string
-          created_by?: string | null
-          description?: string | null
-          epc_rating?: Database["public"]["Enums"]["epc_rating"] | null
-          featured?: boolean
-          features?: string[] | null
-          floor_plan?: string | null
-          id?: string
-          images?: string[] | null
-          latitude?: number | null
-          listing_type?: Database["public"]["Enums"]["listing_type"]
-          location?: string
-          longitude?: number | null
-          postcode?: string
-          price?: number
-          price_formatted?: string
-          price_label?: string | null
-          property_type?: Database["public"]["Enums"]["property_type"]
-          receptions?: number
-          short_description?: string | null
-          slug?: string
-          sqft?: number | null
-          status?: Database["public"]["Enums"]["property_status"]
-          street?: string
-          tenure?: Database["public"]["Enums"]["tenure_type"] | null
-          title?: string
-          updated_at?: string
-          virtual_tour_url?: string | null
-        }
-        Relationships: []
-      }
-      property_views: {
-        Row: {
-          id: string
-          property_id: string
-          referrer: string | null
-          scroll_depth: number | null
-          time_on_page: number | null
-          user_id: string | null
-          viewed_at: string
-          visitor_id: string | null
-        }
-        Insert: {
-          id?: string
-          property_id: string
-          referrer?: string | null
-          scroll_depth?: number | null
-          time_on_page?: number | null
-          user_id?: string | null
-          viewed_at?: string
-          visitor_id?: string | null
-        }
-        Update: {
-          id?: string
-          property_id?: string
-          referrer?: string | null
-          scroll_depth?: number | null
-          time_on_page?: number | null
-          user_id?: string | null
-          viewed_at?: string
-          visitor_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "property_views_property_id_fkey"
-            columns: ["property_id"]
-            isOneToOne: false
-            referencedRelation: "properties"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      saved_properties: {
-        Row: {
-          id: string
-          notes: string | null
-          property_id: string
-          saved_at: string
-          user_id: string
-        }
-        Insert: {
-          id?: string
-          notes?: string | null
-          property_id: string
-          saved_at?: string
-          user_id: string
-        }
-        Update: {
-          id?: string
-          notes?: string | null
-          property_id?: string
-          saved_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "saved_properties_property_id_fkey"
-            columns: ["property_id"]
-            isOneToOne: false
-            referencedRelation: "properties"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      search_alerts: {
-        Row: {
-          created_at: string
-          filters: Json
-          frequency: string
-          id: string
-          is_active: boolean
-          last_sent_at: string | null
-          name: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          filters?: Json
-          frequency?: string
-          id?: string
-          is_active?: boolean
-          last_sent_at?: string | null
-          name: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          filters?: Json
-          frequency?: string
-          id?: string
-          is_active?: boolean
-          last_sent_at?: string | null
-          name?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       seo_analytics: {
         Row: {
           click_through_rate: number | null
@@ -1015,86 +643,6 @@ export type Database = {
         }
         Relationships: []
       }
-      showcase_properties: {
-        Row: {
-          created_at: string
-          description: string | null
-          display_order: number | null
-          gallery_images: string[] | null
-          hero_image_url: string | null
-          hero_video_url: string | null
-          id: string
-          is_featured: boolean | null
-          is_published: boolean | null
-          location: string | null
-          meta_description: string | null
-          meta_title: string | null
-          price_formatted: string | null
-          property_id: string | null
-          slug: string
-          tagline: string | null
-          title: string
-          updated_at: string
-          video_sections: Json | null
-          virtual_tour_type: string | null
-          virtual_tour_url: string | null
-        }
-        Insert: {
-          created_at?: string
-          description?: string | null
-          display_order?: number | null
-          gallery_images?: string[] | null
-          hero_image_url?: string | null
-          hero_video_url?: string | null
-          id?: string
-          is_featured?: boolean | null
-          is_published?: boolean | null
-          location?: string | null
-          meta_description?: string | null
-          meta_title?: string | null
-          price_formatted?: string | null
-          property_id?: string | null
-          slug: string
-          tagline?: string | null
-          title: string
-          updated_at?: string
-          video_sections?: Json | null
-          virtual_tour_type?: string | null
-          virtual_tour_url?: string | null
-        }
-        Update: {
-          created_at?: string
-          description?: string | null
-          display_order?: number | null
-          gallery_images?: string[] | null
-          hero_image_url?: string | null
-          hero_video_url?: string | null
-          id?: string
-          is_featured?: boolean | null
-          is_published?: boolean | null
-          location?: string | null
-          meta_description?: string | null
-          meta_title?: string | null
-          price_formatted?: string | null
-          property_id?: string | null
-          slug?: string
-          tagline?: string | null
-          title?: string
-          updated_at?: string
-          video_sections?: Json | null
-          virtual_tour_type?: string | null
-          virtual_tour_url?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "showcase_properties_property_id_fkey"
-            columns: ["property_id"]
-            isOneToOne: false
-            referencedRelation: "properties"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       site_settings: {
         Row: {
           id: string
@@ -1126,7 +674,6 @@ export type Database = {
           id: string
           media_urls: string[] | null
           platform: string
-          property_id: string | null
           published_at: string | null
           scheduled_for: string | null
           status: string
@@ -1141,7 +688,6 @@ export type Database = {
           id?: string
           media_urls?: string[] | null
           platform: string
-          property_id?: string | null
           published_at?: string | null
           scheduled_for?: string | null
           status?: string
@@ -1156,20 +702,12 @@ export type Database = {
           id?: string
           media_urls?: string[] | null
           platform?: string
-          property_id?: string | null
           published_at?: string | null
           scheduled_for?: string | null
           status?: string
           updated_at?: string
         }
         Relationships: [
-          {
-            foreignKeyName: "social_posts_property_id_fkey"
-            columns: ["property_id"]
-            isOneToOne: false
-            referencedRelation: "properties"
-            referencedColumns: ["id"]
-          },
         ]
       }
       team_members: {
@@ -1230,7 +768,6 @@ export type Database = {
           id: string
           is_featured: boolean
           is_published: boolean
-          property_id: string | null
           quote: string
           rating: number
           updated_at: string
@@ -1244,7 +781,6 @@ export type Database = {
           id?: string
           is_featured?: boolean
           is_published?: boolean
-          property_id?: string | null
           quote: string
           rating?: number
           updated_at?: string
@@ -1258,19 +794,11 @@ export type Database = {
           id?: string
           is_featured?: boolean
           is_published?: boolean
-          property_id?: string | null
           quote?: string
           rating?: number
           updated_at?: string
         }
         Relationships: [
-          {
-            foreignKeyName: "testimonials_property_id_fkey"
-            columns: ["property_id"]
-            isOneToOne: false
-            referencedRelation: "properties"
-            referencedColumns: ["id"]
-          },
         ]
       }
       user_roles: {
@@ -1300,7 +828,7 @@ export type Database = {
           device_type: string | null
           id: string
           pages_viewed: Json
-          properties_viewed: Json
+          pages_viewed: Json
           referrer: string | null
           search_queries: Json
           session_end: string | null
@@ -1316,7 +844,7 @@ export type Database = {
           device_type?: string | null
           id?: string
           pages_viewed?: Json
-          properties_viewed?: Json
+          pages_viewed?: Json
           referrer?: string | null
           search_queries?: Json
           session_end?: string | null
@@ -1332,7 +860,7 @@ export type Database = {
           device_type?: string | null
           id?: string
           pages_viewed?: Json
-          properties_viewed?: Json
+          pages_viewed?: Json
           referrer?: string | null
           search_queries?: Json
           session_end?: string | null
@@ -1420,10 +948,16 @@ export type Database = {
         | "social_twitter"
         | "social_linkedin"
         | "email_campaign"
-      epc_rating: "A" | "B" | "C" | "D" | "E" | "F" | "G"
       lead_status: "new" | "contacted" | "qualified" | "converted" | "closed"
-      lead_type: "enquiry" | "valuation" | "viewing" | "general"
-      listing_type: "sale" | "rent"
+      lead_type: "enquiry" | "quote" | "demo" | "general"
+      vehicle_type:
+        | "supercar"
+        | "luxury-suv"
+        | "motorhome"
+        | "caravan"
+        | "motorcycle"
+        | "classic-car"
+        | "other"
       notification_priority: "low" | "medium" | "high" | "urgent"
       notification_type:
         | "competitor_change"
@@ -1431,25 +965,6 @@ export type Database = {
         | "seo_alert"
         | "content_ready"
         | "system"
-      property_status:
-        | "available"
-        | "under-offer"
-        | "sold"
-        | "let-agreed"
-        | "withdrawn"
-      property_type:
-        | "detached"
-        | "semi-detached"
-        | "terraced"
-        | "flat"
-        | "bungalow"
-        | "cottage"
-        | "barn-conversion"
-        | "farmhouse"
-        | "new-build"
-        | "land"
-        | "commercial"
-      tenure_type: "freehold" | "leasehold" | "share-of-freehold"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1594,10 +1109,17 @@ export const Constants = {
         "social_linkedin",
         "email_campaign",
       ],
-      epc_rating: ["A", "B", "C", "D", "E", "F", "G"],
       lead_status: ["new", "contacted", "qualified", "converted", "closed"],
-      lead_type: ["enquiry", "valuation", "viewing", "general"],
-      listing_type: ["sale", "rent"],
+      lead_type: ["enquiry", "quote", "demo", "general"],
+      vehicle_type: [
+        "supercar",
+        "luxury-suv",
+        "motorhome",
+        "caravan",
+        "motorcycle",
+        "classic-car",
+        "other",
+      ],
       notification_priority: ["low", "medium", "high", "urgent"],
       notification_type: [
         "competitor_change",
@@ -1606,27 +1128,6 @@ export const Constants = {
         "content_ready",
         "system",
       ],
-      property_status: [
-        "available",
-        "under-offer",
-        "sold",
-        "let-agreed",
-        "withdrawn",
-      ],
-      property_type: [
-        "detached",
-        "semi-detached",
-        "terraced",
-        "flat",
-        "bungalow",
-        "cottage",
-        "barn-conversion",
-        "farmhouse",
-        "new-build",
-        "land",
-        "commercial",
-      ],
-      tenure_type: ["freehold", "leasehold", "share-of-freehold"],
     },
   },
 } as const

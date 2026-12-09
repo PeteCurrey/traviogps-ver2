@@ -167,7 +167,7 @@ export function NotificationCenter() {
             <Bell className="h-6 w-6 text-accent" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-foreground">Notification Center</h2>
+            <h2 className="text-xl font-light text-foreground">Notification Center</h2>
             <p className="text-muted-foreground">
               {unreadCount > 0 ? `${unreadCount} unread notifications` : "All caught up!"}
             </p>
@@ -296,7 +296,7 @@ export function NotificationCenter() {
           <Card className="bg-card border-border">
             <CardContent className="p-8 text-center">
               <Bell className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="font-semibold text-foreground mb-2">No Notifications</h3>
+              <h3 className="font-light text-foreground mb-2">No Notifications</h3>
               <p className="text-muted-foreground mb-4">
                 {filter !== 'all' 
                   ? "No notifications match your filter. Try changing the filter."
@@ -340,7 +340,7 @@ export function NotificationCenter() {
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <div className="flex items-center gap-2 mb-1">
-                              <h4 className={`font-semibold ${
+                              <h4 className={`font-light ${
                                 !notification.is_read ? 'text-foreground' : 'text-muted-foreground'
                               }`}>
                                 {notification.title}

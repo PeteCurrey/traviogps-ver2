@@ -31,10 +31,10 @@ export function ContactPage() {
       <section className="bg-[#0B0F19] pt-32 pb-16 md:pt-40 md:pb-24 border-b border-[#262D3D]">
         <div className="container-premium text-center">
           <p className="overline mb-4">GET IN TOUCH</p>
-          <h1 className="text-5xl md:text-6xl mb-6" style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>
+          <h1 className="text-5xl md:text-6xl mb-6">
             We're here to <span className="text-[#FF6B1A]">help.</span>
           </h1>
-          <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg" style={{ fontFamily: "DM Sans, sans-serif" }}>
+          <p className="text-[#999999] max-w-2xl mx-auto leading-relaxed text-lg">
             Whether you need a bespoke quote for a fleet of supercars, or support with your existing tracker, our UK-based team is ready.
           </p>
         </div>
@@ -47,15 +47,15 @@ export function ContactPage() {
             {/* Contact Info */}
             <div className="space-y-8" data-reveal>
               <div>
-                <h2 className="text-3xl mb-6" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Contact Information</h2>
+                <h2 className="text-3xl mb-6">Contact Information</h2>
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-[#1E2533] flex items-center justify-center shrink-0">
                       <Phone className="w-5 h-5 text-[#FF6B1A]" />
                     </div>
                     <div>
-                      <p className="text-[#F5F5F5] font-medium mb-1" style={{ fontFamily: "DM Sans, sans-serif" }}>Sales & Support</p>
-                      <p className="text-[#999999] text-sm">0800 123 4567</p>
+                      <p className="text-[#F5F5F5] font-light mb-1">Sales & Support</p>
+                      <p className="text-[#999999] text-sm">0330 060 0499</p>
                       <p className="text-[#555555] text-xs mt-1">Mon-Fri: 9am - 6pm</p>
                     </div>
                   </div>
@@ -65,8 +65,8 @@ export function ContactPage() {
                       <Mail className="w-5 h-5 text-[#FF6B1A]" />
                     </div>
                     <div>
-                      <p className="text-[#F5F5F5] font-medium mb-1" style={{ fontFamily: "DM Sans, sans-serif" }}>Email</p>
-                      <p className="text-[#999999] text-sm">hello@travio.co.uk</p>
+                      <p className="text-[#F5F5F5] font-light mb-1">Email</p>
+                      <p className="text-[#999999] text-sm">info@travio.co.uk</p>
                     </div>
                   </div>
 
@@ -75,7 +75,7 @@ export function ContactPage() {
                       <MapPin className="w-5 h-5 text-[#FF6B1A]" />
                     </div>
                     <div>
-                      <p className="text-[#F5F5F5] font-medium mb-1" style={{ fontFamily: "DM Sans, sans-serif" }}>Head Office</p>
+                      <p className="text-[#F5F5F5] font-light mb-1">Head Office</p>
                       <p className="text-[#999999] text-sm">Travio Security Ltd<br/>100 Premium Way<br/>London, SW1A 1AA</p>
                     </div>
                   </div>
@@ -83,14 +83,14 @@ export function ContactPage() {
               </div>
 
               <div className="p-6 bg-[#0B0F19] rounded-2xl border border-[#262D3D]">
-                <h3 className="text-xl mb-2 text-[#FF4444]" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Stolen Vehicle?</h3>
-                <p className="text-[#999999] text-sm mb-4" style={{ fontFamily: "DM Sans, sans-serif" }}>If your vehicle has been stolen, please contact our 24/7 Secure Control Centre immediately using the emergency number provided in your app.</p>
+                <h3 className="text-xl mb-2 text-[#FF4444]">Stolen Vehicle?</h3>
+                <p className="text-[#999999] text-sm mb-4">If your vehicle has been stolen, please contact our 24/7 Secure Control Centre immediately using the emergency number provided in your app.</p>
               </div>
             </div>
 
             {/* Contact Form */}
             <div className="bg-[#0B0F19] p-8 rounded-3xl border border-[#262D3D]" data-reveal>
-              <h2 className="text-2xl mb-6" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Send us a message</h2>
+              <h2 className="text-2xl mb-6">Send us a message</h2>
               <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-2 gap-4">
                   <input type="text" placeholder="First Name" className="w-full bg-[#111625] border border-[#262D3D] rounded-xl px-4 py-3 text-[#F5F5F5] focus:outline-none focus:border-[#FF6B1A]" />

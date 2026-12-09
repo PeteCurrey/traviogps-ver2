@@ -73,19 +73,19 @@ function SectionEditor({ pageKey, title, description, fields }: SectionEditorPro
           <CardHeader className="cursor-pointer hover:bg-secondary/30 transition-colors">
             <div className="flex items-center justify-between">
               <div className="flex-1">
-                <CardTitle className="text-lg flex items-center gap-2 font-bold mb-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                <CardTitle className="text-lg flex items-center gap-2 font-light mb-1">
                   {title}
                   {hasChanges && (
                     <motion.span 
                       initial={{ scale: 0.8, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className="text-[10px] bg-accent/20 text-accent px-2 py-0.5 rounded-full uppercase tracking-wider font-bold"
+                      className="text-[10px] bg-accent/20 text-accent px-2 py-0.5 rounded-full uppercase tracking-wider font-light"
                     >
                       Unsaved Changes
                     </motion.span>
                   )}
                 </CardTitle>
-                <CardDescription className="text-sm font-medium">{description}</CardDescription>
+                <CardDescription className="text-sm font-light">{description}</CardDescription>
               </div>
               <div className={cn("p-2 rounded-full transition-colors", isOpen ? "bg-accent/10" : "bg-secondary/50")}>
                 <ChevronDown className={cn("h-4 w-4 text-accent transition-transform duration-300", isOpen && "rotate-180")} />
@@ -98,7 +98,7 @@ function SectionEditor({ pageKey, title, description, fields }: SectionEditorPro
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-border/50">
               {fields.map((field) => (
                 <div key={field.key} className="space-y-2">
-                  <Label htmlFor={`${pageKey}-${field.key}`} className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <Label htmlFor={`${pageKey}-${field.key}`} className="text-xs font-light uppercase tracking-wider text-muted-foreground">
                     {field.label}
                   </Label>
                   {field.type === "textarea" ? (
@@ -126,7 +126,7 @@ function SectionEditor({ pageKey, title, description, fields }: SectionEditorPro
                 onClick={handleSave} 
                 disabled={updateContent.isPending || !hasChanges} 
                 size="lg"
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold px-8"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-light px-8"
               >
                 {updateContent.isPending ? (
                   <div className="flex items-center gap-2">
@@ -140,7 +140,7 @@ function SectionEditor({ pageKey, title, description, fields }: SectionEditorPro
                   </div>
                 )}
               </Button>
-              <Button onClick={handleReset} variant="outline" size="lg" className="font-bold">
+              <Button onClick={handleReset} variant="outline" size="lg" className="font-light">
                 <RotateCcw className="h-4 w-4 mr-2" />
                 Reset to Factory Defaults
               </Button>
@@ -300,8 +300,8 @@ export default function PageContentAdminPage() {
             <FileEdit className="h-7 w-7 text-accent" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Platform Typography</h1>
-            <p className="text-muted-foreground font-medium">
+            <h1 className="text-3xl font-light text-foreground">Platform Typography</h1>
+            <p className="text-muted-foreground font-light">
               Architect and manage structural content across your global fleet tracking surface
             </p>
           </div>
@@ -322,7 +322,7 @@ export default function PageContentAdminPage() {
       </div>
       
       <div className="p-8 border border-accent/10 bg-accent/5 rounded-2xl text-center">
-        <h3 className="text-lg font-bold text-foreground mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Centralized Content Infrastructure</h3>
+        <h3 className="text-lg font-light text-foreground mb-2">Centralized Content Infrastructure</h3>
         <p className="text-sm text-muted-foreground max-w-md mx-auto">
           All modifications here reflect instantly across the live production environment. 
           Use the 'Reset' function to revert specific modules to their baseline definitions.

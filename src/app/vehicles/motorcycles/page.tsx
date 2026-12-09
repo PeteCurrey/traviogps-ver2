@@ -32,14 +32,7 @@ export default function MotorcyclesPage() {
       ]}
       uniqueFeature={{
         title: "Ultra-Low Power Draw & Covert Installation",
-        desc: "Motorcycle batteries are small. The Travio device uses advanced power management to ensure it won't drain your battery during winter storage. Its miniature size allows our engineers to hide it deep within the fairing or frame.",
-      }}
-      testimonial={{
-        quote:
-          "I park my Ducati Panigale on the street in London occasionally. The Travio app sends me a push notification if anyone even moves the handlebars. Essential kit.",
-        name: "Marcus L.",
-        vehicle: "Ducati Panigale V4 Owner",
-      }}
+        desc: "Motorcycle batteries are small. The Travio device uses advanced power management to ensure it won't drain your battery during winter storage. Its miniature size allows our engineers to hide it deep within the fairing or frame." }}
       faqs={[
         {
           q: "Will the tracker drain my motorcycle battery?",

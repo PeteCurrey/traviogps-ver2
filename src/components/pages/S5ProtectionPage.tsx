@@ -121,7 +121,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between p-6 text-left hover:bg-[#111625] transition-colors duration-200"
       >
-        <span className="font-medium text-[#F5F5F5] pr-4" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+        <span className="font-light text-[#F5F5F5] pr-4">
           {q}
         </span>
         <ChevronDown
@@ -133,7 +133,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         className="overflow-hidden transition-all duration-300"
         style={{ maxHeight: open ? "400px" : "0" }}
       >
-        <div className="px-6 pb-6 text-[#999999] leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>
+        <div className="px-6 pb-6 text-[#999999] leading-relaxed">
           {a}
         </div>
       </div>
@@ -158,8 +158,7 @@ export function S5ProtectionPage() {
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage:
-                "url(https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80)",
-            }}
+                "url(https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80)" }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/40 to-transparent lg:via-transparent" />
         </div>
@@ -169,12 +168,11 @@ export function S5ProtectionPage() {
             <p className="overline mb-5">THATCHAM CATEGORY S5</p>
             <h1
               className="text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight"
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
             >
               The ultimate protection for your{" "}
               <span className="text-[#FF6B1A]">supercar.</span>
             </h1>
-            <p className="text-[#999999] leading-relaxed mb-10 max-w-lg" style={{ fontFamily: "DM Sans, sans-serif" }}>
+            <p className="text-[#999999] leading-relaxed mb-10 max-w-lg">
               Category S5 is the highest Thatcham security certification available.
               Required by most insurers for vehicles over £50,000, it combines GPS
               tracking, Driver ID technology, remote immobilisation, and 24/7 Secure
@@ -193,7 +191,7 @@ export function S5ProtectionPage() {
         <div className="container-premium">
           <div className="text-center mb-14" data-reveal>
             <p className="overline mb-4">COMPLETE COVERAGE</p>
-            <h2 className="text-4xl md:text-5xl" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+            <h2 className="text-4xl md:text-5xl">
               Everything S5 includes
             </h2>
           </div>
@@ -201,10 +199,10 @@ export function S5ProtectionPage() {
             {features.map((feat) => (
               <div key={feat.title} className="glass-card p-8" data-reveal>
                 <feat.icon className="h-8 w-8 text-[#FF6B1A] mb-5" />
-                <h3 className="text-xl mb-3" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+                <h3 className="text-xl mb-3">
                   {feat.title}
                 </h3>
-                <p className="text-[#555555] leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                <p className="text-[#555555] leading-relaxed">
                   {feat.desc}
                 </p>
               </div>
@@ -218,7 +216,7 @@ export function S5ProtectionPage() {
         <div className="container-premium">
           <div className="text-center mb-14" data-reveal>
             <p className="overline mb-4">S7 VS S5</p>
-            <h2 className="text-4xl md:text-5xl" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+            <h2 className="text-4xl md:text-5xl">
               Why choose S5?
             </h2>
           </div>
@@ -226,20 +224,20 @@ export function S5ProtectionPage() {
             <table className="w-full min-w-[500px]">
               <thead>
                 <tr>
-                  <th className="text-left py-4 px-6 text-[#555555] text-sm" style={{ fontFamily: "DM Sans, sans-serif" }}>Feature</th>
+                  <th className="text-left py-4 px-6 text-[#555555] text-sm">Feature</th>
                   <th className="py-4 px-6 text-center">
-                    <div className="text-[#999999] font-bold" style={{ fontFamily: "Syne, sans-serif" }}>S7 Essential</div>
+                    <div className="text-[#999999] font-light">S7 Essential</div>
                   </th>
                   <th className="py-4 px-6 text-center">
-                    <div className="bg-[#FF6B1A] text-[#0B0F19] text-xs font-bold py-1.5 px-4 rounded-full mb-2 inline-block" style={{ fontFamily: "DM Sans, sans-serif" }}>RECOMMENDED FOR SUPERCARS</div>
-                    <div className="text-[#FF6B1A] font-bold" style={{ fontFamily: "Syne, sans-serif" }}>S5 Premium</div>
+                    <div className="bg-[#FF6B1A] text-[#0B0F19] text-xs font-light py-1.5 px-4 rounded-full mb-2 inline-block">RECOMMENDED FOR SUPERCARS</div>
+                    <div className="text-[#FF6B1A] font-light">S5 Premium</div>
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {comparison.map((row, i) => (
                   <tr key={row.feature} className={i % 2 === 0 ? "bg-[#0B0F19]/50" : ""}>
-                    <td className="py-4 px-6 text-[#999999] text-sm" style={{ fontFamily: "DM Sans, sans-serif" }}>{row.feature}</td>
+                    <td className="py-4 px-6 text-[#999999] text-sm">{row.feature}</td>
                     <td className="py-4 px-6 text-center">
                       {row.s7 ? (
                         <Check className="h-5 w-5 text-[#FF6B1A] mx-auto" />
@@ -264,10 +262,10 @@ export function S5ProtectionPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div data-reveal>
               <p className="overline mb-4">INSURANCE BENEFITS</p>
-              <h2 className="text-4xl md:text-5xl mb-6" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+              <h2 className="text-4xl md:text-5xl mb-6">
                 S5 and your <span className="text-[#FF6B1A]">insurance</span>
               </h2>
-              <p className="text-[#999999] leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>
+              <p className="text-[#999999] leading-relaxed">
                 Leading UK specialist insurers including Adrian Flux, Footman James, and Hagerty now require Thatcham S5 for vehicles valued over £50,000. Installing Travio S5 protection also typically reduces your annual premium by 15–25%.
               </p>
             </div>
@@ -278,8 +276,8 @@ export function S5ProtectionPage() {
                 { val: "94%", label: "Recovery rate with S5" },
               ].map((s) => (
                 <div key={s.val} className="bg-[#111625] border border-[#262D3D] rounded-2xl p-6 text-center">
-                  <div className="text-2xl md:text-3xl text-[#FF6B1A] mb-2" style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>{s.val}</div>
-                  <div className="text-[#555555] text-xs" style={{ fontFamily: "DM Sans, sans-serif" }}>{s.label}</div>
+                  <div className="text-2xl md:text-3xl text-[#FF6B1A] mb-2">{s.val}</div>
+                  <div className="text-[#555555] text-xs">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -292,19 +290,19 @@ export function S5ProtectionPage() {
         <div className="container-premium max-w-2xl">
           <div className="text-center mb-12" data-reveal>
             <p className="overline mb-4">TRANSPARENT PRICING</p>
-            <h2 className="text-4xl" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>S5 Premium Protection</h2>
+            <h2 className="text-4xl">S5 Premium Protection</h2>
           </div>
           <div className="bg-[#0B0F19] border-2 border-[#FF6B1A] rounded-2xl p-10" data-reveal>
             <div className="flex flex-col md:flex-row md:items-end gap-4 mb-8 pb-8 border-b border-[#262D3D]">
               <div>
-                <div className="text-[#555555] text-sm mb-1" style={{ fontFamily: "DM Sans, sans-serif" }}>One-off hardware cost</div>
-                <div className="text-5xl text-[#FF6B1A]" style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}>£349</div>
-                <div className="text-[#555555] text-sm" style={{ fontFamily: "DM Sans, sans-serif" }}>inc. VAT & installation</div>
+                <div className="text-[#555555] text-sm mb-1">One-off hardware cost</div>
+                <div className="text-5xl text-[#FF6B1A]">£349</div>
+                <div className="text-[#555555] text-sm">inc. VAT & installation</div>
               </div>
               <div className="md:ml-8">
-                <div className="text-[#555555] text-sm mb-1" style={{ fontFamily: "DM Sans, sans-serif" }}>Annual subscription</div>
-                <div className="text-2xl text-[#F5F5F5]" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>£149 / year</div>
-                <div className="text-[#555555] text-sm" style={{ fontFamily: "DM Sans, sans-serif" }}>or £14.99 / month</div>
+                <div className="text-[#555555] text-sm mb-1">Annual subscription</div>
+                <div className="text-2xl text-[#F5F5F5]">£149 / year</div>
+                <div className="text-[#555555] text-sm">or £14.99 / month</div>
               </div>
             </div>
             <ul className="space-y-4 mb-10">
@@ -317,14 +315,14 @@ export function S5ProtectionPage() {
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <Check className="h-5 w-5 text-[#FF6B1A] flex-shrink-0 mt-0.5" />
-                  <span className="text-[#999999]" style={{ fontFamily: "DM Sans, sans-serif" }}>{item}</span>
+                  <span className="text-[#999999]">{item}</span>
                 </li>
               ))}
             </ul>
             <Link href="/get-quote?plan=s5" className="btn-gold w-full justify-center text-base py-4">
               Get S5 Protection
             </Link>
-            <p className="text-center text-[#555555] text-sm mt-4" style={{ fontFamily: "DM Sans, sans-serif" }}>
+            <p className="text-center text-[#555555] text-sm mt-4">
               Nationwide engineer installation included. Certificate issued on completion.
             </p>
           </div>
@@ -336,7 +334,7 @@ export function S5ProtectionPage() {
         <div className="container-premium max-w-3xl">
           <div className="text-center mb-12" data-reveal>
             <p className="overline mb-4">COMMON QUESTIONS</p>
-            <h2 className="text-4xl" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>S5 FAQ</h2>
+            <h2 className="text-4xl">S5 FAQ</h2>
           </div>
           <div className="space-y-3" data-reveal>
             {faqs.map((faq) => (

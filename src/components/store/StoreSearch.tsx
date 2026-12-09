@@ -117,11 +117,11 @@ export function StoreSearch({
     <div ref={wrapRef} className={cn("relative", className)}>
       <div
         className={cn(
-          "flex items-center gap-2 rounded-full border bg-[#0B0F19] px-4 transition-colors",
-          isOpen ? "border-[#FF6B1A]/60" : "border-[#262D3D] hover:border-[#3A4253]"
+          "flex items-center gap-2 r-control border bg-av-canvas px-4 transition-colors",
+          isOpen ? "border-av-accent/60" : "border-av-line hover:border-av-line-strong"
         )}
       >
-        <Search className="h-4 w-4 shrink-0 text-[#777E8E]" />
+        <Search className="h-4 w-4 shrink-0 text-av-graphite" />
         <input
           ref={inputRef}
           type="search"
@@ -139,7 +139,7 @@ export function StoreSearch({
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={onKeyDown}
-          className="h-11 w-full bg-transparent text-sm font-light text-[#F5F5F5] placeholder:text-[#555C6B] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full bg-transparent text-sm font-light text-av-ivory placeholder:text-av-graphite focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {value && (
           <button
@@ -149,7 +149,7 @@ export function StoreSearch({
               setValue("");
               inputRef.current?.focus();
             }}
-            className="text-[#777E8E] transition-colors hover:text-[#F5F5F5]"
+            className="text-av-graphite transition-colors hover:text-av-ivory"
           >
             <X className="h-4 w-4" />
           </button>
@@ -160,7 +160,7 @@ export function StoreSearch({
         <div
           id="store-search-suggestions"
           role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-[#262D3D] bg-[#111625] shadow-2xl"
+          className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden r-card border border-av-line-strong bg-av-raised"
         >
           {value.trim().length > 0 ? (
             suggestions.length > 0 ? (
@@ -176,24 +176,24 @@ export function StoreSearch({
                         onClick={() => go(s.href, value)}
                         className={cn(
                           "flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors",
-                          i === highlight ? "bg-[#1E2533]" : "hover:bg-[#1E2533]"
+                          i === highlight ? "bg-av-raised" : "hover:bg-av-raised"
                         )}
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#262D3D] bg-[#0B0F19] text-[10px] font-light uppercase tracking-wider text-[#777E8E]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center r-control border border-av-line bg-av-canvas text-[10px] font-light uppercase tracking-wider text-av-graphite">
                           {s.kind === "category" ? "Cat" : "Buy"}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-light text-[#F5F5F5]">
+                          <span className="block truncate text-sm font-light text-av-ivory">
                             {s.label}
                           </span>
                           {s.sublabel && (
-                            <span className="block truncate text-xs font-light text-[#777E8E]">
+                            <span className="block truncate text-xs font-light text-av-graphite">
                               {s.sublabel}
                             </span>
                           )}
                         </span>
                         {s.pricePence !== undefined && (
-                          <span className="shrink-0 text-sm font-light text-[#999999]">
+                          <span className="shrink-0 text-sm font-light text-av-mist">
                             {formatPrice(s.pricePence)}
                           </span>
                         )}
@@ -204,7 +204,7 @@ export function StoreSearch({
                 <button
                   type="button"
                   onClick={() => submit()}
-                  className="flex w-full items-center justify-between border-t border-[#262D3D] px-4 py-3 text-sm font-light text-[#FF6B1A] transition-colors hover:bg-[#1E2533]"
+                  className="flex w-full items-center justify-between border-t border-av-line px-4 py-3 text-sm font-light text-av-accent transition-colors hover:bg-av-raised"
                 >
                   See all results for “{value.trim()}”
                   <CornerDownLeft className="h-3.5 w-3.5" />
@@ -212,12 +212,12 @@ export function StoreSearch({
               </>
             ) : (
               <div className="px-4 py-6 text-center">
-                <p className="text-sm font-light text-[#999999]">
+                <p className="text-sm font-light text-av-mist">
                   Nothing matched “{value.trim()}”.
                 </p>
-                <p className="mt-2 text-xs font-light text-[#777E8E]">
+                <p className="mt-2 text-xs font-light text-av-graphite">
                   Try a vehicle type, a Thatcham category, or{" "}
-                  <Link href="/contact" className="text-[#FF6B1A] hover:underline">
+                  <Link href="/contact" className="text-av-accent hover:underline">
                     ask us what fits
                   </Link>
                   .
@@ -228,7 +228,7 @@ export function StoreSearch({
             <div className="p-4">
               {recent.length > 0 && (
                 <>
-                  <p className="mb-2 text-[11px] font-light uppercase tracking-[0.18em] text-[#777E8E]">
+                  <p className="mb-2 t-label text-av-graphite">
                     Recent
                   </p>
                   <div className="mb-4 flex flex-wrap gap-2">
@@ -237,7 +237,7 @@ export function StoreSearch({
                         key={r}
                         type="button"
                         onClick={() => submit(r)}
-                        className="rounded-full border border-[#262D3D] px-3 py-1.5 text-xs font-light text-[#C9CFDB] transition-colors hover:border-[#FF6B1A]/50 hover:text-[#FF6B1A]"
+                        className="pick px-3 py-2 text-xs font-light text-av-mist hover:text-av-accent"
                       >
                         {r}
                       </button>
@@ -245,7 +245,7 @@ export function StoreSearch({
                   </div>
                 </>
               )}
-              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-light uppercase tracking-[0.18em] text-[#777E8E]">
+              <p className="mb-2 flex items-center gap-1.5 t-label text-av-graphite">
                 <TrendingUp className="h-3 w-3" /> Popular searches
               </p>
               <div className="flex flex-wrap gap-2">
@@ -254,7 +254,7 @@ export function StoreSearch({
                     key={p}
                     type="button"
                     onClick={() => submit(p)}
-                    className="rounded-full border border-[#262D3D] px-3 py-1.5 text-xs font-light text-[#C9CFDB] transition-colors hover:border-[#FF6B1A]/50 hover:text-[#FF6B1A]"
+                    className="pick px-3 py-2 text-xs font-light text-av-mist hover:text-av-accent"
                   >
                     {p}
                   </button>

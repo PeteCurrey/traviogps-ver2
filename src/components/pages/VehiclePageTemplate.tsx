@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, Check, ChevronDown, Star } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown } from "lucide-react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -39,12 +39,6 @@ interface Threat {
   desc: string;
 }
 
-interface Testimonial {
-  quote: string;
-  name: string;
-  vehicle: string;
-}
-
 interface Faq {
   q: string;
   a: string;
@@ -58,7 +52,6 @@ interface VehiclePageTemplateProps {
   h1Gold: string;
   heroCopy: string;
   threats: Threat[];
-  testimonial: Testimonial;
   faqs: Faq[];
   uniqueFeature?: { title: string; desc: string };
 }
@@ -72,8 +65,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         className="w-full flex items-center justify-between p-6 text-left hover:bg-[#111625] transition-colors duration-200"
       >
         <span
-          className="font-medium text-[#F5F5F5] pr-4"
-          style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
+          className="font-light text-[#F5F5F5] pr-4"
         >
           {q}
         </span>
@@ -87,7 +79,6 @@ function FaqItem({ q, a }: { q: string; a: string }) {
       >
         <div
           className="px-6 pb-6 text-[#999999] leading-relaxed"
-          style={{ fontFamily: "DM Sans, sans-serif" }}
         >
           {a}
         </div>
@@ -104,13 +95,11 @@ export function VehiclePageTemplate({
   h1Gold,
   heroCopy,
   threats,
-  testimonial,
   faqs,
   uniqueFeature,
 }: VehiclePageTemplateProps) {
   const threatRef = useScrollReveal();
   const pricingRef = useScrollReveal();
-  const testimonialRef = useScrollReveal();
   const faqRef = useScrollReveal();
 
   return (
@@ -126,7 +115,6 @@ export function VehiclePageTemplate({
           <p className="overline mb-5">{overline}</p>
           <h1
             className="text-5xl md:text-6xl lg:text-7xl mb-6 max-w-3xl leading-tight"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
           >
             {h1Line1}
             <br />
@@ -136,7 +124,6 @@ export function VehiclePageTemplate({
           </h1>
           <p
             className="text-[#999999] max-w-xl leading-relaxed mb-10"
-            style={{ fontFamily: "DM Sans, sans-serif" }}
           >
             {heroCopy}
           </p>
@@ -161,7 +148,6 @@ export function VehiclePageTemplate({
             <p className="overline text-[#FF4444] mb-4">THE RISK IS REAL</p>
             <h2
               className="text-4xl md:text-5xl"
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
             >
               Why your vehicle needs Travio
             </h2>
@@ -176,13 +162,11 @@ export function VehiclePageTemplate({
                 <AlertTriangle className="h-7 w-7 text-[#FF4444] mb-4" />
                 <h3
                   className="text-xl mb-3"
-                  style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
                 >
                   {threat.title}
                 </h3>
                 <p
                   className="text-[#555555] leading-relaxed"
-                  style={{ fontFamily: "DM Sans, sans-serif" }}
                 >
                   {threat.desc}
                 </p>
@@ -200,13 +184,11 @@ export function VehiclePageTemplate({
               <p className="overline mb-4">UNIQUE FEATURE</p>
               <h3
                 className="text-2xl mb-4"
-                style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
               >
                 {uniqueFeature.title}
               </h3>
               <p
                 className="text-[#999999] leading-relaxed"
-                style={{ fontFamily: "DM Sans, sans-serif" }}
               >
                 {uniqueFeature.desc}
               </p>
@@ -222,7 +204,6 @@ export function VehiclePageTemplate({
             <p className="overline mb-4">RECOMMENDED PROTECTION</p>
             <h2
               className="text-4xl"
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
             >
               Choose your level
             </h2>
@@ -236,13 +217,11 @@ export function VehiclePageTemplate({
               <p className="overline text-[#555555] mb-3">S7 ESSENTIAL</p>
               <div
                 className="text-3xl text-[#F5F5F5] mb-1"
-                style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
               >
                 £199
               </div>
               <div
                 className="text-[#555555] text-sm mb-6"
-                style={{ fontFamily: "DM Sans, sans-serif" }}
               >
                 + £9.99/month
               </div>
@@ -257,7 +236,6 @@ export function VehiclePageTemplate({
                     <Check className="h-4 w-4 text-[#FF6B1A]" />
                     <span
                       className="text-[#999999] text-sm"
-                      style={{ fontFamily: "DM Sans, sans-serif" }}
                     >
                       {f}
                     </span>
@@ -274,20 +252,17 @@ export function VehiclePageTemplate({
               className="bg-[#0B0F19] border-2 border-[#FF6B1A] rounded-2xl p-8 relative"
               data-reveal
             >
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FF6B1A] text-[#0B0F19] text-xs font-bold py-1 px-4 rounded-full whitespace-nowrap"
-                style={{ fontFamily: "DM Sans, sans-serif" }}>
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FF6B1A] text-[#0B0F19] text-xs font-light py-1 px-4 rounded-full whitespace-nowrap">
                 RECOMMENDED
               </div>
               <p className="overline mb-3">S5 PREMIUM</p>
               <div
                 className="text-3xl text-[#FF6B1A] mb-1"
-                style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
               >
                 £349
               </div>
               <div
                 className="text-[#555555] text-sm mb-6"
-                style={{ fontFamily: "DM Sans, sans-serif" }}
               >
                 + £14.99/month
               </div>
@@ -303,7 +278,6 @@ export function VehiclePageTemplate({
                     <Check className="h-4 w-4 text-[#FF6B1A]" />
                     <span
                       className="text-[#F5F5F5] text-sm"
-                      style={{ fontFamily: "DM Sans, sans-serif" }}
                     >
                       {f}
                     </span>
@@ -318,43 +292,6 @@ export function VehiclePageTemplate({
         </div>
       </section>
 
-      {/* Testimonial */}
-      <section className="section-padding bg-[#0B0F19]" ref={testimonialRef}>
-        <div className="container-premium max-w-2xl" data-reveal>
-          <div className="bg-[#111625] border border-[#262D3D] rounded-2xl p-10 relative">
-            <div
-              className="absolute top-6 right-8 text-6xl leading-none select-none text-[#FF6B1A] opacity-20"
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
-            >
-              &ldquo;
-            </div>
-            <div className="flex gap-1 mb-6">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-[#FF6B1A] text-[#FF6B1A]" />
-              ))}
-            </div>
-            <p
-              className="text-[#F5F5F5] italic text-lg leading-relaxed mb-6"
-              style={{ fontFamily: "DM Sans, sans-serif" }}
-            >
-              &ldquo;{testimonial.quote}&rdquo;
-            </p>
-            <div
-              className="text-[#FF6B1A] font-bold"
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
-            >
-              {testimonial.name}
-            </div>
-            <div
-              className="text-[#555555] text-sm"
-              style={{ fontFamily: "DM Sans, sans-serif" }}
-            >
-              {testimonial.vehicle}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="section-padding bg-[#111625]" ref={faqRef}>
         <div className="container-premium max-w-3xl">
@@ -362,7 +299,6 @@ export function VehiclePageTemplate({
             <p className="overline mb-4">COMMON QUESTIONS</p>
             <h2
               className="text-4xl"
-              style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
             >
               FAQ
             </h2>

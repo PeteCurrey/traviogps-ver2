@@ -169,7 +169,7 @@ export function MarketingOverview() {
                   </Badge>
                 </div>
                 <div className="mt-4">
-                  <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                  <p className="text-2xl font-light text-foreground">{stat.value}</p>
                   <p className="text-sm text-muted-foreground">{stat.title}</p>
                 </div>
               </CardContent>
@@ -280,7 +280,7 @@ export function MarketingOverview() {
                   <Bell className="h-5 w-5 text-accent" />
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground">Notifications</p>
+                  <p className="font-light text-foreground">Notifications</p>
                   <p className="text-sm text-muted-foreground">Unread alerts</p>
                 </div>
               </div>
@@ -299,7 +299,7 @@ export function MarketingOverview() {
                   <FileText className="h-5 w-5 text-accent" />
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground">Content Pending</p>
+                  <p className="font-light text-foreground">Content Pending</p>
                   <p className="text-sm text-muted-foreground">Ready for review</p>
                 </div>
               </div>
@@ -318,7 +318,7 @@ export function MarketingOverview() {
                   <Users className="h-5 w-5 text-accent" />
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground">Competitors</p>
+                  <p className="font-light text-foreground">Competitors</p>
                   <p className="text-sm text-muted-foreground">Being monitored</p>
                 </div>
               </div>

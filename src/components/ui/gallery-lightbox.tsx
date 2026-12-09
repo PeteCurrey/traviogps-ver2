@@ -102,7 +102,7 @@ export function GalleryLightbox({
             </button>
 
             {/* Image Counter */}
-            <div className="absolute top-4 left-4 z-50 text-white/70 text-sm font-medium">
+            <div className="absolute top-4 left-4 z-50 text-white/70 text-sm font-light">
               {currentIndex + 1} / {images.length}
             </div>
 

@@ -182,8 +182,8 @@ export default function BlogAdminPage() {
             <FileText className="h-7 w-7 text-accent" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Editorial Management</h1>
-            <p className="text-muted-foreground font-medium">Curate and publish industry-leading insights across your network</p>
+            <h1 className="text-3xl font-light text-foreground">Editorial Management</h1>
+            <p className="text-muted-foreground font-light">Curate and publish industry-leading insights across your network</p>
           </div>
         </div>
         <Button
@@ -191,7 +191,7 @@ export default function BlogAdminPage() {
             setEditingPost(defaultPost);
             setIsDialogOpen(true);
           }}
-          className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg rounded-xl shadow-glow"
+          className="h-14 px-8 bg-accent hover:bg-accent/90 text-accent-foreground font-light text-lg rounded-xl shadow-glow"
         >
           <Plus className="h-5 w-5 mr-3" />
           Compose Entry
@@ -206,7 +206,7 @@ export default function BlogAdminPage() {
             placeholder="Search entries by title or internal category..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-12 bg-background border-border h-12 focus:ring-accent font-medium"
+            className="pl-12 bg-background border-border h-12 focus:ring-accent font-light"
           />
         </div>
       </div>
@@ -217,11 +217,11 @@ export default function BlogAdminPage() {
           <table className="w-full">
             <thead className="bg-secondary/50 border-b border-border">
               <tr>
-                <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Publication Detail</th>
-                <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider hidden md:table-cell">Thematic Category</th>
-                <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider hidden lg:table-cell">Creation Node</th>
-                <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Visibility</th>
-                <th className="text-right px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Control</th>
+                <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider">Publication Detail</th>
+                <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider hidden md:table-cell">Thematic Category</th>
+                <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider hidden lg:table-cell">Creation Node</th>
+                <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider">Visibility</th>
+                <th className="text-right px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider">Control</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -231,7 +231,7 @@ export default function BlogAdminPage() {
                     <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
                       <FileText className="h-8 w-8 text-muted-foreground" />
                     </div>
-                    <h3 className="text-lg font-bold text-foreground">No narratives found</h3>
+                    <h3 className="text-lg font-light text-foreground">No narratives found</h3>
                     <p className="text-muted-foreground max-w-xs mx-auto">Create your first entry to populate this editorial dashboard.</p>
                   </td>
                 </tr>
@@ -246,7 +246,7 @@ export default function BlogAdminPage() {
                   >
                     <td className="px-6 py-4 min-w-[300px]">
                       <div className="flex flex-col">
-                        <span className="font-bold text-foreground group-hover:text-accent transition-colors truncate">
+                        <span className="font-light text-foreground group-hover:text-accent transition-colors truncate">
                           {post.title}
                         </span>
                         {post.slug && (
@@ -257,19 +257,19 @@ export default function BlogAdminPage() {
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm text-muted-foreground capitalize hidden md:table-cell font-bold">
+                    <td className="px-6 py-4 text-sm text-muted-foreground capitalize hidden md:table-cell font-light">
                       {post.category ? (
                         <span className="px-3 py-1 bg-accent/5 border border-accent/10 rounded-lg text-accent text-[10px]">
                           {post.category.toUpperCase()}
                         </span>
                       ) : "Uncategorized"}
                     </td>
-                    <td className="px-6 py-4 text-muted-foreground text-sm hidden lg:table-cell font-medium">
+                    <td className="px-6 py-4 text-muted-foreground text-sm hidden lg:table-cell font-light">
                       {format(new Date(post.created_at), "dd MMM yyyy")}
                     </td>
                     <td className="px-6 py-4">
                       <span className={cn(
-                        "inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border",
+                        "inline-flex items-center px-3 py-1 rounded-full text-[10px] font-light uppercase tracking-wider border",
                         post.is_published
                           ? "bg-green-500/10 text-green-500 border-green-500/20 shadow-[0_0_10px_rgba(34,197,94,0.1)]"
                           : "bg-muted text-muted-foreground border-border"
@@ -332,12 +332,12 @@ export default function BlogAdminPage() {
         <DialogContent className="bg-card border-border max-w-4xl max-h-[90vh] overflow-y-auto p-0 rounded-2xl shadow-2xl">
           <div className="sticky top-0 z-10 bg-card/80 backdrop-blur-md border-b border-border p-6 flex items-center justify-between">
             <DialogHeader>
-              <DialogTitle className="text-2xl font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <DialogTitle className="text-2xl font-light">
                 {editingPost?.id ? "Modify Core Narrative" : "Initialize New Entry"}
               </DialogTitle>
             </DialogHeader>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest hidden sm:block">
+              <span className="text-xs font-light text-muted-foreground uppercase tracking-widest hidden sm:block">
                 {editingPost?.is_published ? "Global Broadcast Enabled" : "Draft Encrypted"}
               </span>
               <Switch
@@ -351,7 +351,7 @@ export default function BlogAdminPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Structural Headline *</label>
+                  <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Structural Headline *</label>
                   <Input
                     value={editingPost?.title || ""}
                     onChange={(e) => setEditingPost(prev => prev ? {
@@ -359,14 +359,14 @@ export default function BlogAdminPage() {
                       title: e.target.value,
                       slug: prev.id ? prev.slug : generateSlug(e.target.value),
                     } : null)}
-                    className="bg-background border-border h-14 text-lg font-bold focus:ring-accent"
+                    className="bg-background border-border h-14 text-lg font-light focus:ring-accent"
                     placeholder="Enter post nomenclature..."
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">URL Identifier (Slug)</label>
+                    <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">URL Identifier (Slug)</label>
                     <Input
                       value={editingPost?.slug || ""}
                       onChange={(e) => setEditingPost(prev => prev ? { ...prev, slug: e.target.value } : null)}
@@ -375,11 +375,11 @@ export default function BlogAdminPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Internal Taxonomy</label>
+                    <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Internal Taxonomy</label>
                     <Input
                       value={editingPost?.category || ""}
                       onChange={(e) => setEditingPost(prev => prev ? { ...prev, category: e.target.value } : null)}
-                      className="bg-background border-border h-12 font-bold focus:ring-accent"
+                      className="bg-background border-border h-12 font-light focus:ring-accent"
                       placeholder="e.g. INFRASTRUCTURE, SAFETY"
                     />
                   </div>
@@ -388,19 +388,19 @@ export default function BlogAdminPage() {
 
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Narrative Abstract (Excerpt)</label>
+                  <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Narrative Abstract (Excerpt)</label>
                   <Textarea
                     value={editingPost?.excerpt || ""}
                     onChange={(e) => setEditingPost(prev => prev ? { ...prev, excerpt: e.target.value } : null)}
                     className="bg-background border-border min-h-[140px] resize-none focus:ring-accent leading-relaxed"
-                    placeholder="Provide a strategic overview for index listings..."
+                    placeholder="Provide a short summary for search results and index pages..."
                   />
                 </div>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Primary Content Layer (Markdown Enabled)</label>
+              <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Primary Content Layer (Markdown Enabled)</label>
               <Textarea
                 value={editingPost?.content || ""}
                 onChange={(e) => setEditingPost(prev => prev ? { ...prev, content: e.target.value } : null)}
@@ -410,7 +410,7 @@ export default function BlogAdminPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Featured Visual Asset (URL)</label>
+              <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Featured Visual Asset (URL)</label>
               <div className="relative">
                 <Input
                   value={editingPost?.featured_image || ""}
@@ -423,23 +423,23 @@ export default function BlogAdminPage() {
             </div>
 
             <div className="bg-secondary/30 border border-border/50 p-8 rounded-2xl space-y-6">
-              <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <h3 className="text-sm font-light text-foreground flex items-center gap-2">
                 <Globe className="h-4 w-4 text-accent" />
                 SEO Search Configuration
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Meta Strategic Title</label>
+                  <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Meta Strategic Title</label>
                   <Input
                     value={editingPost?.meta_title || ""}
                     onChange={(e) => setEditingPost(prev => prev ? { ...prev, meta_title: e.target.value } : null)}
-                    className="bg-background border-border h-12 font-medium focus:ring-accent"
+                    className="bg-background border-border h-12 font-light focus:ring-accent"
                     placeholder="Target keywords (max 60 chars)"
                     maxLength={60}
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Meta Strategic Description</label>
+                  <label className="text-xs font-light text-muted-foreground uppercase tracking-wider">Meta Strategic Description</label>
                   <Textarea
                     value={editingPost?.meta_description || ""}
                     onChange={(e) => setEditingPost(prev => prev ? { ...prev, meta_description: e.target.value } : null)}
@@ -452,13 +452,13 @@ export default function BlogAdminPage() {
             </div>
 
             <div className="flex items-center gap-4 pt-8 border-t border-border shadow-[0_-20px_20px_-10px_rgba(0,0,0,0.05)]">
-              <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="h-14 flex-1 font-bold text-lg rounded-xl border-2">
+              <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="h-14 flex-1 font-light text-lg rounded-xl border-2">
                 Discard Changes
               </Button>
               <Button
                 onClick={handleSave}
                 disabled={isSaving}
-                className="h-14 flex-[2] bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg rounded-xl shadow-glow"
+                className="h-14 flex-[2] bg-accent hover:bg-accent/90 text-accent-foreground font-light text-lg rounded-xl shadow-glow"
               >
                 {isSaving ? (
                   <div className="flex items-center gap-2">

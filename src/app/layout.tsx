@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans } from "next/font/google";
+import { Work_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MainProvider } from "@/components/providers/MainProvider";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 
-const syne = Syne({
+/**
+ * Syne is the BRAND layer only: the Travio wordmark and the splash.
+ * A logo is a mark, not body copy, so it sits outside the 200/300
+ * weight rule that governs the rest of the type system.
+ */
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "700", "800"],
-  variable: "--font-syne",
+  weight: ["700"],
+  variable: "--font-brand",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const workSans = Work_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-dm-sans",
+  weight: ["200", "300"],
+  variable: "--font-work",
   display: "swap",
 });
 
@@ -42,7 +47,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${dmSans.variable}`}
+      className={`${workSans.variable} ${spaceGrotesk.variable}`}
     >
       <head>
         <script
@@ -56,14 +61,14 @@ export default function RootLayout({
               "logo": "https://travio.co.uk/logo.png",
               "contactPoint": {
                 "@type": "ContactPoint",
-                "telephone": "0800-123-4567",
+                "telephone": "+443300600499",
                 "contactType": "customer service"
               }
             })
           }}
         />
       </head>
-      <body className="antialiased font-dm-sans bg-travio-bg text-travio-text">
+      <body className="antialiased font-work bg-travio-bg text-travio-text">
         <MainProvider>
           <LenisProvider>{children}</LenisProvider>
         </MainProvider>

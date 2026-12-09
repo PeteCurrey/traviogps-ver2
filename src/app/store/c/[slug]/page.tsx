@@ -14,12 +14,14 @@ export async function generateMetadata({
   const category = await fetchCategoryBySlug(slug);
   if (!category) return { title: "Category not found" };
 
-  const title = category.seo_title ?? `${category.name} | Travio Store`;
+  const title = category.seo_title
+    ? { absolute: category.seo_title }
+    : category.name;
   const description =
     category.seo_description ??
     category.description ??
     category.headline ??
-    `Shop ${category.name} at Travio — Thatcham-approved hardware with nationwide fitting and 24/7 UK monitoring.`;
+    `Shop ${category.name} at Travio. Thatcham-approved hardware with nationwide fitting and 24/7 UK monitoring.`;
 
   return {
     title,

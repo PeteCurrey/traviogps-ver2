@@ -148,8 +148,7 @@ export function StaggerGrid({
           transition: {
             staggerChildren: prefersReducedMotion ? 0 : staggerDelay,
           },
-        },
-      }}
+        } }}
     >
       {Children.map(children, (child, index) => {
         if (!isValidElement(child)) return child;

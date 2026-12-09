@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Search, MoreHorizontal, Mail, Phone, Check, X, Clock, MapPin, Briefcase } from "lucide-react";
+import { Search, MoreHorizontal, Mail, Phone, Check, X, Clock, MapPin, Briefcase, Car } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -129,12 +129,12 @@ export default function LeadsAdminPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Platform Leads</h1>
-          <p className="text-muted-foreground font-medium">Manage and track all incoming acquisition requests</p>
+          <h1 className="text-3xl font-light text-foreground">Platform Leads</h1>
+          <p className="text-muted-foreground font-light">Manage and track all incoming acquisition requests</p>
         </div>
         <div className="bg-accent/10 px-4 py-2 rounded-xl border border-accent/20">
-          <span className="text-accent font-bold">{leads.length}</span>
-          <span className="text-accent/70 text-sm ml-2 uppercase tracking-wider font-semibold">Total Records</span>
+          <span className="text-accent font-light">{leads.length}</span>
+          <span className="text-accent/70 text-sm ml-2 uppercase tracking-wider font-light">Total Records</span>
         </div>
       </div>
 
@@ -152,7 +152,7 @@ export default function LeadsAdminPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[160px] bg-background border-border h-12 font-semibold">
+              <SelectTrigger className="w-[160px] bg-background border-border h-12 font-light">
                 <SelectValue placeholder="All Status" />
               </SelectTrigger>
               <SelectContent>
@@ -165,18 +165,18 @@ export default function LeadsAdminPage() {
               </SelectContent>
             </Select>
             <Select value={typeFilter} onValueChange={setTypeFilter}>
-              <SelectTrigger className="w-[160px] bg-background border-border h-12 font-semibold">
+              <SelectTrigger className="w-[160px] bg-background border-border h-12 font-light">
                 <SelectValue placeholder="All Types" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Channels</SelectItem>
                 <SelectItem value="enquiry">Direct Enquiry</SelectItem>
-                <SelectItem value="valuation">Valuation Request</SelectItem>
-                <SelectItem value="viewing">Live Demo</SelectItem>
+                <SelectItem value="quote">Quote Request</SelectItem>
+                <SelectItem value="demo">Demo Booking</SelectItem>
                 <SelectItem value="general">General Support</SelectItem>
               </SelectContent>
             </Select>
-            <Button variant="outline" className="h-12 px-6 font-bold" onClick={() => {
+            <Button variant="outline" className="h-12 px-6 font-light" onClick={() => {
               setSearchQuery("");
               setStatusFilter("all");
               setTypeFilter("all");
@@ -193,11 +193,11 @@ export default function LeadsAdminPage() {
           <table className="w-full">
             <thead className="bg-secondary/50 border-b border-border">
               <tr>
-                <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Contact Detail</th>
-                <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider hidden md:table-cell">Acquisition Channel</th>
-                <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider hidden lg:table-cell">Creation Time</th>
-                <th className="text-left px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Internal Status</th>
-                <th className="text-right px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Control</th>
+                <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider">Contact Detail</th>
+                <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider hidden md:table-cell">Acquisition Channel</th>
+                <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider hidden lg:table-cell">Creation Time</th>
+                <th className="text-left px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider">Internal Status</th>
+                <th className="text-right px-6 py-4 text-xs font-light text-muted-foreground uppercase tracking-wider">Control</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -207,7 +207,7 @@ export default function LeadsAdminPage() {
                     <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
                       <Search className="h-8 w-8 text-muted-foreground" />
                     </div>
-                    <h3 className="text-lg font-bold text-foreground">No records matched</h3>
+                    <h3 className="text-lg font-light text-foreground">No records matched</h3>
                     <p className="text-muted-foreground max-w-xs mx-auto">Try adjusting your search query or filter parameters.</p>
                   </td>
                 </tr>
@@ -223,16 +223,16 @@ export default function LeadsAdminPage() {
                   >
                     <td className="px-6 py-4 text-sm">
                       <div className="flex flex-col">
-                        <span className="font-bold text-foreground group-hover:text-accent transition-colors">
+                        <span className="font-light text-foreground group-hover:text-accent transition-colors">
                           {lead.first_name} {lead.last_name}
                         </span>
-                        <span className="text-muted-foreground font-medium">{lead.email}</span>
+                        <span className="text-muted-foreground font-light">{lead.email}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm capitalize hidden md:table-cell font-medium">
+                    <td className="px-6 py-4 text-sm capitalize hidden md:table-cell font-light">
                       {lead.lead_type}
                     </td>
-                    <td className="px-6 py-4 text-muted-foreground text-sm hidden lg:table-cell font-medium">
+                    <td className="px-6 py-4 text-muted-foreground text-sm hidden lg:table-cell font-light">
                       <div className="flex items-center gap-2">
                         <Clock className="h-3 w-3" />
                         {format(new Date(lead.created_at), "dd MMM yyyy")}
@@ -240,7 +240,7 @@ export default function LeadsAdminPage() {
                     </td>
                     <td className="px-6 py-4">
                       <span className={cn(
-                        "inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border",
+                        "inline-flex items-center px-3 py-1 rounded-full text-[10px] font-light uppercase tracking-wider border",
                         statusColors[lead.status || "new"]
                       )}>
                         {lead.status || "new"}
@@ -298,15 +298,15 @@ export default function LeadsAdminPage() {
           <DialogHeader className="p-8 pb-0">
             <div className="flex items-center gap-4 mb-4">
               <div className="w-16 h-16 rounded-full bg-accent/10 border-2 border-accent/20 flex items-center justify-center">
-                <span className="text-2xl font-bold text-accent">{selectedLead?.first_name?.[0].toUpperCase()}</span>
+                <span className="text-2xl font-light text-accent">{selectedLead?.first_name?.[0].toUpperCase()}</span>
               </div>
               <div>
-                <DialogTitle className="font-bold text-2xl text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                <DialogTitle className="font-light text-2xl text-foreground">
                   {selectedLead?.first_name} {selectedLead?.last_name}
                 </DialogTitle>
                 <div className="flex items-center gap-2 mt-1">
                   <span className={cn(
-                    "text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border",
+                    "text-[10px] font-light uppercase tracking-widest px-2 py-0.5 rounded-full border",
                     statusColors[selectedLead?.status || "new"]
                   )}>
                     {selectedLead?.status || "new"}
@@ -319,26 +319,26 @@ export default function LeadsAdminPage() {
           <div className="p-8 pt-6 space-y-8">
             <div className="grid grid-cols-2 gap-8 p-6 bg-secondary/30 rounded-2xl border border-border/50">
               <div className="space-y-1">
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Email Communication</p>
-                <a href={`mailto:${selectedLead?.email}`} className="text-foreground font-semibold hover:text-accent transition-colors block">
+                <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">Email Communication</p>
+                <a href={`mailto:${selectedLead?.email}`} className="text-foreground font-light hover:text-accent transition-colors block">
                   {selectedLead?.email}
                 </a>
               </div>
               {selectedLead?.phone && (
                 <div className="space-y-1">
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Direct Access</p>
-                  <a href={`tel:${selectedLead?.phone}`} className="text-foreground font-semibold hover:text-accent transition-colors block">
+                  <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">Direct Access</p>
+                  <a href={`tel:${selectedLead?.phone}`} className="text-foreground font-light hover:text-accent transition-colors block">
                     {selectedLead?.phone}
                   </a>
                 </div>
               )}
               <div className="space-y-1">
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Creation Node</p>
-                <p className="text-foreground font-semibold">{selectedLead ? format(new Date(selectedLead.created_at), "dd MMM yyyy HH:mm") : ""}</p>
+                <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">Creation Node</p>
+                <p className="text-foreground font-light">{selectedLead ? format(new Date(selectedLead.created_at), "dd MMM yyyy HH:mm") : ""}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Intent Segment</p>
-                <p className="text-foreground font-semibold capitalize flex items-center gap-2">
+                <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">Intent Segment</p>
+                <p className="text-foreground font-light capitalize flex items-center gap-2">
                   <Briefcase className="h-3 w-3 text-accent" />
                   {selectedLead?.lead_type}
                 </p>
@@ -347,33 +347,66 @@ export default function LeadsAdminPage() {
 
             {selectedLead?.message && (
               <div className="space-y-3">
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Core Communication</p>
+                <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">Core Communication</p>
                 <div className="bg-card border border-border p-5 rounded-2xl shadow-sm text-foreground leading-relaxed italic">
                   "{selectedLead.message}"
                 </div>
               </div>
             )}
 
-            {selectedLead?.valuation_address && (
+            {(selectedLead?.vehicle_make || selectedLead?.installation_address) && (
               <div className="space-y-3">
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Asset Configuration</p>
+                <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">Vehicle &amp; Installation</p>
                 <div className="bg-accent/5 border border-accent/10 p-5 rounded-2xl space-y-4">
-                  <div className="flex items-start gap-4">
-                    <MapPin className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
-                    <div className="space-y-1">
-                      <p className="text-foreground font-bold">{selectedLead.valuation_address}</p>
-                      <p className="text-muted-foreground font-medium">{selectedLead.valuation_postcode}</p>
+                  {(selectedLead.vehicle_make || selectedLead.vehicle_model) && (
+                    <div className="flex items-start gap-4">
+                      <Car className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
+                      <div className="space-y-1">
+                        <p className="text-foreground font-light">
+                          {[selectedLead.vehicle_make, selectedLead.vehicle_model].filter(Boolean).join(" ")}
+                          {selectedLead.vehicle_year ? ` (${selectedLead.vehicle_year})` : ""}
+                        </p>
+                        {selectedLead.vehicle_value && (
+                          <p className="text-muted-foreground font-light">
+                            Estimated value: £{selectedLead.vehicle_value.toLocaleString("en-GB")}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  </div>
+                  )}
+                  {selectedLead.installation_address && (
+                    <div className="flex items-start gap-4">
+                      <MapPin className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
+                      <div className="space-y-1">
+                        <p className="text-foreground font-light">{selectedLead.installation_address}</p>
+                        <p className="text-muted-foreground font-light">{selectedLead.installation_postcode}</p>
+                      </div>
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-3">
-                    {selectedLead.valuation_property_type && (
-                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-bold text-accent border border-accent/10">
-                        {selectedLead.valuation_property_type.toUpperCase()}
+                    {selectedLead.vehicle_type && (
+                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
+                        {selectedLead.vehicle_type.replace("-", " ").toUpperCase()}
                       </span>
                     )}
-                    {selectedLead.valuation_bedrooms && (
-                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-bold text-accent border border-accent/10">
-                        {selectedLead.valuation_bedrooms} BEDROOMS
+                    {selectedLead.keyless_entry && (
+                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
+                        KEYLESS: {selectedLead.keyless_entry.toUpperCase()}
+                      </span>
+                    )}
+                    {selectedLead.overnight_storage && (
+                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
+                        STORED: {selectedLead.overnight_storage.toUpperCase()}
+                      </span>
+                    )}
+                    {selectedLead.existing_tracker && (
+                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
+                        EXISTING TRACKER: {selectedLead.existing_tracker.toUpperCase()}
+                      </span>
+                    )}
+                    {selectedLead.preferred_contact_time && (
+                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
+                        PREFERS: {selectedLead.preferred_contact_time.toUpperCase()}
                       </span>
                     )}
                   </div>
@@ -382,14 +415,14 @@ export default function LeadsAdminPage() {
             )}
 
             <div className="flex gap-4 pt-4 border-t border-border/50">
-              <Button asChild className="flex-1 h-14 font-bold bg-accent hover:bg-accent/90 text-accent-foreground text-lg rounded-xl">
+              <Button asChild className="flex-1 h-14 font-light bg-accent hover:bg-accent/90 text-accent-foreground text-lg rounded-xl">
                 <a href={`mailto:${selectedLead?.email}`}>
                   <Mail className="h-5 w-5 mr-3" />
                   Initiate Correspondence
                 </a>
               </Button>
               {selectedLead?.phone && (
-                <Button asChild variant="outline" className="flex-1 h-14 font-bold rounded-xl border-2">
+                <Button asChild variant="outline" className="flex-1 h-14 font-light rounded-xl border-2">
                   <a href={`tel:${selectedLead?.phone}`}>
                     <Phone className="h-5 w-5 mr-3" />
                     Direct Dial

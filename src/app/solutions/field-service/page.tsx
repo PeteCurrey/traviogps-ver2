@@ -52,17 +52,17 @@ export default function FieldServicePage() {
               transition={{ duration: 0.7 }}
             >
               <p className="text-sm uppercase tracking-[0.3em] text-accent mb-4">Field Service</p>
-              <h1 className="font-bold text-display-2 md:text-display-1 text-foreground mb-6 leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <h1 className="font-light text-display-2 md:text-display-1 text-foreground mb-6 leading-tight">
                 Get the Right Engineer to the <span className="text-accent">Right Job, Faster</span>
               </h1>
               <p className="text-muted-foreground text-lg mb-8 max-w-xl leading-relaxed">
                 Dispatch smarter, track engineers in real time, and complete more jobs per day with Travio field service management.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
+                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-light">
                   <Link href="/get-quote">Get a Quote</Link>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="font-semibold">
+                <Button asChild variant="outline" size="lg" className="font-light">
                   <Link href="/book-demo">Book a Demo</Link>
                 </Button>
               </div>
@@ -92,8 +92,8 @@ export default function FieldServicePage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
               >
-                <p className="text-4xl md:text-5xl font-bold text-accent mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{b.stat}</p>
-                <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">{b.label}</p>
+                <p className="text-4xl md:text-5xl font-light text-accent mb-2">{b.stat}</p>
+                <p className="text-sm text-muted-foreground font-light uppercase tracking-wider">{b.label}</p>
               </motion.div>
             ))}
           </div>
@@ -105,7 +105,7 @@ export default function FieldServicePage() {
         <div className="container-premium">
           <div className="text-center mb-16">
             <p className="text-sm uppercase tracking-[0.3em] text-accent mb-3">Field Service Tools</p>
-            <h2 className="font-bold text-display-3 text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+            <h2 className="font-light text-display-3 text-foreground">
               Purpose-Built for <span className="text-accent">Service Teams</span>
             </h2>
           </div>
@@ -120,7 +120,7 @@ export default function FieldServicePage() {
                 transition={{ delay: i * 0.08 }}
               >
                 <feature.icon className="h-8 w-8 text-accent mb-4" />
-                <h3 className="font-semibold text-foreground mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{feature.title}</h3>
+                <h3 className="font-light text-foreground mb-2">{feature.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
               </motion.div>
             ))}
@@ -134,14 +134,14 @@ export default function FieldServicePage() {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
               <p className="text-sm uppercase tracking-[0.3em] text-accent mb-3">FAQ</p>
-              <h2 className="font-bold text-display-3 text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <h2 className="font-light text-display-3 text-foreground">
                 Service <span className="text-accent">Questions</span>
               </h2>
             </div>
             <Accordion type="single" collapsible className="space-y-4">
               {faqJsonLd.mainEntity.map((item, idx) => (
                 <AccordionItem key={idx} value={`q${idx}`} className="border border-border/50 rounded-xl px-6 bg-card shadow-sm">
-                  <AccordionTrigger className="text-foreground font-semibold text-left py-5" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                  <AccordionTrigger className="text-foreground font-light text-left py-5">
                     {item.name}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
@@ -157,17 +157,17 @@ export default function FieldServicePage() {
       {/* CTA */}
       <section className="section-padding bg-accent/5">
         <div className="container-premium text-center">
-          <h2 className="font-bold text-display-3 text-foreground mb-6" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+          <h2 className="font-light text-display-3 text-foreground mb-6">
             Transform Your Field Operations
           </h2>
           <p className="text-muted-foreground mb-10 max-w-lg mx-auto text-lg leading-relaxed">
             See how Travio helps field service companies complete more jobs and keep customers happy.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
+            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-light">
               <Link href="/get-quote">Get a Quote</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="font-semibold">
+            <Button asChild variant="outline" size="lg" className="font-light">
               <Link href="/book-demo">Book a Demo</Link>
             </Button>
           </div>

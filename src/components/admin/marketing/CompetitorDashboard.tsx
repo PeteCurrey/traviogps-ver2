@@ -131,7 +131,7 @@ export function CompetitorDashboard() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Competitor Monitoring</h2>
+          <h2 className="text-xl font-light text-foreground">Competitor Monitoring</h2>
           <p className="text-muted-foreground">Track and analyze competitor activities</p>
         </div>
         <div className="flex items-center gap-2">
@@ -169,7 +169,7 @@ export function CompetitorDashboard() {
                   <Input 
                     value={newCompetitor.name}
                     onChange={(e) => setNewCompetitor({ ...newCompetitor, name: e.target.value })}
-                    placeholder="e.g., Competitor Estate Agents"
+                    placeholder="e.g., Competitor Tracking Co."
                   />
                 </div>
                 <div className="space-y-2">
@@ -206,7 +206,7 @@ export function CompetitorDashboard() {
             <Card className="bg-card border-border">
               <CardContent className="p-8 text-center">
                 <Users className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                <h3 className="font-semibold text-foreground mb-2">No Competitors Added</h3>
+                <h3 className="font-light text-foreground mb-2">No Competitors Added</h3>
                 <p className="text-muted-foreground mb-4">
                   Start monitoring your competition by adding competitors
                 </p>
@@ -232,7 +232,7 @@ export function CompetitorDashboard() {
                           <Users className="h-6 w-6 text-accent" />
                         </div>
                         <div>
-                          <h3 className="font-semibold text-foreground">{competitor.name}</h3>
+                          <h3 className="font-light text-foreground">{competitor.name}</h3>
                           {competitor.website_url && (
                             <a 
                               href={competitor.website_url} 
@@ -308,7 +308,7 @@ export function CompetitorDashboard() {
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <p className="text-sm font-medium text-foreground">{log.title}</p>
+                      <p className="text-sm font-light text-foreground">{log.title}</p>
                       <p className="text-xs text-muted-foreground mt-1">
                         {log.competitors?.name}
                       </p>

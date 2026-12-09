@@ -59,10 +59,10 @@ export function GetQuotePage() {
             <div className="flex justify-between mb-4">
               {[1,2,3,4].map(s => (
                 <div key={s} className="flex flex-col items-center gap-2">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${step >= s ? 'bg-[#FF6B1A] text-[#0B0F19]' : 'bg-[#111625] text-[#555555] border border-[#262D3D]'}`} style={{ fontFamily: "Syne, sans-serif" }}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-light transition-colors ${step >= s ? 'bg-[#FF6B1A] text-[#0B0F19]' : 'bg-[#111625] text-[#555555] border border-[#262D3D]'}`}>
                     {step > s ? <Check className="w-4 h-4" /> : s}
                   </div>
-                  <span className={`text-xs uppercase tracking-wider hidden sm:block ${step >= s ? 'text-[#FF6B1A]' : 'text-[#555555]'}`} style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <span className={`text-xs uppercase tracking-wider hidden sm:block ${step >= s ? 'text-[#FF6B1A]' : 'text-[#555555]'}`}>
                     {s === 1 ? "Vehicle" : s === 2 ? "Location" : s === 3 ? "Details" : "Recommendation"}
                   </span>
                 </div>
@@ -79,8 +79,8 @@ export function GetQuotePage() {
             {step === 1 && (
               <div className="space-y-8">
                 <div>
-                  <h2 className="text-3xl mb-2" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Your Vehicle</h2>
-                  <p className="text-[#999999]" style={{ fontFamily: "DM Sans, sans-serif" }}>Tell us what you need to protect.</p>
+                  <h2 className="text-3xl mb-2">Your Vehicle</h2>
+                  <p className="text-[#999999]">Tell us what you need to protect.</p>
                 </div>
                 
                 <div className="space-y-6">
@@ -88,7 +88,7 @@ export function GetQuotePage() {
                     <label className="block text-sm text-[#999999] mb-3">Vehicle Type</label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {["Supercar", "Luxury SUV", "Motorhome", "Motorcycle", "Classic Car", "Other"].map(type => (
-                        <button key={type} onClick={() => setVehicleType(type)} className={`py-3 px-4 rounded-xl border text-sm font-medium transition-colors ${vehicleType === type ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>
+                        <button key={type} onClick={() => setVehicleType(type)} className={`py-3 px-4 rounded-xl border text-sm font-light transition-colors ${vehicleType === type ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>
                           {type}
                         </button>
                       ))}
@@ -144,8 +144,8 @@ export function GetQuotePage() {
             {step === 2 && (
               <div className="space-y-8">
                 <div>
-                  <h2 className="text-3xl mb-2" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Your Location</h2>
-                  <p className="text-[#999999]" style={{ fontFamily: "DM Sans, sans-serif" }}>Where will the vehicle be kept?</p>
+                  <h2 className="text-3xl mb-2">Your Location</h2>
+                  <p className="text-[#999999]">Where will the vehicle be kept?</p>
                 </div>
                 
                 <div className="space-y-6">
@@ -158,7 +158,7 @@ export function GetQuotePage() {
                     <label className="block text-sm text-[#999999] mb-3">Overnight Storage</label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {["Garage", "Driveway", "Public Road", "Storage Site"].map(type => (
-                        <button key={type} onClick={() => setStorage(type)} className={`py-3 px-4 rounded-xl border text-sm font-medium transition-colors text-left ${storage === type ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>
+                        <button key={type} onClick={() => setStorage(type)} className={`py-3 px-4 rounded-xl border text-sm font-light transition-colors text-left ${storage === type ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>
                           {type}
                         </button>
                       ))}
@@ -168,8 +168,8 @@ export function GetQuotePage() {
                   <div>
                     <label className="block text-sm text-[#999999] mb-3">Existing Tracker?</label>
                     <div className="flex gap-4">
-                      <button onClick={() => setExistingTracker("Yes")} className={`flex-1 py-3 px-4 rounded-xl border text-sm font-medium transition-colors ${existingTracker === "Yes" ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>Yes</button>
-                      <button onClick={() => setExistingTracker("No")} className={`flex-1 py-3 px-4 rounded-xl border text-sm font-medium transition-colors ${existingTracker === "No" ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>No</button>
+                      <button onClick={() => setExistingTracker("Yes")} className={`flex-1 py-3 px-4 rounded-xl border text-sm font-light transition-colors ${existingTracker === "Yes" ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>Yes</button>
+                      <button onClick={() => setExistingTracker("No")} className={`flex-1 py-3 px-4 rounded-xl border text-sm font-light transition-colors ${existingTracker === "No" ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>No</button>
                     </div>
                   </div>
                 </div>
@@ -189,8 +189,8 @@ export function GetQuotePage() {
             {step === 3 && (
               <div className="space-y-8">
                 <div>
-                  <h2 className="text-3xl mb-2" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Your Details</h2>
-                  <p className="text-[#999999]" style={{ fontFamily: "DM Sans, sans-serif" }}>Where should we send your quote?</p>
+                  <h2 className="text-3xl mb-2">Your Details</h2>
+                  <p className="text-[#999999]">Where should we send your quote?</p>
                 </div>
                 
                 <div className="space-y-6">
@@ -220,7 +220,7 @@ export function GetQuotePage() {
                     <label className="block text-sm text-[#999999] mb-3">Preferred Contact Time</label>
                     <div className="grid grid-cols-3 gap-3">
                       {["Morning", "Afternoon", "Evening"].map(time => (
-                        <button key={time} onClick={() => setContactTime(time)} className={`py-3 px-4 rounded-xl border text-sm font-medium transition-colors text-center ${contactTime === time ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>
+                        <button key={time} onClick={() => setContactTime(time)} className={`py-3 px-4 rounded-xl border text-sm font-light transition-colors text-center ${contactTime === time ? 'bg-[#FF6B1A]/10 border-[#FF6B1A] text-[#FF6B1A]' : 'bg-[#0B0F19] border-[#262D3D] text-[#999999] hover:border-[#555555]'}`}>
                           {time}
                         </button>
                       ))}
@@ -246,22 +246,22 @@ export function GetQuotePage() {
                   <Check className="w-8 h-8" />
                 </div>
                 <div>
-                  <h2 className="text-3xl mb-4" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>Your Recommendation</h2>
-                  <p className="text-[#F5F5F5] text-lg max-w-lg mx-auto leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif" }}>
-                    Based on your {value >= 50000 ? `£${value.toLocaleString()}` : ""} {make} {model}, insurers will likely require a <span className="text-[#FF6B1A] font-bold">Thatcham Category S5</span> tracker.
+                  <h2 className="text-3xl mb-4">Your Recommendation</h2>
+                  <p className="text-[#F5F5F5] text-lg max-w-lg mx-auto leading-relaxed">
+                    Based on your {value >= 50000 ? `£${value.toLocaleString()}` : ""} {make} {model}, insurers will likely require a <span className="text-[#FF6B1A] font-light">Thatcham Category S5</span> tracker.
                   </p>
                 </div>
                 
                 <div className="bg-[#0B0F19] border-2 border-[#FF6B1A] rounded-2xl p-6 md:p-8 max-w-md mx-auto relative text-left">
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FF6B1A] text-[#0B0F19] text-xs font-bold py-1 px-4 rounded-full tracking-wider" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FF6B1A] text-[#0B0F19] text-xs font-light py-1 px-4 rounded-full tracking-wider">
                     PRIMARY RECOMMENDATION
                   </div>
-                  <h3 className="text-2xl mb-2 text-[#FF6B1A]" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>S5 Premium</h3>
+                  <h3 className="text-2xl mb-2 text-[#FF6B1A]">S5 Premium</h3>
                   <p className="text-[#999999] text-sm mb-6 pb-6 border-b border-[#262D3D]">Includes Driver ID, remote immobilisation, and 24/7 monitoring.</p>
                   
                   <div className="flex items-end gap-2 mb-6">
-                    <span className="text-4xl text-[#F5F5F5]" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>£349</span>
-                    <span className="text-[#555555] text-sm mb-1 uppercase tracking-wider font-semibold">Fully Installed</span>
+                    <span className="text-4xl text-[#F5F5F5]">£349</span>
+                    <span className="text-[#555555] text-sm mb-1 uppercase tracking-wider font-light">Fully Installed</span>
                   </div>
                   <button className="btn-gold w-full justify-center">Book Installation</button>
                 </div>
