@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { GetQuotePage } from "@/components/pages/GetQuotePage";
 
 export const metadata: Metadata = {
-  title: "Get a Quote | Thatcham GPS Trackers | Travio",
+  title: "Get a Fleet Quote | Travio",
   description:
-    "Get a personalised security recommendation and quote for your vehicle. Thatcham approved trackers installed nationwide.",
+    "Tell us about your fleet and a UK based specialist will come back to you with a price for vehicle tracking, dash cams, driver checks and job management.",
 };
 
 export default function GetQuotePageRoute() {
