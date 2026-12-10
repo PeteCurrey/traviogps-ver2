@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { submitFleetLead } from "@/lib/leads";
 import { Monitor, Clock, Users, CheckCircle } from "lucide-react";
 
 const benefits = [
@@ -32,16 +32,20 @@ export default function BookDemoPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const { error } = await supabase.from("leads").insert({
-        first_name: form.firstName,
-        last_name: form.lastName,
+      // "viewing" was the estate label for this. It is still the live enum's
+      // value today, but the purge migration maps it to "demo" and drops it,
+      // so writing it directly would break at the migration. submitFleetLead
+      // picks whichever label the database currently accepts.
+      const result = await submitFleetLead({
+        firstName: form.firstName,
+        lastName: form.lastName,
         email: form.email,
         phone: form.phone,
-        message: form.message,
-        lead_type: "viewing",
         source: "book-demo",
+        intent: "demo",
+        notes: form.message,
       });
-      if (error) throw error;
+      if (!result.saved) throw new Error(result.error ?? "Demo booking failed");
       toast.success("Demo booked! We'll confirm your session shortly.");
       setForm({ firstName: "", lastName: "", email: "", phone: "", message: "" });
     } catch {

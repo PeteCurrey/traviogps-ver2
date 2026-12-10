@@ -7,11 +7,11 @@ import {
   Zap,
   RefreshCw,
   ArrowUpRight,
-  Home,
+  Truck,
+  Building2,
   DollarSign,
   Users,
   BarChart3,
-  MapPin,
   Lightbulb,
   Plus,
   Save
@@ -90,12 +90,23 @@ export function MarketTrends() {
   const { data: enquiries } = useQuery({
     queryKey: ['enquiry-stats'],
     queryFn: async () => {
-      const { data, error } = await supabase
+      // vehicle_value and vehicle_type are in the generated types but not in
+      // the database, so this query used to fail with a 400 and leave every
+      // figure below at zero. industry and fleet_size arrive with the fleet
+      // migration, so they are requested first and dropped if rejected.
+      const base = 'status, lead_type, source';
+      const rich = await supabase
         .from('leads')
-        .select('vehicle_value, vehicle_type, status, lead_type')
+        .select(`${base}, industry, fleet_size`)
         .in('status', ['new', 'contacted', 'qualified']);
-      if (error) throw error;
-      return data || [];
+      if (!rich.error) return rich.data || [];
+
+      const fallback = await supabase
+        .from('leads')
+        .select(base)
+        .in('status', ['new', 'contacted', 'qualified']);
+      if (fallback.error) throw fallback.error;
+      return fallback.data || [];
     }
   });
 
@@ -128,27 +139,39 @@ export function MarketTrends() {
     }
   });
 
-  // Calculate stats from real enquiries
-  const valued = enquiries?.filter((e) => e.vehicle_value) || [];
-  const avgPrice = valued.length
-    ? Math.round(valued.reduce((sum, e) => sum + (e.vehicle_value || 0), 0) / valued.length)
-    : 0;
+  // Stats from real enquiries.
+  //
+  // There is deliberately no average value here. The consumer product put a
+  // vehicle_value on each lead; a fleet enquiry has no monetary figure
+  // attached, so showing one would mean inventing it. The breakdown is by
+  // industry and fleet size, which the form actually asks for.
+  type EnquiryRow = { industry?: string | null; fleet_size?: string | null };
+  const rows = (enquiries ?? []) as EnquiryRow[];
 
-  const openEnquiries = enquiries?.length || 0;
+  const openEnquiries = rows.length;
+  const sized = rows.filter((e) => e.fleet_size);
 
-  const areaBreakdown = enquiries?.reduce((acc: Record<string, { count: number, totalPrice: number }>, e) => {
-    const key = e.vehicle_type || "unspecified";
-    if (!acc[key]) {
-      acc[key] = { count: 0, totalPrice: 0 };
-    }
+  const industryBreakdown = rows.reduce((acc: Record<string, { count: number; sizes: string[] }>, e) => {
+    const key = e.industry || "unspecified";
+    if (!acc[key]) acc[key] = { count: 0, sizes: [] };
     acc[key].count++;
-    acc[key].totalPrice += e.vehicle_value || 0;
+    if (e.fleet_size) acc[key].sizes.push(e.fleet_size);
     return acc;
   }, {}) || {};
 
-  const areaData = Object.entries(areaBreakdown).map(([area, data]) => ({
-    area: area.replace("-", " "),
-    avgPrice: data.count ? Math.round(data.totalPrice / data.count) : 0,
+  /** The band that comes up most often, or an empty string when none do. */
+  const commonestSize = (sizes: string[]) => {
+    if (!sizes.length) return "";
+    const tally = sizes.reduce((acc: Record<string, number>, s) => {
+      acc[s] = (acc[s] || 0) + 1;
+      return acc;
+    }, {});
+    return Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0];
+  };
+
+  const industryData = Object.entries(industryBreakdown).map(([industry, data]) => ({
+    industry,
+    typicalSize: commonestSize(data.sizes),
     count: data.count,
     demand: data.count > 5 ? "High" : data.count > 2 ? "Medium" : "Low"
   })).slice(0, 5);
@@ -160,8 +183,8 @@ export function MarketTrends() {
         body: { 
           type: 'market_trend',
           data: { 
-            areaData, 
-            avgPrice,
+            industryData, 
+            fleetEnquiries: sized.length,
             openEnquiries,
             recentTrends: trends?.slice(0, 5)
           },
@@ -199,15 +222,17 @@ export function MarketTrends() {
         <div className="flex items-center gap-2">
           <Select value={selectedArea} onValueChange={setSelectedArea}>
             <SelectTrigger className="w-[180px]">
-              <MapPin className="h-4 w-4 mr-2" />
-              <SelectValue placeholder="All Segments" />
+              <Building2 className="h-4 w-4 mr-2" />
+              <SelectValue placeholder="All Industries" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Segments</SelectItem>
-              <SelectItem value="Supercars">Supercars</SelectItem>
-              <SelectItem value="Luxury SUVs">Luxury SUVs</SelectItem>
-              <SelectItem value="Motorhomes & Caravans">Motorhomes &amp; Caravans</SelectItem>
-              <SelectItem value="Motorcycles">Motorcycles</SelectItem>
+              <SelectItem value="all">All Industries</SelectItem>
+              {/* Matches the industries the fleet quote form offers. */}
+              <SelectItem value="Construction">Construction</SelectItem>
+              <SelectItem value="Logistics & Distribution">Logistics &amp; Distribution</SelectItem>
+              <SelectItem value="Delivery & Courier">Delivery &amp; Courier</SelectItem>
+              <SelectItem value="Field Service">Field Service</SelectItem>
+              <SelectItem value="Other">Other</SelectItem>
             </SelectContent>
           </Select>
           
@@ -319,16 +344,16 @@ export function MarketTrends() {
           <Card className="bg-card border-border">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-2">
-                <Home className="h-8 w-8 text-accent/60" />
+                <Truck className="h-8 w-8 text-accent/60" />
                 <Badge className="bg-green-500/20 text-green-500 border-0">
                   <TrendingUp className="h-3 w-3 mr-1" />
                   Active
                 </Badge>
               </div>
               <p className="text-2xl font-light text-foreground">
-                £{avgPrice > 0 ? avgPrice.toLocaleString() : '—'}
+                {sized.length > 0 ? sized.length : '—'}
               </p>
-              <p className="text-sm text-muted-foreground">Avg. Vehicle Value</p>
+              <p className="text-sm text-muted-foreground">Fleet Size Recorded</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -363,48 +388,48 @@ export function MarketTrends() {
           <Card className="bg-card border-border">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-2">
-                <MapPin className="h-8 w-8 text-accent/60" />
+                <Building2 className="h-8 w-8 text-accent/60" />
                 <Badge variant="outline">Segments</Badge>
               </div>
-              <p className="text-2xl font-light text-foreground">{Object.keys(areaBreakdown).length}</p>
-              <p className="text-sm text-muted-foreground">Vehicle Segments</p>
+              <p className="text-2xl font-light text-foreground">{Object.keys(industryBreakdown).length}</p>
+              <p className="text-sm text-muted-foreground">Industries</p>
             </CardContent>
           </Card>
         </motion.div>
       </div>
 
       {/* Area Breakdown */}
-      {areaData.length > 0 && (
+      {industryData.length > 0 && (
         <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle>Vehicle Segment Breakdown</CardTitle>
-            <CardDescription>Enquiry volume and average vehicle value by segment</CardDescription>
+            <CardTitle>Industry Breakdown</CardTitle>
+            <CardDescription>Enquiry volume and typical fleet size by industry</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {areaData.map((area, index) => (
+              {industryData.map((segment, index) => (
                 <motion.div
-                  key={area.area}
+                  key={segment.industry}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.1 }}
                   className="p-4 rounded-lg bg-secondary/50 border border-border hover:border-accent/30 transition-colors"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <MapPin className="h-4 w-4 text-accent" />
+                    <Building2 className="h-4 w-4 text-accent" />
                     <Badge 
-                      variant={area.demand === "High" ? "default" : area.demand === "Medium" ? "secondary" : "outline"}
+                      variant={segment.demand === "High" ? "default" : segment.demand === "Medium" ? "secondary" : "outline"}
                       className="text-xs"
                     >
-                      {area.demand}
+                      {segment.demand}
                     </Badge>
                   </div>
-                  <h4 className="font-light text-foreground capitalize">{area.area}</h4>
+                  <h4 className="font-light text-foreground capitalize">{segment.industry}</h4>
                   <p className="text-lg font-light text-accent">
-                    £{(area.avgPrice / 1000).toFixed(0)}k
+                    {segment.typicalSize ? `${segment.typicalSize} vehicles` : '—'}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {area.count} enquir{area.count !== 1 ? 'ies' : 'y'}
+                    {segment.count} enquir{segment.count !== 1 ? 'ies' : 'y'}
                   </p>
                 </motion.div>
               ))}
@@ -468,7 +493,7 @@ export function MarketTrends() {
                         </span>
                         {trend.area && (
                           <span className="text-xs text-accent flex items-center gap-1">
-                            <MapPin className="h-3 w-3" />
+                            <Building2 className="h-3 w-3" />
                             {trend.area}
                           </span>
                         )}

@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import { Check, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { gsap } from "gsap";
-import { supabase } from "@/integrations/supabase/client";
+import { submitFleetLead } from "@/lib/leads";
 
 const FLEET_SIZES = ["1 to 5", "6 to 20", "21 to 50", "51 to 200", "200+"];
 const INDUSTRIES = [
@@ -106,48 +106,41 @@ export function GetQuotePage() {
   const step3Valid = firstName && lastName && company && email && phone && contactTime;
 
   /**
-   * Writes only columns the live database actually has.
+   * Hands the answers to submitFleetLead, which writes the typed fleet
+   * columns where they exist and falls back to the contact fields plus a
+   * readable summary where they do not.
    *
-   * src/integrations/supabase/types.ts describes vehicle_make,
-   * preferred_contact_time, a vehicle_type enum and lead_type values of
-   * "quote" and "demo". None of them exist: the estate-to-vehicle purge
-   * migration was written but never applied, so production still has
-   * property_id, valuation_address and lead_type of
-   * enquiry | general | valuation | viewing.
-   *
-   * Code written against those generated types compiles and then fails with
-   * a 400 at runtime, which is exactly how this form first failed. Until the
-   * purge migration runs, everything the fleet form asks goes into message,
-   * and lead_type stays on the one value that exists.
+   * That fallback is needed because the two fleet migrations have been
+   * written but not applied: production still has the estate columns and a
+   * lead_type enum without "quote". Code written against the generated types
+   * in integrations/supabase/types.ts compiles and then fails with a 400 at
+   * runtime, which is exactly how this form first failed. Going through
+   * lib/leads keeps that knowledge in one place, and means this form starts
+   * storing queryable fleet data the moment the migrations run.
    */
   const submit = async () => {
     setSubmitting(true);
     setError(null);
 
-    const summary = [
-      "Fleet quote enquiry",
-      `Company: ${company}`,
-      `Fleet size: ${fleetSize} vehicles`,
-      `Industry: ${industry}`,
-      `Vehicle types: ${vehicleTypes.join(", ")}`,
-      `Interested in: ${products.join(", ")}`,
-      `Current tracking: ${provider}`,
-      `Best time to call: ${contactTime}`,
-    ].join("\n");
-
-    const { error: insertError } = await supabase.from("leads").insert({
-      first_name: firstName.trim(),
-      last_name: lastName.trim(),
-      email: email.trim(),
-      phone: phone.trim(),
-      lead_type: "enquiry",
+    const result = await submitFleetLead({
+      firstName,
+      lastName,
+      email,
+      phone,
       source: "fleet-quote-form",
-      message: summary,
+      intent: "quote",
+      company,
+      fleetSize,
+      industry,
+      vehicleTypes,
+      products,
+      currentProvider: provider,
+      contactTime,
     });
 
     setSubmitting(false);
 
-    if (insertError) {
+    if (!result.saved) {
       // Never show a success screen for an enquiry that was not saved.
       setError(
         "We could not send your enquiry just now. Please try again, or call us on 0330 060 0499."

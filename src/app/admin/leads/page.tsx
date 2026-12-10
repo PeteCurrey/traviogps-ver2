@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Search, MoreHorizontal, Mail, Phone, Check, X, Clock, MapPin, Briefcase, Car } from "lucide-react";
+import { Search, MoreHorizontal, Mail, Phone, Check, X, Clock, Briefcase, Truck, Building2, Wrench } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,10 +27,51 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { Tables } from "@/integrations/supabase/types";
 import { format } from "date-fns";
+import {
+  selectLeads,
+  LEGACY_LEAD_TYPES,
+  FLEET_LEAD_TYPES,
+  type LeadFleetFields,
+  type LeadStatus,
+} from "@/lib/leads";
 
-type Lead = Tables<"leads">;
+/**
+ * The shape this page renders, rather than Tables<"leads">.
+ *
+ * The generated types describe a database that was never created: they claim
+ * vehicle_make, vehicle_value, installation_postcode, keyless_entry,
+ * overnight_storage, existing_tracker and preferred_contact_time, none of
+ * which exist on production. This page used to render all eleven of them. It
+ * only appeared to work because it selected "*", so the phantom fields came
+ * back undefined and every block that depended on them stayed hidden.
+ *
+ * The fleet fields are optional because they arrive with
+ * 20261209160000_fleet_lead_fields.sql, which has not been applied yet.
+ */
+type Lead = {
+  id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string | null;
+  lead_type: string;
+  status: string | null;
+  source: string | null;
+  message: string | null;
+  notes: string | null;
+  created_at: string;
+  contacted_at: string | null;
+} & LeadFleetFields;
+
+const LEAD_TYPE_LABELS: Record<string, string> = {
+  enquiry: "Direct enquiry",
+  general: "General support",
+  quote: "Quote request",
+  demo: "Demo booking",
+  valuation: "Quote request (legacy)",
+  viewing: "Demo booking (legacy)",
+};
 
 const statusColors: Record<string, string> = {
   new: "bg-blue-500/10 text-blue-500 border-blue-500/20",
@@ -47,50 +88,47 @@ export default function LeadsAdminPage() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
+  // False until the fleet migration has run. Drives the filter list and the
+  // notice on the detail panel, so the page says which schema it is reading.
+  const [hasFleetColumns, setHasFleetColumns] = useState(false);
   const { toast } = useToast();
 
   const fetchLeads = async () => {
-    try {
-      let query = supabase
-        .from("leads")
-        .select("*")
-        .order("created_at", { ascending: false });
+    const { rows, hasFleetColumns, error } = await selectLeads({
+      status: statusFilter === "all" ? undefined : statusFilter,
+      leadType: typeFilter === "all" ? undefined : typeFilter,
+    });
 
-      if (statusFilter !== "all") {
-        query = query.eq("status", statusFilter as Lead["status"]);
-      }
-      if (typeFilter !== "all") {
-        query = query.eq("lead_type", typeFilter as Lead["lead_type"]);
-      }
-
-      const { data, error } = await query;
-
-      if (error) throw error;
-      setLeads(data || []);
-    } catch (error) {
+    if (error) {
       console.error("Error fetching leads:", error);
       toast({
         title: "Error",
         description: "Failed to load leads from database",
         variant: "destructive",
       });
-    } finally {
-      setIsLoading(false);
+    } else {
+      setLeads(rows as unknown as Lead[]);
+      setHasFleetColumns(hasFleetColumns);
     }
+    setIsLoading(false);
   };
 
   useEffect(() => {
     fetchLeads();
   }, [statusFilter, typeFilter]);
 
-  const updateLeadStatus = async (id: string, status: string) => {
+  const updateLeadStatus = async (id: string, status: LeadStatus) => {
     try {
       const { error } = await supabase
         .from("leads")
-        .update({ 
-          status: status as Lead["status"],
-          contacted_at: status === "contacted" ? new Date().toISOString() : undefined,
-        })
+        // Only set contacted_at when moving to contacted. Sending undefined
+        // for the other statuses would be dropped from the JSON body anyway,
+        // but spelling it out keeps the update to the columns it means.
+        .update(
+          status === "contacted"
+            ? { status, contacted_at: new Date().toISOString() }
+            : { status }
+        )
         .eq("id", id);
 
       if (error) throw error;
@@ -170,10 +208,17 @@ export default function LeadsAdminPage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Channels</SelectItem>
-                <SelectItem value="enquiry">Direct Enquiry</SelectItem>
-                <SelectItem value="quote">Quote Request</SelectItem>
-                <SelectItem value="demo">Demo Booking</SelectItem>
-                <SelectItem value="general">General Support</SelectItem>
+                {/*
+                  The enum labels differ either side of the purge migration:
+                  valuation and viewing today, quote and demo after. Offering
+                  the wrong set returns an empty list with no explanation, so
+                  the options follow whichever schema is actually live.
+                */}
+                {(hasFleetColumns ? FLEET_LEAD_TYPES : LEGACY_LEAD_TYPES).map((t) => (
+                  <SelectItem key={t} value={t} className="capitalize">
+                    {LEAD_TYPE_LABELS[t] ?? t}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
             <Button variant="outline" className="h-12 px-6 font-light" onClick={() => {
@@ -229,8 +274,8 @@ export default function LeadsAdminPage() {
                         <span className="text-muted-foreground font-light">{lead.email}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm capitalize hidden md:table-cell font-light">
-                      {lead.lead_type}
+                    <td className="px-6 py-4 text-sm hidden md:table-cell font-light">
+                      {LEAD_TYPE_LABELS[lead.lead_type] ?? lead.lead_type}
                     </td>
                     <td className="px-6 py-4 text-muted-foreground text-sm hidden lg:table-cell font-light">
                       <div className="flex items-center gap-2">
@@ -338,9 +383,9 @@ export default function LeadsAdminPage() {
               </div>
               <div className="space-y-1">
                 <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">Intent Segment</p>
-                <p className="text-foreground font-light capitalize flex items-center gap-2">
+                <p className="text-foreground font-light flex items-center gap-2">
                   <Briefcase className="h-3 w-3 text-accent" />
-                  {selectedLead?.lead_type}
+                  {selectedLead ? LEAD_TYPE_LABELS[selectedLead.lead_type] ?? selectedLead.lead_type : ""}
                 </p>
               </div>
             </div>
@@ -354,64 +399,76 @@ export default function LeadsAdminPage() {
               </div>
             )}
 
-            {(selectedLead?.vehicle_make || selectedLead?.installation_address) && (
-              <div className="space-y-3">
-                <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">Vehicle &amp; Installation</p>
-                <div className="bg-accent/5 border border-accent/10 p-5 rounded-2xl space-y-4">
-                  {(selectedLead.vehicle_make || selectedLead.vehicle_model) && (
-                    <div className="flex items-start gap-4">
-                      <Car className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
-                      <div className="space-y-1">
-                        <p className="text-foreground font-light">
-                          {[selectedLead.vehicle_make, selectedLead.vehicle_model].filter(Boolean).join(" ")}
-                          {selectedLead.vehicle_year ? ` (${selectedLead.vehicle_year})` : ""}
-                        </p>
-                        {selectedLead.vehicle_value && (
-                          <p className="text-muted-foreground font-light">
-                            Estimated value: £{selectedLead.vehicle_value.toLocaleString("en-GB")}
-                          </p>
-                        )}
+            {hasFleetColumns &&
+              (selectedLead?.company_name ||
+                selectedLead?.fleet_size ||
+                selectedLead?.industry ||
+                selectedLead?.fleet_vehicle_types?.length ||
+                selectedLead?.products_interested?.length) && (
+                <div className="space-y-3">
+                  <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">
+                    Fleet &amp; Requirements
+                  </p>
+                  <div className="bg-accent/5 border border-accent/10 p-5 rounded-2xl space-y-4">
+                    {(selectedLead.company_name || selectedLead.industry) && (
+                      <div className="flex items-start gap-4">
+                        <Building2 className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
+                        <div className="space-y-1">
+                          {selectedLead.company_name && (
+                            <p className="text-foreground font-light">{selectedLead.company_name}</p>
+                          )}
+                          {selectedLead.industry && (
+                            <p className="text-muted-foreground font-light">{selectedLead.industry}</p>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )}
-                  {selectedLead.installation_address && (
-                    <div className="flex items-start gap-4">
-                      <MapPin className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
-                      <div className="space-y-1">
-                        <p className="text-foreground font-light">{selectedLead.installation_address}</p>
-                        <p className="text-muted-foreground font-light">{selectedLead.installation_postcode}</p>
+                    )}
+                    {(selectedLead.fleet_size || selectedLead.fleet_vehicle_types?.length) && (
+                      <div className="flex items-start gap-4">
+                        <Truck className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
+                        <div className="space-y-1">
+                          {selectedLead.fleet_size && (
+                            <p className="text-foreground font-light">
+                              {selectedLead.fleet_size} vehicles
+                            </p>
+                          )}
+                          {selectedLead.fleet_vehicle_types?.length ? (
+                            <p className="text-muted-foreground font-light">
+                              {selectedLead.fleet_vehicle_types.join(", ")}
+                            </p>
+                          ) : null}
+                        </div>
                       </div>
-                    </div>
-                  )}
-                  <div className="flex flex-wrap gap-3">
-                    {selectedLead.vehicle_type && (
-                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
-                        {selectedLead.vehicle_type.replace("-", " ").toUpperCase()}
-                      </span>
                     )}
-                    {selectedLead.keyless_entry && (
-                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
-                        KEYLESS: {selectedLead.keyless_entry.toUpperCase()}
-                      </span>
-                    )}
-                    {selectedLead.overnight_storage && (
-                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
-                        STORED: {selectedLead.overnight_storage.toUpperCase()}
-                      </span>
-                    )}
-                    {selectedLead.existing_tracker && (
-                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
-                        EXISTING TRACKER: {selectedLead.existing_tracker.toUpperCase()}
-                      </span>
-                    )}
-                    {selectedLead.preferred_contact_time && (
-                      <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
-                        PREFERS: {selectedLead.preferred_contact_time.toUpperCase()}
-                      </span>
+                    {selectedLead.products_interested?.length ? (
+                      <div className="flex items-start gap-4">
+                        <Wrench className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
+                        <div className="flex flex-wrap gap-2">
+                          {selectedLead.products_interested.map((product) => (
+                            <span
+                              key={product}
+                              className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10"
+                            >
+                              {product}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+                    {selectedLead.current_provider && (
+                      <p className="text-xs font-light text-muted-foreground">
+                        Current tracking: {selectedLead.current_provider}
+                      </p>
                     )}
                   </div>
                 </div>
-              </div>
+              )}
+
+            {!hasFleetColumns && (
+              <p className="text-xs font-light text-muted-foreground">
+                Fleet details are inside the message above. They become
+                filterable columns once the fleet migration has been applied.
+              </p>
             )}
 
             <div className="flex gap-4 pt-4 border-t border-border/50">

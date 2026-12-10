@@ -1,3 +1,26 @@
+// WARNING: this file does not describe the database it is pointed at.
+//
+// It was generated as though the estate-to-fleet purge had already run. It has
+// not. Checked against the live REST API on 2026-12-10, this file is wrong in
+// both directions:
+//
+//   claimed, but absent    vehicle_make, vehicle_model, vehicle_year,
+//                          vehicle_value, vehicle_type, installation_address,
+//                          installation_postcode, keyless_entry,
+//                          overnight_storage, existing_tracker,
+//                          preferred_contact_time
+//   present, but omitted   leads.property_id, leads.valuation_address,
+//                          leads.valuation_postcode, leads.valuation_bedrooms,
+//                          leads.valuation_property_type
+//   wrong enum             lead_type is enquiry | general | valuation | viewing
+//                          here, not enquiry | quote | demo | general
+//
+// Code written against it compiles and then fails with a 400 at runtime. That
+// is how the fleet quote form and the admin market-trends query both broke.
+// Until the migrations in supabase/migrations are applied and this file is
+// regenerated, prefer src/lib/leads.ts, which checks the shape at runtime.
+// docs/estate-purge-runbook.md has the regeneration step.
+
 export type Json =
   | string
   | number
@@ -828,7 +851,6 @@ export type Database = {
           device_type: string | null
           id: string
           pages_viewed: Json
-          pages_viewed: Json
           referrer: string | null
           search_queries: Json
           session_end: string | null
@@ -844,7 +866,6 @@ export type Database = {
           device_type?: string | null
           id?: string
           pages_viewed?: Json
-          pages_viewed?: Json
           referrer?: string | null
           search_queries?: Json
           session_end?: string | null
@@ -859,7 +880,6 @@ export type Database = {
           created_at?: string
           device_type?: string | null
           id?: string
-          pages_viewed?: Json
           pages_viewed?: Json
           referrer?: string | null
           search_queries?: Json

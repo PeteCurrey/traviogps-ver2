@@ -1,0 +1,21 @@
+{
+  // A config that actually checks the source.
+  //
+  // tsconfig.json carries "files": [] and only project references, so
+  // `tsc --noEmit` against it checks nothing and exits 0. Next reads the same
+  // file, so `next build` does not typecheck either. That is why a form
+  // writing to columns the database does not have, a `lead_type` the enum
+  // rejects, and a `Button` that was never imported all shipped green.
+  //
+  // This config exists so `npm run typecheck` reports those. It excludes
+  // src/test because vitest is referenced by tsconfig.app.json and
+  // vitest.config.ts but is not installed, which would otherwise be the only
+  // error reported and would mask everything else.
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["src"],
+  "exclude": ["src/test", "**/*.test.ts", "**/*.test.tsx"]
+}

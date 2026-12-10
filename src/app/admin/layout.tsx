@@ -76,19 +76,28 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (group) setOpenDropdown(group.label);
   }, [pathname]);
 
-  if (isLoading) {
+  // /admin/login sits inside this layout, so the guard has to let it
+  // through. Without this the layout redirects the login page to itself and
+  // nobody can ever sign in.
+  const isLoginRoute = pathname === "/admin/login";
+
+  // Redirecting has to happen in an effect. Calling router.replace during
+  // render queued a navigation on every render pass, so React threw
+  // "Maximum update depth exceeded" and the redirect never completed: signed
+  // out, the whole admin area hung instead of going to the login page.
+  useEffect(() => {
+    if (!isLoading && !user && !isLoginRoute) router.replace("/admin/login");
+  }, [isLoading, user, router, isLoginRoute]);
+
+  // The login page renders on its own, outside the chrome and the guard.
+  if (isLoginRoute) return <>{children}</>;
+
+  if (isLoading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-accent" />
       </div>
     );
-  }
-
-  if (!user) {
-    // Note: In Next.js we usually handle this with middleware, 
-    // but keeping the component-level check for consistency and as a fallback.
-    router.replace("/admin/login");
-    return null;
   }
 
   if (!isStaff) {
