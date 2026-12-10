@@ -23,16 +23,26 @@ const workSans = Work_Sans({
   display: "swap",
 });
 
+/**
+ * The site-wide fallback, inherited by every page without metadata of its
+ * own: the store, /vehicle-tracking, /dash-cams, /privacy and the four
+ * industry pages among them.
+ *
+ * It used to be the fleet title, which was wrong on the store (private
+ * owners, Thatcham trackers) long before the homepage changed. It now
+ * names what Travio does for both audiences and leaves each page to be
+ * specific. The homepage, /get-quote and the product pages override it.
+ */
 export const metadata: Metadata = {
-  title: "Travio | GPS Vehicle Tracking & Fleet Management UK",
+  title: "Travio | Vehicle Tracking & Security UK",
   description:
-    "Fleet management for UK businesses. Live GPS vehicle tracking, connected HD dash cams, digital driver checks and job management in a single platform.",
+    "Thatcham approved GPS trackers, connected dash cams and 24/7 UK monitoring. For private vehicles and for business fleets.",
   keywords:
-    "fleet management, GPS vehicle tracking, fleet tracking UK, connected dash cams, driver checks, job management, telematics",
+    "GPS vehicle tracking, Thatcham S5 tracker, Thatcham S7 tracker, stolen vehicle recovery, connected dash cams, fleet tracking UK, telematics",
   openGraph: {
-    title: "Travio | GPS Vehicle Tracking & Fleet Management UK",
+    title: "Travio | Vehicle Tracking & Security UK",
     description:
-      "Live GPS vehicle tracking, connected dash cams, driver checks and job management for UK business fleets.",
+      "Thatcham approved trackers, remote immobilisation and a 24/7 UK control centre, for private vehicles and business fleets.",
     type: "website",
     locale: "en_GB",
   },

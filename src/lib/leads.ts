@@ -95,6 +95,10 @@ export const LEAD_BASE_COLUMNS =
 export const LEAD_FLEET_COLUMNS =
   "company_name, fleet_size, industry, fleet_vehicle_types, products_interested, current_provider";
 
+/** Columns 20261210120000_private_lead_fields.sql adds. */
+export const LEAD_PRIVATE_COLUMNS =
+  "vehicle_category, vehicle_value_band, keyless_entry, overnight_storage, existing_tracker, vehicle_postcode, preferred_contact_time";
+
 /** The typed fleet fields, as they come back once the migration has run. */
 export interface LeadFleetFields {
   company_name?: string | null;
@@ -103,6 +107,17 @@ export interface LeadFleetFields {
   fleet_vehicle_types?: string[] | null;
   products_interested?: string[] | null;
   current_provider?: string | null;
+}
+
+/** The typed private-owner fields, once that migration has run. */
+export interface LeadPrivateFields {
+  vehicle_category?: string | null;
+  vehicle_value_band?: string | null;
+  keyless_entry?: string | null;
+  overnight_storage?: string | null;
+  existing_tracker?: string | null;
+  vehicle_postcode?: string | null;
+  preferred_contact_time?: string | null;
 }
 
 /**
@@ -204,6 +219,27 @@ function fleetRow(input: LeadInput) {
   };
 }
 
+/**
+ * The typed private-owner columns. The postcode is where the vehicle is
+ * kept, so an installing engineer can be routed; the form asks for nothing
+ * more precise and nothing here needs it.
+ */
+function privateRow(input: LeadInput) {
+  return {
+    vehicle_category: input.vehicleType || null,
+    vehicle_value_band: input.vehicleValue || null,
+    keyless_entry: input.keylessEntry || null,
+    overnight_storage: input.overnightStorage || null,
+    existing_tracker: input.existingTracker || null,
+    vehicle_postcode: input.postcode?.trim().toUpperCase() || null,
+  };
+}
+
+/** Asked by both forms, so it lives outside either kind's row. */
+function contactRow(input: LeadInput) {
+  return { preferred_contact_time: input.contactTime || null };
+}
+
 export interface SubmitResult {
   /** True only once a row is actually in the table. */
   saved: boolean;
@@ -234,11 +270,16 @@ export async function submitLead(input: LeadInput): Promise<SubmitResult> {
   const attempt = async (row: Row) =>
     supabase.from("leads").insert(row as never);
 
-  const { error: richError } = await attempt(
-    input.kind === "fleet"
-      ? { ...baseRow(input, intent), ...fleetRow(input) }
-      : baseRow(input, intent)
-  );
+  // Richest shape this enquiry has to offer. If either migration is
+  // missing, PostgREST rejects the whole insert and the fallback below
+  // writes the contact fields with every answer in the summary instead, so
+  // a half-migrated database loses nothing. Apply both migrations together
+  // and this path simply succeeds; docs/estate-purge-runbook.md says so.
+  const { error: richError } = await attempt({
+    ...baseRow(input, intent),
+    ...contactRow(input),
+    ...(input.kind === "fleet" ? fleetRow(input) : privateRow(input)),
+  });
   if (!richError) return { saved: true, shape: "fleet" };
 
   if (!isSchemaMismatch(richError)) {
@@ -262,7 +303,12 @@ export const submitFleetLead = submitLead;
 export async function selectLeads(filters: {
   status?: string;
   leadType?: string;
-}): Promise<{ rows: Record<string, unknown>[]; hasFleetColumns: boolean; error?: string }> {
+}): Promise<{
+  rows: Record<string, unknown>[];
+  /** True once BOTH detail migrations have run, since the select asks for both. */
+  hasDetailColumns: boolean;
+  error?: string;
+}> {
   const run = async (columns: string) => {
     let query = supabase
       .from("leads")
@@ -273,17 +319,19 @@ export async function selectLeads(filters: {
     return query;
   };
 
-  const rich = await run(`${LEAD_BASE_COLUMNS}, ${LEAD_FLEET_COLUMNS}`);
+  const rich = await run(
+    `${LEAD_BASE_COLUMNS}, ${LEAD_FLEET_COLUMNS}, ${LEAD_PRIVATE_COLUMNS}`
+  );
   if (!rich.error) {
-    return { rows: (rich.data ?? []) as unknown as Record<string, unknown>[], hasFleetColumns: true };
+    return { rows: (rich.data ?? []) as unknown as Record<string, unknown>[], hasDetailColumns: true };
   }
   if (!isSchemaMismatch(rich.error)) {
-    return { rows: [], hasFleetColumns: false, error: rich.error.message };
+    return { rows: [], hasDetailColumns: false, error: rich.error.message };
   }
 
   const base = await run(LEAD_BASE_COLUMNS);
   if (base.error) {
-    return { rows: [], hasFleetColumns: false, error: base.error.message };
+    return { rows: [], hasDetailColumns: false, error: base.error.message };
   }
-  return { rows: (base.data ?? []) as unknown as Record<string, unknown>[], hasFleetColumns: false };
+  return { rows: (base.data ?? []) as unknown as Record<string, unknown>[], hasDetailColumns: false };
 }

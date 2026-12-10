@@ -45,12 +45,20 @@ If anything there matters, export it before going further.
 
 ### 3. Apply
 
-Both migrations, in filename order:
+All three migrations, in filename order:
 
 | File | Effect |
 |---|---|
 | `20261209120000_purge_estate_schema.sql` | Drops the estate schema, re-points `lead_type` |
 | `20261209160000_fleet_lead_fields.sql` | Adds the fleet lead columns. Additive only |
+| `20261210120000_private_lead_fields.sql` | Adds the private vehicle lead columns. Additive only |
+
+**Apply the two lead-field migrations together.** `src/lib/leads.ts` writes
+one row containing the contact fields, `preferred_contact_time` and whichever
+detail set the enquiry needs. PostgREST rejects an insert naming any column
+that does not exist, so with only one of the two applied every enquiry falls
+back to the summary-in-`message` path. Nothing is lost when that happens, but
+neither audience gets typed columns until both are in place.
 
 ```bash
 supabase db push
@@ -93,22 +101,25 @@ was never there.
 
 Known already, from reading the current source:
 
-- **`src/app/admin/leads/page.tsx`** renders eleven columns that do not exist
-  (`vehicle_make`, `vehicle_model`, `vehicle_year`, `vehicle_value`,
-  `vehicle_type`, `keyless_entry`, `overnight_storage`, `existing_tracker`,
-  `installation_address`, `installation_postcode`, `preferred_contact_time`).
-  It survives today only because it selects `*`, so they come back undefined
-  and render blank. After the purge they will still not exist: the purge no
-  longer creates them, because they describe the consumer product. Replace
-  them with the fleet columns.
+Nothing, as of the code in this repository. Both items that used to sit here
+have been done, and done so that they work either side of the migrations
+rather than only after them:
 
-- **`src/components/pages/GetQuotePage.tsx`** currently writes the fleet
-  answers into `leads.message` as text, and sends `lead_type: 'enquiry'`,
-  because that is all production supports. Once both migrations are applied
-  it can write `company_name`, `fleet_size`, `industry`,
-  `fleet_vehicle_types`, `products_interested` and `current_provider`
-  directly, and use `lead_type: 'quote'`. The message summary can stay as a
-  readable fallback.
+- **`src/app/admin/leads/page.tsx`** no longer renders the eleven columns
+  that never existed. It reads through `selectLeads`, which asks for the
+  detail columns and silently drops them if the database refuses, and it
+  shows a Vehicle & Risk block or a Fleet & Requirements block depending on
+  what came back. Before the migrations it shows a line telling the reader
+  the details are in the message instead.
+
+- **`src/components/pages/GetQuotePage.tsx`** and `/book-demo` both go
+  through `submitLead`, which tries the typed columns first and falls back
+  to the summary. They need no edit when the migrations land: the next
+  enquiry simply arrives in columns.
+
+So after applying, the only required step is regenerating the types above.
+Confirm the switch happened by submitting an enquiry and checking that
+`vehicle_category` is populated rather than `NULL`.
 
 ### 6. Verify
 
@@ -134,7 +145,10 @@ Checked:
 - the live `lead_type` enum is `enquiry | general | valuation | viewing`
 - `visitor_sessions.pages_viewed` already exists, so the migration folds
   `properties_viewed` into it rather than dropping the contents
-- all three SQL files parse against the real PostgreSQL grammar (`pglast`)
+- all four SQL files parse against the real PostgreSQL grammar (`pglast`)
+- none of the seven columns `20261210120000_private_lead_fields.sql` adds
+  exists on the live database today, so `ADD COLUMN IF NOT EXISTS` creates
+  all of them rather than silently skipping one with a different type
 
 Not checked:
 

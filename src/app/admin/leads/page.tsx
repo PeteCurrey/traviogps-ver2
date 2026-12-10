@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Search, MoreHorizontal, Mail, Phone, Check, X, Clock, Briefcase, Truck, Building2, Wrench } from "lucide-react";
+import { Search, MoreHorizontal, Mail, Phone, Check, X, Clock, Briefcase, Truck, Building2, Wrench, Car, Home } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,6 +33,7 @@ import {
   LEGACY_LEAD_TYPES,
   FLEET_LEAD_TYPES,
   type LeadFleetFields,
+  type LeadPrivateFields,
   type LeadStatus,
 } from "@/lib/leads";
 
@@ -62,7 +63,7 @@ type Lead = {
   notes: string | null;
   created_at: string;
   contacted_at: string | null;
-} & LeadFleetFields;
+} & LeadFleetFields & LeadPrivateFields;
 
 const LEAD_TYPE_LABELS: Record<string, string> = {
   enquiry: "Direct enquiry",
@@ -90,11 +91,11 @@ export default function LeadsAdminPage() {
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
   // False until the fleet migration has run. Drives the filter list and the
   // notice on the detail panel, so the page says which schema it is reading.
-  const [hasFleetColumns, setHasFleetColumns] = useState(false);
+  const [hasDetailColumns, setHasDetailColumns] = useState(false);
   const { toast } = useToast();
 
   const fetchLeads = async () => {
-    const { rows, hasFleetColumns, error } = await selectLeads({
+    const { rows, hasDetailColumns, error } = await selectLeads({
       status: statusFilter === "all" ? undefined : statusFilter,
       leadType: typeFilter === "all" ? undefined : typeFilter,
     });
@@ -108,7 +109,7 @@ export default function LeadsAdminPage() {
       });
     } else {
       setLeads(rows as unknown as Lead[]);
-      setHasFleetColumns(hasFleetColumns);
+      setHasDetailColumns(hasDetailColumns);
     }
     setIsLoading(false);
   };
@@ -214,7 +215,7 @@ export default function LeadsAdminPage() {
                   the wrong set returns an empty list with no explanation, so
                   the options follow whichever schema is actually live.
                 */}
-                {(hasFleetColumns ? FLEET_LEAD_TYPES : LEGACY_LEAD_TYPES).map((t) => (
+                {(hasDetailColumns ? FLEET_LEAD_TYPES : LEGACY_LEAD_TYPES).map((t) => (
                   <SelectItem key={t} value={t} className="capitalize">
                     {LEAD_TYPE_LABELS[t] ?? t}
                   </SelectItem>
@@ -399,7 +400,63 @@ export default function LeadsAdminPage() {
               </div>
             )}
 
-            {hasFleetColumns &&
+            {hasDetailColumns &&
+              (selectedLead?.vehicle_category ||
+                selectedLead?.vehicle_value_band ||
+                selectedLead?.overnight_storage) && (
+                <div className="space-y-3">
+                  <p className="text-[10px] font-light text-muted-foreground uppercase tracking-wider">
+                    Vehicle &amp; Risk
+                  </p>
+                  <div className="bg-accent/5 border border-accent/10 p-5 rounded-2xl space-y-4">
+                    <div className="flex items-start gap-4">
+                      <Car className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
+                      <div className="space-y-1">
+                        {selectedLead.vehicle_category && (
+                          <p className="text-foreground font-light">{selectedLead.vehicle_category}</p>
+                        )}
+                        {selectedLead.vehicle_value_band && (
+                          <p className="text-muted-foreground font-light">
+                            Approximate value: {selectedLead.vehicle_value_band}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    {(selectedLead.overnight_storage || selectedLead.vehicle_postcode) && (
+                      <div className="flex items-start gap-4">
+                        <Home className="h-5 w-5 text-accent flex-shrink-0 mt-1" />
+                        <div className="space-y-1">
+                          {selectedLead.overnight_storage && (
+                            <p className="text-foreground font-light">{selectedLead.overnight_storage}</p>
+                          )}
+                          {selectedLead.vehicle_postcode && (
+                            <p className="text-muted-foreground font-light">{selectedLead.vehicle_postcode}</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                    <div className="flex flex-wrap gap-3">
+                      {selectedLead.keyless_entry && (
+                        <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
+                          KEYLESS: {selectedLead.keyless_entry.toUpperCase()}
+                        </span>
+                      )}
+                      {selectedLead.existing_tracker && (
+                        <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
+                          {selectedLead.existing_tracker.toUpperCase()}
+                        </span>
+                      )}
+                      {selectedLead.preferred_contact_time && (
+                        <span className="bg-card px-3 py-1 rounded-lg text-xs font-light text-accent border border-accent/10">
+                          PREFERS: {selectedLead.preferred_contact_time.toUpperCase()}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+            {hasDetailColumns &&
               (selectedLead?.company_name ||
                 selectedLead?.fleet_size ||
                 selectedLead?.industry ||
@@ -464,10 +521,11 @@ export default function LeadsAdminPage() {
                 </div>
               )}
 
-            {!hasFleetColumns && (
+            {!hasDetailColumns && (
               <p className="text-xs font-light text-muted-foreground">
-                Fleet details are inside the message above. They become
-                filterable columns once the fleet migration has been applied.
+                The enquiry details are inside the message above. They become
+                filterable columns once the lead field migrations have been
+                applied.
               </p>
             )}
 
