@@ -1,17 +1,137 @@
 -- =====================================================================
--- Purge the legacy estate-agency schema and re-shape it for GPS tracking
+-- Purge the inherited estate-agency schema
 -- =====================================================================
--- The database was inherited from a previous estate-agency project
--- ("Dales and Peaks"). Travio sells Thatcham-certified GPS trackers, so
--- every property/listing concept is dropped and the lead capture tables
--- are re-shaped around vehicles.
+-- The database came from a previous estate-agency project. Travio sells
+-- fleet GPS tracking, so every property concept is removed and the lead
+-- type enum is re-pointed at the words this business actually uses.
 --
--- DESTRUCTIVE: this drops tables and columns. Take a backup of the
--- Supabase project before applying.
+-- DESTRUCTIVE. Before running:
+--   1. Take a backup (Supabase Dashboard > Database > Backups).
+--   2. Run supabase/scripts/preflight_estate_purge.sql and read it.
+--   3. If the preflight shows rows you want to keep, export them first.
+--
+-- The guard in section 0 will refuse to run while the estate tables hold
+-- data, unless you explicitly override it. That is deliberate: the
+-- application cannot see past row level security, so nobody can tell
+-- from the site whether these tables are empty.
+--
+-- To override after you have taken a backup:
+--   SET LOCAL travio.confirm_purge = 'yes';
+-- in the same transaction, immediately before running this file.
+--
+-- This migration does NOT add the fleet lead columns. That is
+-- 20261209160000_fleet_lead_fields.sql, which runs after it.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- 1. Drop estate-only tables (children first)
+-- 0. Guard: refuse to silently destroy populated tables
+-- ---------------------------------------------------------------------
+DO $$
+DECLARE
+  total   bigint := 0;
+  n       bigint;
+  tbl     text;
+  tables  text[] := ARRAY['properties','showcase_properties','saved_properties',
+                          'search_alerts','property_views','developments','area_guides'];
+BEGIN
+  FOREACH tbl IN ARRAY tables LOOP
+    IF to_regclass('public.' || tbl) IS NOT NULL THEN
+      EXECUTE format('SELECT count(*) FROM public.%I', tbl) INTO n;
+      total := total + n;
+    END IF;
+  END LOOP;
+
+  IF total > 0 AND coalesce(current_setting('travio.confirm_purge', true), '') <> 'yes' THEN
+    RAISE EXCEPTION
+      'Estate tables still hold % row(s). Back them up, then re-run with: SET LOCAL travio.confirm_purge = ''yes'';', total;
+  END IF;
+
+  RAISE NOTICE 'Estate purge proceeding. Rows in dropped tables: %', total;
+END $$;
+
+-- ---------------------------------------------------------------------
+-- 1. Preserve what visitor_sessions was recording
+-- ---------------------------------------------------------------------
+-- pages_viewed already exists on this database, so the old column is
+-- folded into it rather than thrown away.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+             WHERE table_schema='public' AND table_name='visitor_sessions'
+               AND column_name='properties_viewed')
+  AND EXISTS (SELECT 1 FROM information_schema.columns
+             WHERE table_schema='public' AND table_name='visitor_sessions'
+               AND column_name='pages_viewed')
+  THEN
+    UPDATE public.visitor_sessions
+       SET pages_viewed = coalesce(pages_viewed, '[]'::jsonb) || coalesce(properties_viewed, '[]'::jsonb)
+     WHERE properties_viewed IS NOT NULL
+       AND jsonb_typeof(properties_viewed) = 'array';
+  END IF;
+END $$;
+
+ALTER TABLE public.visitor_sessions DROP COLUMN IF EXISTS properties_viewed;
+ALTER TABLE public.visitor_sessions
+  ADD COLUMN IF NOT EXISTS pages_viewed JSONB NOT NULL DEFAULT '[]'::jsonb;
+
+-- ---------------------------------------------------------------------
+-- 2. Re-point the lead_type enum before the estate tables disappear
+-- ---------------------------------------------------------------------
+-- Done first so the mapping can still be reasoned about while the
+-- property data is present. 'valuation' and 'viewing' are estate words;
+-- a fleet buyer asks for a quote or a demo.
+-- Guarded so a re-run is a no-op rather than an error: if 'quote' is
+-- already a member, this work has been done.
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_enum e
+    JOIN pg_type t ON t.oid = e.enumtypid
+    WHERE t.typname = 'lead_type' AND e.enumlabel = 'quote'
+  ) THEN
+    RAISE NOTICE 'lead_type already re-pointed; skipping.';
+    RETURN;
+  END IF;
+
+  EXECUTE 'ALTER TYPE public.lead_type RENAME TO lead_type_old';
+  EXECUTE $ddl$CREATE TYPE public.lead_type AS ENUM ('enquiry', 'quote', 'demo', 'general')$ddl$;
+  EXECUTE $ddl$
+    ALTER TABLE public.leads
+      ALTER COLUMN lead_type DROP DEFAULT,
+      ALTER COLUMN lead_type TYPE public.lead_type
+        USING (
+          CASE lead_type::text
+            WHEN 'valuation' THEN 'quote'
+            WHEN 'viewing'   THEN 'demo'
+            ELSE lead_type::text
+          END
+        )::public.lead_type,
+      ALTER COLUMN lead_type SET DEFAULT 'enquiry'
+  $ddl$;
+  EXECUTE 'DROP TYPE public.lead_type_old';
+END $$;
+
+-- ---------------------------------------------------------------------
+-- 3. Strip estate columns from leads
+-- ---------------------------------------------------------------------
+DROP INDEX IF EXISTS public.idx_leads_property;
+
+ALTER TABLE public.leads
+  DROP COLUMN IF EXISTS property_id,
+  DROP COLUMN IF EXISTS valuation_property_type,
+  DROP COLUMN IF EXISTS valuation_bedrooms,
+  DROP COLUMN IF EXISTS valuation_address,
+  DROP COLUMN IF EXISTS valuation_postcode;
+
+-- ---------------------------------------------------------------------
+-- 4. Strip property references from the surviving tables
+-- ---------------------------------------------------------------------
+ALTER TABLE public.campaign_analytics DROP COLUMN IF EXISTS property_id;
+ALTER TABLE public.social_posts       DROP COLUMN IF EXISTS property_id;
+ALTER TABLE public.testimonials       DROP COLUMN IF EXISTS property_id;
+
+-- ---------------------------------------------------------------------
+-- 5. Drop the estate tables, children first
 -- ---------------------------------------------------------------------
 DROP TABLE IF EXISTS public.showcase_properties CASCADE;
 DROP TABLE IF EXISTS public.saved_properties    CASCADE;
@@ -22,96 +142,29 @@ DROP TABLE IF EXISTS public.area_guides         CASCADE;
 DROP TABLE IF EXISTS public.properties          CASCADE;
 
 -- ---------------------------------------------------------------------
--- 2. Drop property foreign keys left on surviving tables
+-- 6. Drop the estate enums
 -- ---------------------------------------------------------------------
-ALTER TABLE public.campaign_analytics DROP COLUMN IF EXISTS property_id;
-ALTER TABLE public.social_posts       DROP COLUMN IF EXISTS property_id;
-ALTER TABLE public.testimonials       DROP COLUMN IF EXISTS property_id;
-
--- visitor_sessions tracked which property listings were viewed
-ALTER TABLE public.visitor_sessions DROP COLUMN IF EXISTS properties_viewed;
-ALTER TABLE public.visitor_sessions
-  ADD COLUMN IF NOT EXISTS pages_viewed JSONB NOT NULL DEFAULT '[]'::jsonb;
-
--- ---------------------------------------------------------------------
--- 3. Re-shape leads: valuation/property fields -> vehicle fields
--- ---------------------------------------------------------------------
-DROP INDEX IF EXISTS public.idx_leads_property;
-
-ALTER TABLE public.leads DROP COLUMN IF EXISTS property_id;
-ALTER TABLE public.leads DROP COLUMN IF EXISTS valuation_property_type;
-ALTER TABLE public.leads DROP COLUMN IF EXISTS valuation_bedrooms;
-
--- The address a tracker gets installed at (we install at the customer's door)
-ALTER TABLE public.leads RENAME COLUMN valuation_address  TO installation_address;
-ALTER TABLE public.leads RENAME COLUMN valuation_postcode TO installation_postcode;
-
--- Vehicle detail captured by the /get-quote wizard
-CREATE TYPE public.vehicle_type AS ENUM (
-  'supercar',
-  'luxury-suv',
-  'motorhome',
-  'caravan',
-  'motorcycle',
-  'classic-car',
-  'other'
-);
-
-ALTER TABLE public.leads
-  ADD COLUMN IF NOT EXISTS vehicle_type            public.vehicle_type,
-  ADD COLUMN IF NOT EXISTS vehicle_make            TEXT,
-  ADD COLUMN IF NOT EXISTS vehicle_model           TEXT,
-  ADD COLUMN IF NOT EXISTS vehicle_year            INTEGER,
-  ADD COLUMN IF NOT EXISTS vehicle_value           INTEGER,
-  ADD COLUMN IF NOT EXISTS keyless_entry           TEXT,
-  ADD COLUMN IF NOT EXISTS overnight_storage       TEXT,
-  ADD COLUMN IF NOT EXISTS existing_tracker        TEXT,
-  ADD COLUMN IF NOT EXISTS preferred_contact_time  TEXT;
-
-CREATE INDEX IF NOT EXISTS idx_leads_vehicle_type ON public.leads(vehicle_type);
+-- Intentionally NOT cascaded. If something still depends on one of these,
+-- this migration should stop and show you, rather than quietly dropping
+-- a column you did not know about. The preflight's query 4 lists them.
+DROP TYPE IF EXISTS public.property_type;
+DROP TYPE IF EXISTS public.property_status;
+DROP TYPE IF EXISTS public.listing_type;
+DROP TYPE IF EXISTS public.tenure_type;
+DROP TYPE IF EXISTS public.epc_rating;
 
 -- ---------------------------------------------------------------------
--- 4. Re-shape the lead_type enum ('valuation'/'viewing' are estate terms)
+-- 7. Estate storage buckets
 -- ---------------------------------------------------------------------
-ALTER TYPE public.lead_type RENAME TO lead_type_old;
-
-CREATE TYPE public.lead_type AS ENUM ('enquiry', 'quote', 'demo', 'general');
-
-ALTER TABLE public.leads
-  ALTER COLUMN lead_type DROP DEFAULT,
-  ALTER COLUMN lead_type TYPE public.lead_type
-    USING (
-      CASE lead_type::text
-        WHEN 'valuation' THEN 'quote'
-        WHEN 'viewing'   THEN 'demo'
-        ELSE lead_type::text
-      END
-    )::public.lead_type,
-  ALTER COLUMN lead_type SET DEFAULT 'enquiry';
-
-DROP TYPE public.lead_type_old;
-
--- ---------------------------------------------------------------------
--- 5. Drop the now-unused estate enums
--- ---------------------------------------------------------------------
-DROP TYPE IF EXISTS public.property_type   CASCADE;
-DROP TYPE IF EXISTS public.property_status CASCADE;
-DROP TYPE IF EXISTS public.listing_type    CASCADE;
-DROP TYPE IF EXISTS public.tenure_type     CASCADE;
-DROP TYPE IF EXISTS public.epc_rating      CASCADE;
-
--- ---------------------------------------------------------------------
--- 6. Storage buckets from the estate site
--- ---------------------------------------------------------------------
--- Only 'team-photos' is still used by the app (admin > Team Members).
-DROP POLICY IF EXISTS "Showcase media is publicly accessible"    ON storage.objects;
-DROP POLICY IF EXISTS "Staff can upload showcase media"          ON storage.objects;
-DROP POLICY IF EXISTS "Staff can update showcase media"          ON storage.objects;
-DROP POLICY IF EXISTS "Staff can delete showcase media"          ON storage.objects;
+-- team-photos is still used by admin > Team Members and is left alone.
+DROP POLICY IF EXISTS "Showcase media is publicly accessible"      ON storage.objects;
+DROP POLICY IF EXISTS "Staff can upload showcase media"            ON storage.objects;
+DROP POLICY IF EXISTS "Staff can update showcase media"            ON storage.objects;
+DROP POLICY IF EXISTS "Staff can delete showcase media"            ON storage.objects;
 DROP POLICY IF EXISTS "Development images are publicly accessible" ON storage.objects;
-DROP POLICY IF EXISTS "Staff can upload development images"      ON storage.objects;
-DROP POLICY IF EXISTS "Staff can update development images"      ON storage.objects;
-DROP POLICY IF EXISTS "Staff can delete development images"      ON storage.objects;
+DROP POLICY IF EXISTS "Staff can upload development images"        ON storage.objects;
+DROP POLICY IF EXISTS "Staff can update development images"        ON storage.objects;
+DROP POLICY IF EXISTS "Staff can delete development images"        ON storage.objects;
 
 DELETE FROM storage.objects WHERE bucket_id IN ('development-images', 'showcase-media');
-DELETE FROM storage.buckets WHERE id IN ('development-images', 'showcase-media');
+DELETE FROM storage.buckets WHERE id      IN ('development-images', 'showcase-media');
