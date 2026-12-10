@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { HomePage } from "@/components/home/HomePage";
 
 export const metadata: Metadata = {
-  title: "Travio | GPS Vehicle Tracking & Fleet Management UK",
+  title: "Travio | Thatcham Approved Vehicle Trackers UK",
   description:
-    "Fleet management for UK businesses. Live GPS vehicle tracking, connected HD dash cams, digital driver checks and job management in a single platform.",
+    "Insurer approved GPS trackers for supercars, prestige SUVs, motorhomes and motorcycles. Thatcham S5 and S7, Driver ID, remote immobilisation and a 24/7 UK control centre.",
   openGraph: {
-    title: "Travio | GPS Vehicle Tracking & Fleet Management UK",
+    title: "Travio | Thatcham Approved Vehicle Trackers UK",
     description:
-      "Live GPS vehicle tracking, connected dash cams, driver checks and job management for UK business fleets.",
+      "Thatcham S5 and S7 trackers with Driver ID, remote immobilisation and a UK control centre that works with the police the moment your vehicle moves without you.",
   },
 };
 

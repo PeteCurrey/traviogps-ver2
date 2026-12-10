@@ -30,8 +30,14 @@ export function TopBar() {
       </div>
 
       <div className="hidden md:flex items-center gap-2 text-[#999999]">
+        {/*
+          The fleet line read "Trusted by 22,000+ Businesses". That is a
+          business count and this strip now sits above a page addressed to
+          private owners, so it states what Travio is rather than how many
+          customers it has: a claim that needs no figure to stand up.
+        */}
         <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-av-accent" aria-hidden="true" />
-        <span>Trusted by 22,000+ Businesses</span>
+        <span>Thatcham Approved Installers</span>
       </div>
     </div>
   );

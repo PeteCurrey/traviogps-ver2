@@ -4,24 +4,38 @@ import { useState, useRef } from "react";
 import { Check, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { gsap } from "gsap";
-import { submitFleetLead } from "@/lib/leads";
+import { submitLead } from "@/lib/leads";
 
-const FLEET_SIZES = ["1 to 5", "6 to 20", "21 to 50", "51 to 200", "200+"];
-const INDUSTRIES = [
-  "Construction",
-  "Logistics & Distribution",
-  "Delivery & Courier",
-  "Field Service",
-  "Other",
+/**
+ * The questions a private owner can answer, and that actually change the
+ * recommendation. Value band and keyless entry decide whether an insurer
+ * will want Thatcham S5 rather than S7; where the vehicle sleeps decides
+ * what the install looks like.
+ */
+const VEHICLES = [
+  "Supercar or prestige car",
+  "Luxury SUV",
+  "Motorhome or campervan",
+  "Caravan or trailer",
+  "Motorcycle",
+  "Other vehicle",
 ];
-const VEHICLE_TYPES = ["Vans", "HGVs", "Cars", "Plant & equipment", "Trailers"];
-const PRODUCTS = [
-  "Vehicle tracking",
-  "Connected dash cams",
-  "Driver checks",
-  "Job management",
+const VALUES = [
+  "Under \u00a325,000",
+  "\u00a325,000 to \u00a350,000",
+  "\u00a350,000 to \u00a3100,000",
+  "\u00a3100,000 to \u00a3250,000",
+  "Over \u00a3250,000",
 ];
-const PROVIDER = ["No tracking yet", "Switching provider", "Not sure"];
+const KEYLESS = ["Yes", "No", "Not sure"];
+const STORAGE = [
+  "Private driveway",
+  "Locked garage",
+  "Gated property",
+  "On the street",
+  "Storage or compound",
+];
+const EXISTING = ["No tracker fitted", "Yes, and it is expiring", "Not sure"];
 const CONTACT_TIMES = ["Morning", "Afternoon", "Any time"];
 
 function toggle(list: string[], v: string) {
@@ -67,16 +81,16 @@ export function GetQuotePage() {
   const [step, setStep] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const [fleetSize, setFleetSize] = useState("");
-  const [industry, setIndustry] = useState("");
-  const [vehicleTypes, setVehicleTypes] = useState<string[]>([]);
+  const [vehicle, setVehicle] = useState("");
+  const [value, setValue] = useState("");
+  const [keyless, setKeyless] = useState("");
 
-  const [products, setProducts] = useState<string[]>([]);
-  const [provider, setProvider] = useState("");
+  const [storage, setStorage] = useState("");
+  const [existing, setExisting] = useState("");
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [company, setCompany] = useState("");
+  const [postcode, setPostcode] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [contactTime, setContactTime] = useState("");
@@ -101,41 +115,48 @@ export function GetQuotePage() {
     });
   };
 
-  const step1Valid = fleetSize && industry && vehicleTypes.length > 0;
-  const step2Valid = products.length > 0 && provider;
-  const step3Valid = firstName && lastName && company && email && phone && contactTime;
+  const step1Valid = vehicle && value && keyless;
+  const step2Valid = storage && existing;
+  const step3Valid = firstName && lastName && postcode && email && phone && contactTime;
 
   /**
-   * Hands the answers to submitFleetLead, which writes the typed fleet
-   * columns where they exist and falls back to the contact fields plus a
-   * readable summary where they do not.
+   * Which Thatcham level the answers point at, shown before they submit.
+   * Insurers generally require S5 above \u00a350,000, and keyless entry is the
+   * other thing that pushes a car up. Worded as what insurers usually ask
+   * for, not as a promise about their specific policy.
+   */
+  const suggested =
+    value === "Under \u00a325,000" && keyless !== "Yes" ? "S7" : "S5";
+
+  /**
+   * Hands the answers to submitLead, which writes whatever columns this
+   * database has and puts the rest into a readable summary on the lead.
    *
-   * That fallback is needed because the two fleet migrations have been
-   * written but not applied: production still has the estate columns and a
-   * lead_type enum without "quote". Code written against the generated types
-   * in integrations/supabase/types.ts compiles and then fails with a 400 at
-   * runtime, which is exactly how this form first failed. Going through
-   * lib/leads keeps that knowledge in one place, and means this form starts
-   * storing queryable fleet data the moment the migrations run.
+   * For a private enquiry that is the whole set: the only typed columns the
+   * migrations add are the fleet ones, so everything here lands in message
+   * until a private_lead_fields migration exists. Nothing is lost, it is
+   * just not yet filterable in the admin list.
    */
   const submit = async () => {
     setSubmitting(true);
     setError(null);
 
-    const result = await submitFleetLead({
+    const result = await submitLead({
+      kind: "private",
       firstName,
       lastName,
       email,
       phone,
-      source: "fleet-quote-form",
+      source: "private-quote-form",
       intent: "quote",
-      company,
-      fleetSize,
-      industry,
-      vehicleTypes,
-      products,
-      currentProvider: provider,
+      vehicleType: vehicle,
+      vehicleValue: value,
+      keylessEntry: keyless,
+      overnightStorage: storage,
+      existingTracker: existing,
+      postcode,
       contactTime,
+      notes: `Suggested level from answers: Thatcham ${suggested}`,
     });
 
     setSubmitting(false);
@@ -150,7 +171,7 @@ export function GetQuotePage() {
     goToStep(4);
   };
 
-  const labels = ["Your fleet", "Your needs", "Your details", "Confirmed"];
+  const labels = ["Your vehicle", "Where it lives", "Your details", "Confirmed"];
 
   return (
     <PageWrapper>
@@ -194,35 +215,33 @@ export function GetQuotePage() {
             {step === 1 && (
               <div className="space-y-8">
                 <div>
-                  <h1 className="text-3xl mb-2">Your fleet</h1>
-                  <p className="text-[#999999]">Tell us what you run, so we can size the right package.</p>
+                  <h1 className="text-3xl mb-2">Your vehicle</h1>
+                  <p className="text-[#999999]">Three answers tell us which Thatcham level your insurer will want.</p>
                 </div>
 
                 <div>
-                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">How many vehicles?</span>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {FLEET_SIZES.map((s) => (
-                      <Choice key={s} label={s} selected={fleetSize === s} onClick={() => setFleetSize(s)} />
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">Your industry</span>
+                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">What do you drive?</span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {INDUSTRIES.map((s) => (
-                      <Choice key={s} label={s} selected={industry === s} onClick={() => setIndustry(s)} />
+                    {VEHICLES.map((v) => (
+                      <Choice key={v} label={v} selected={vehicle === v} onClick={() => setVehicle(v)} />
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">
-                    Vehicle types <span className="normal-case tracking-normal text-[#555555]">(select all that apply)</span>
-                  </span>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {VEHICLE_TYPES.map((s) => (
-                      <Choice key={s} label={s} selected={vehicleTypes.includes(s)} onClick={() => setVehicleTypes(toggle(vehicleTypes, s))} />
+                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">Roughly what is it worth?</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {VALUES.map((v) => (
+                      <Choice key={v} label={v} selected={value === v} onClick={() => setValue(v)} />
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">Does it have keyless entry?</span>
+                  <div className="grid grid-cols-3 gap-3">
+                    {KEYLESS.map((v) => (
+                      <Choice key={v} label={v} selected={keyless === v} onClick={() => setKeyless(v)} />
                     ))}
                   </div>
                 </div>
@@ -238,29 +257,33 @@ export function GetQuotePage() {
             {step === 2 && (
               <div className="space-y-8">
                 <div>
-                  <h2 className="text-3xl mb-2">Your needs</h2>
-                  <p className="text-[#999999]">Pick what matters most. You can change this later.</p>
+                  <h2 className="text-3xl mb-2">Where it lives</h2>
+                  <p className="text-[#999999]">Where a vehicle sleeps changes both the risk and the install.</p>
                 </div>
 
                 <div>
-                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">
-                    What are you interested in? <span className="normal-case tracking-normal text-[#555555]">(select all that apply)</span>
-                  </span>
+                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">Where is it kept overnight?</span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {PRODUCTS.map((s) => (
-                      <Choice key={s} label={s} selected={products.includes(s)} onClick={() => setProducts(toggle(products, s))} />
+                    {STORAGE.map((v) => (
+                      <Choice key={v} label={v} selected={storage === v} onClick={() => setStorage(v)} />
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">Do you track your vehicles today?</span>
+                  <span className="mb-3 block text-xs uppercase tracking-widest text-[#999999]">Is a tracker fitted today?</span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {PROVIDER.map((s) => (
-                      <Choice key={s} label={s} selected={provider === s} onClick={() => setProvider(s)} />
+                    {EXISTING.map((v) => (
+                      <Choice key={v} label={v} selected={existing === v} onClick={() => setExisting(v)} />
                     ))}
                   </div>
                 </div>
+
+                <p className="rounded-xl border border-[#262D3D] bg-[#0B0F19] px-4 py-3 text-sm text-[#999999]">
+                  From your answers, insurers usually ask for{" "}
+                  <span className="text-av-ivory">Thatcham {suggested}</span> on a
+                  vehicle like this. We will confirm it against your policy when we call.
+                </p>
 
                 <div className="flex justify-between pt-2">
                   <button onClick={() => goToStep(1)} className="btn-ghost inline-flex items-center gap-2">
@@ -288,11 +311,11 @@ export function GetQuotePage() {
                     <input className={inputCls} value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" />
                   </Field>
                   <div className="sm:col-span-2">
-                    <Field label="Company">
-                      <input className={inputCls} value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
+                    <Field label="Postcode where the vehicle is kept">
+                      <input className={inputCls} value={postcode} onChange={(e) => setPostcode(e.target.value)} autoComplete="postal-code" />
                     </Field>
                   </div>
-                  <Field label="Work email">
+                  <Field label="Email">
                     <input type="email" className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
                   </Field>
                   <Field label="Phone">
@@ -334,14 +357,14 @@ export function GetQuotePage() {
                 <div>
                   <h2 className="text-3xl mb-4">Enquiry received</h2>
                   <p className="text-av-ivory text-lg max-w-lg mx-auto leading-relaxed">
-                    Thanks {firstName}. We have your details for {company} and a
-                    fleet of {fleetSize} vehicles.
+                    Thanks {firstName}. We have your details and know you are
+                    looking to protect a {vehicle.toLowerCase()}.
                   </p>
                 </div>
                 <p className="text-[#999999] max-w-lg mx-auto leading-relaxed">
                   One of our UK team will call you in the {contactTime.toLowerCase()} to
-                  talk through {products.length === 1 ? products[0].toLowerCase() : "your requirements"} and
-                  put together a price for your fleet.
+                  confirm whether Thatcham {suggested} is what your insurer needs, and
+                  to arrange fitting near {postcode.toUpperCase()}.
                 </p>
                 <p className="text-[#555555] text-sm">
                   Need us sooner? Call <a href="tel:03300600499" className="text-av-ivory hover-rule">0330 060 0499</a>.

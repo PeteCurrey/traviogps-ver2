@@ -37,6 +37,9 @@ export default function BookDemoPage() {
       // so writing it directly would break at the migration. submitFleetLead
       // picks whichever label the database currently accepts.
       const result = await submitFleetLead({
+        // Still the business platform demo; the private journey goes
+        // through /get-quote and /contact instead.
+        kind: "fleet",
         firstName: form.firstName,
         lastName: form.lastName,
         email: form.email,

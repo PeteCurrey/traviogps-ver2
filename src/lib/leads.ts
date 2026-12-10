@@ -23,26 +23,47 @@
 
 import { supabase } from "@/integrations/supabase/client";
 
-/** What a fleet enquiry collects, independent of what the database can store. */
-export interface FleetLeadInput {
+/**
+ * What an enquiry collects, independent of what the database can store.
+ *
+ * Two audiences share one table. A private owner is asked what they drive,
+ * what it is worth and where it sleeps; a business is asked how many
+ * vehicles it runs and in what industry. `kind` says which set applies, and
+ * only the fields for that kind are summarised.
+ */
+export interface LeadInput {
+  kind: "private" | "fleet";
   firstName: string;
   lastName: string;
   email: string;
   phone: string;
-  /** Which form this came from, e.g. "fleet-quote-form". */
+  /** Which form this came from, e.g. "private-quote-form". */
   source: string;
   /** What the person wants. Mapped to whichever enum label the database has. */
   intent?: "quote" | "demo" | "enquiry" | "general";
+  contactTime?: string;
+  /** Anything the person typed themselves. Kept above the generated summary. */
+  notes?: string;
+
+  // Private owner
+  vehicleType?: string;
+  vehicleValue?: string;
+  keylessEntry?: string;
+  overnightStorage?: string;
+  existingTracker?: string;
+  postcode?: string;
+
+  // Business fleet
   company?: string;
   fleetSize?: string;
   industry?: string;
   vehicleTypes?: string[];
   products?: string[];
   currentProvider?: string;
-  contactTime?: string;
-  /** Anything the person typed themselves. Kept above the generated summary. */
-  notes?: string;
 }
+
+/** Kept so existing fleet callers read naturally. */
+export type FleetLeadInput = LeadInput;
 
 /**
  * lead_type labels that exist on production right now.
@@ -108,29 +129,54 @@ function isSchemaMismatch(error: { code?: string; message?: string } | null): bo
   );
 }
 
-/** The answers as a readable block, for the message column. */
-function summarise(input: FleetLeadInput): string {
+/**
+ * The answers as a readable block, for the message column.
+ *
+ * This is where a private owner's answers live in full, because the only
+ * typed columns that exist are the fleet ones. Nothing is dropped; it is
+ * just not yet queryable. A private_lead_fields migration is the follow-up.
+ */
+function summarise(input: LeadInput): string {
   const lines: string[] = [];
   if (input.notes?.trim()) {
     lines.push(input.notes.trim(), "");
   }
-  lines.push(input.intent === "demo" ? "Demo request" : "Fleet quote enquiry");
+
+  const heading =
+    input.intent === "demo"
+      ? "Demo request"
+      : input.kind === "private"
+        ? "Private vehicle quote enquiry"
+        : "Fleet quote enquiry";
+  lines.push(heading);
+
   const field = (label: string, value?: string | string[]) => {
     const text = Array.isArray(value) ? value.join(", ") : value;
     if (text?.trim()) lines.push(`${label}: ${text.trim()}`);
   };
-  field("Company", input.company);
-  field("Fleet size", input.fleetSize ? `${input.fleetSize} vehicles` : undefined);
-  field("Industry", input.industry);
-  field("Vehicle types", input.vehicleTypes);
-  field("Interested in", input.products);
-  field("Current tracking", input.currentProvider);
+
+  if (input.kind === "private") {
+    field("Vehicle", input.vehicleType);
+    field("Approximate value", input.vehicleValue);
+    field("Keyless entry", input.keylessEntry);
+    field("Kept overnight", input.overnightStorage);
+    field("Existing tracker", input.existingTracker);
+    field("Postcode", input.postcode);
+  } else {
+    field("Company", input.company);
+    field("Fleet size", input.fleetSize ? `${input.fleetSize} vehicles` : undefined);
+    field("Industry", input.industry);
+    field("Vehicle types", input.vehicleTypes);
+    field("Interested in", input.products);
+    field("Current tracking", input.currentProvider);
+  }
+
   field("Best time to call", input.contactTime);
   return lines.join("\n");
 }
 
 /** The contact fields and summary, which every version of the table accepts. */
-function baseRow(input: FleetLeadInput, leadType: string) {
+function baseRow(input: LeadInput, leadType: string) {
   return {
     first_name: input.firstName.trim(),
     last_name: input.lastName.trim(),
@@ -142,8 +188,12 @@ function baseRow(input: FleetLeadInput, leadType: string) {
   };
 }
 
-/** The typed fleet columns, written only where they exist. */
-function fleetRow(input: FleetLeadInput) {
+/**
+ * The typed fleet columns, written only where they exist and only for a
+ * fleet enquiry. A private enquiry has nothing to put in them, so it skips
+ * them entirely rather than writing a row of nulls.
+ */
+function fleetRow(input: LeadInput) {
   return {
     company_name: input.company?.trim() || null,
     fleet_size: input.fleetSize || null,
@@ -171,7 +221,7 @@ export interface SubmitResult {
  * saved: false on any other error, so the caller can show a failure rather
  * than a confirmation screen.
  */
-export async function submitFleetLead(input: FleetLeadInput): Promise<SubmitResult> {
+export async function submitLead(input: LeadInput): Promise<SubmitResult> {
   const intent = input.intent ?? "quote";
 
   // The insert payloads are cast because the generated types in
@@ -184,10 +234,11 @@ export async function submitFleetLead(input: FleetLeadInput): Promise<SubmitResu
   const attempt = async (row: Row) =>
     supabase.from("leads").insert(row as never);
 
-  const { error: richError } = await attempt({
-    ...baseRow(input, intent),
-    ...fleetRow(input),
-  });
+  const { error: richError } = await attempt(
+    input.kind === "fleet"
+      ? { ...baseRow(input, intent), ...fleetRow(input) }
+      : baseRow(input, intent)
+  );
   if (!richError) return { saved: true, shape: "fleet" };
 
   if (!isSchemaMismatch(richError)) {
@@ -199,6 +250,9 @@ export async function submitFleetLead(input: FleetLeadInput): Promise<SubmitResu
 
   return { saved: false, shape: "none", error: baseError.message };
 }
+
+/** The previous name, kept so fleet callers need no edit. */
+export const submitFleetLead = submitLead;
 
 /**
  * Read leads with the fleet columns where they exist, and without where they

@@ -10,21 +10,26 @@ import { cn } from "@/lib/utils";
 import { TopBar } from "@/components/layout/TopBar";
 import { TravioLogo } from "./TravioLogo";
 
+/**
+ * The dropdown leads with the private-owner products, because that is what
+ * the homepage now promises. Business fleets keep their page at the end of
+ * the list rather than losing it: the live site still serves them.
+ */
 const solutionsDropdown = [
-  { label: "Construction", desc: "Plant, vehicles and equipment", href: "/solutions/construction" },
-  { label: "Logistics & Distribution", desc: "Routes, fuel and ETAs", href: "/solutions/logistics" },
-  { label: "Delivery & Courier", desc: "More drops per day", href: "/solutions/delivery" },
-  { label: "Field Service", desc: "Faster first-time fixes", href: "/solutions/field-service" },
+  { label: "Thatcham S5", desc: "Required by insurers above \u00a350,000", href: "/products/s5-protection" },
+  { label: "Thatcham S7", desc: "Live location and rapid response", href: "/products/s7-protection" },
+  { label: "Remote Immobilisation", desc: "Stop the engine from the app", href: "/products/remote-immobilisation" },
+  { label: "Business Fleets", desc: "Tracking, cameras and driver checks", href: "/fleet-management" },
 ];
 
 const leftNavLinks = [
   { label: "Vehicle Tracking", href: "/vehicle-tracking" },
-  { label: "Fleet Management", href: "/fleet-management" },
+  { label: "S5 Protection", href: "/products/s5-protection" },
   { label: "Dash Cams", href: "/dash-cams" },
 ];
 
 const rightNavLinks = [
-  { label: "Solutions", href: "/solutions", dropdown: solutionsDropdown },
+  { label: "Protection", href: "/solutions", dropdown: solutionsDropdown },
   { label: "Store", href: "/store" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },

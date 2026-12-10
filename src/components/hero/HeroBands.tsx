@@ -2,28 +2,31 @@ import Link from 'next/link';
 import { HERO_BANDS } from './bands';
 
 /**
- * Copy written for the fleet audience: the buyer runs vans and jobs,
- * not a supercar on a driveway.
+ * Copy written for the private owner, because the film is their story:
+ * it opens on a sleeping city, drops to a suburban street before dawn and
+ * closes on one car behind its own gates. A fleet read (vans, routes,
+ * depots) had nothing on screen to stand on.
  * Band peaks come from bands.ts, which carries the measured values.
  */
 const COPY: Record<string, React.ReactNode> = {
-  b1: <Line>Your vehicles are out there tonight.</Line>,
-  b2: <Line>Spread across routes and roadsides you cannot see.</Line>,
-  b3: <Line>You can see every one of them.</Line>,
+  b1: <Line>Your car is asleep on the drive.</Line>,
+  b2: <Line>Somebody is out looking for one like it.</Line>,
+  b3: <Line>It answers to you, and to nobody else.</Line>,
   b4: (
     <Line>
-      Live location, connected cameras and driver checks, in one place.
+      Thatcham approved tracking, Driver ID and remote immobilisation.
     </Line>
   ),
   b5: (
     <>
       <h1 className="hero-line hero-copy">
-        <Mask>Fleet management</Mask>
+        <Mask>Protection</Mask>
         <Mask>that never looks away.</Mask>
       </h1>
       <p className="hero-lead hero-copy">
-        Travio gives UK businesses live vehicle tracking, connected dash cams,
-        driver checks and job management in a single platform.
+        Travio protects supercars, prestige SUVs, motorhomes and motorcycles
+        with insurer approved trackers and a UK control centre that works
+        with the police the moment a vehicle moves without you.
       </p>
       <div className="hero-cta mt-9 flex flex-wrap items-center gap-5">
         <Link
@@ -33,10 +36,10 @@ const COPY: Record<string, React.ReactNode> = {
           Get a quote
         </Link>
         <Link
-          href="/book-demo"
+          href="/products/s5-protection"
           className="hero-copy border-b border-av-line-strong pb-1 text-[0.95rem] font-light text-av-ivory transition-colors duration-200 hover:border-av-ivory"
         >
-          Book a demo
+          Compare S5 and S7
         </Link>
       </div>
     </>

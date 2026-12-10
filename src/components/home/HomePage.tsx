@@ -5,13 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   MapPin,
-  Video,
-  ClipboardCheck,
-  CalendarClock,
-  HardHat,
+  ShieldCheck,
+  PowerOff,
+  KeyRound,
+  Car,
+  Caravan,
+  Bike,
   Truck,
-  Package,
-  Wrench,
   ChevronRight,
   Check,
   Bell,
@@ -27,16 +27,16 @@ import "@/components/hero/hero.css";
 
 function TrustMarquee() {
   const items = [
-    "Live Vehicle Tracking",
-    "Connected HD Dash Cams",
-    "Digital Driver Checks",
-    "Job Scheduling and Dispatch",
-    "Route and Fuel Reporting",
-    "DVLA Licence Verification",
-    "UK Based Support Team",
-    "Maintenance Reminders",
+    "Thatcham Approved S5 and S7",
+    "24/7 UK Control Centre",
+    "Remote Immobilisation",
+    "Driver ID Tags",
+    "Police Liaison on Theft",
+    "Live Location in the App",
+    "Movement and Tamper Alerts",
     "Geofence Alerts",
-    "One Platform",
+    "Insurance Approved Install",
+    "Nationwide Fitting",
   ];
   const doubled = [...items, ...items];
 
@@ -56,51 +56,22 @@ function TrustMarquee() {
   );
 }
 
-/* ─── Proven results ────────────────────────── */
-
-function StatsBand() {
-  const ref = useReveal<HTMLElement>();
-  const stats = [
-    { value: "15%", label: "Average fuel savings" },
-    { value: "22,000+", label: "Business fleets" },
-    { value: "98%", label: "Customer retention" },
-    { value: "£200M+", label: "Calculated savings" },
-  ];
-
-  return (
-    <section ref={ref} className="section-padding">
-      <div className="container-premium">
-        <div className="text-center mb-14" data-reveal>
-          <p className="overline mb-4">Proven results</p>
-          <h2 className="text-4xl md:text-5xl">
-            <span className="reveal-mask">
-              <span data-reveal="line">Trusted by UK fleets</span>
-            </span>
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#262D3D] border border-[#262D3D] rounded-2xl overflow-hidden">
-          {stats.map((s) => (
-            <div key={s.label} className="bg-[#0B0F19] p-8 text-center" data-reveal="snap">
-              <div className="text-4xl md:text-5xl text-av-ivory mb-3">{s.value}</div>
-              <div className="text-[#999999] text-sm">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+/* ─── Stats band removed ────────────────────
+   The fleet version claimed 15% fuel saving, 22,000+ businesses, 98%
+   recovery and £200M+ recovered. Those are fleet figures and some are
+   business-wide; none has been verified for a private-owner page, so the
+   band is out rather than reworded. Put it back once the real consumer
+   figures are to hand.                                              */
 
 /* ─── Why Travio ────────────────────────────── */
 
 function WhyTravio() {
   const ref = useReveal<HTMLElement>();
   const points = [
-    "See every vehicle and job in one place",
-    "Get alerts for delays, maintenance or route deviations",
-    "Make fast decisions that keep teams on schedule",
-    "Access reports and insights instantly",
+    "Know where your vehicle is, to the metre, at any hour",
+    "Be told the moment it moves without your Driver ID tag",
+    "Disable the engine from the app, wherever you are",
+    "A UK control centre that calls the police, not just you",
   ];
 
   return (
@@ -110,7 +81,7 @@ function WhyTravio() {
           <p className="overline mb-4" data-reveal>Why Travio</p>
           <h2 className="text-4xl md:text-5xl mb-8">
             <span className="reveal-mask">
-              <span data-reveal="line">Manage your fleet with confidence</span>
+              <span data-reveal="line">The car you worry about, watched all night</span>
             </span>
           </h2>
           <ul className="space-y-4">
@@ -122,11 +93,11 @@ function WhyTravio() {
             ))}
           </ul>
           <Link
-            href="/about"
+            href="/how-it-works"
             className="hover-rule inline-flex items-center gap-2 mt-9 text-av-ivory"
             data-reveal
           >
-            Learn how fleet tracking works
+            See how Travio protects a vehicle
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -136,8 +107,8 @@ function WhyTravio() {
           data-reveal
         >
           <Image
-            src="/media/cards/fleet-manager-about.webp"
-            alt="A fleet manager reviewing live vehicle locations on a tablet"
+            src="/media/cards/private-driveway.webp"
+            alt="A low sports car parked on a private driveway behind closed gates before dawn"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
@@ -154,14 +125,14 @@ function WhyTravio() {
 function Products() {
   const ref = useReveal<HTMLElement>();
   const products = [
-    { icon: MapPin, name: "Vehicle Tracking", href: "/vehicle-tracking",
-      desc: "Real-time GPS tracking for your entire fleet. Know where every vehicle is, reduce fuel costs, and improve productivity." },
-    { icon: Video, name: "Connected Dash Cams", href: "/dash-cams",
-      desc: "HD connected cameras that integrate with your tracking data. Protect your drivers and reduce insurance costs." },
-    { icon: ClipboardCheck, name: "Driver Checks", href: "/fleet-management",
-      desc: "Digital vehicle walk-around checks and DVLA licence verification. Stay compliant and reduce admin." },
-    { icon: CalendarClock, name: "Job Management", href: "/fleet-management",
-      desc: "Schedule, dispatch, and track jobs from one platform. Complete more jobs per day with smarter planning." },
+    { icon: ShieldCheck, name: "Thatcham S5", href: "/products/s5-protection",
+      desc: "The highest Thatcham certification, and what most insurers ask for above \u00a350,000. Tracking, Driver ID and 24/7 monitoring." },
+    { icon: MapPin, name: "Thatcham S7", href: "/products/s7-protection",
+      desc: "Live location anywhere in the world, with an immediate response from the Secure Control Centre if the vehicle moves unexpectedly." },
+    { icon: PowerOff, name: "Remote Immobilisation", href: "/products/remote-immobilisation",
+      desc: "Disable the engine from the app. It will not restart even if the ignition is bypassed, and we coordinate with the police." },
+    { icon: KeyRound, name: "Driver ID", href: "/products/s5-protection",
+      desc: "Your phone or tag becomes the key. Move the car without it and the alert is raised before it reaches the end of the road." },
   ];
 
   return (
@@ -172,7 +143,7 @@ function Products() {
             <p className="overline mb-4" data-reveal>Our products</p>
             <h2 className="text-4xl md:text-5xl">
               <span className="reveal-mask">
-                <span data-reveal="line">Everything you need to run your fleet</span>
+                <span data-reveal="line">Protection matched to what you drive</span>
               </span>
             </h2>
           </div>
@@ -209,10 +180,10 @@ function Products() {
 function PlatformPreview() {
   const ref = useReveal<HTMLElement>();
   const features = [
-    { icon: Navigation, text: "Every vehicle live on one map" },
-    { icon: Bell, text: "Alerts for delays, geofences and idling" },
-    { icon: ClipboardCheck, text: "Walk-around checks completed in the cab" },
-    { icon: Smartphone, text: "Jobs dispatched straight to the driver" },
+    { icon: Navigation, text: "Your vehicle live on the map, indoors and out" },
+    { icon: Bell, text: "Movement, tamper and geofence alerts as they happen" },
+    { icon: PowerOff, text: "Immobilise the engine from the app, anywhere" },
+    { icon: Smartphone, text: "Trip history and alerts in one place" },
   ];
 
   return (
@@ -226,8 +197,8 @@ function PlatformPreview() {
                 <div className="w-20 h-1.5 rounded-full bg-[#262D3D]" />
               </div>
               <div className="pt-12 px-5 space-y-3">
-                <p className="overline text-[10px]">Live fleet</p>
-                {["FH21 WXR · On route", "LM70 KBD · At depot", "YT19 PCE · Idling 6m"].map((row, i) => (
+                <p className="overline text-[10px]">Your vehicle</p>
+                {["Parked · Home", "Armed · Driver ID required", "Movement alert · 02:14"].map((row, i) => (
                   <div key={row} className="flex items-center gap-3 rounded-xl border border-[#262D3D] bg-[#111625] px-3 py-2.5">
                     <span className={`h-2 w-2 rounded-full ${i === 2 ? "bg-av-accent" : "bg-[#4ADE80]"}`} />
                     <span className="text-[11px] text-[#999999]">{row}</span>
@@ -239,10 +210,10 @@ function PlatformPreview() {
         </div>
 
         <div className="order-1 lg:order-2">
-          <p className="overline mb-4" data-reveal>One platform</p>
+          <p className="overline mb-4" data-reveal>The Travio app</p>
           <h2 className="text-4xl md:text-5xl mb-8">
             <span className="reveal-mask">
-              <span data-reveal="line">Your whole operation, in your pocket</span>
+              <span data-reveal="line">Your car, in your pocket</span>
             </span>
           </h2>
           <ul className="space-y-5">
@@ -263,35 +234,38 @@ function PlatformPreview() {
 
 function IndustrySolutions() {
   const ref = useReveal<HTMLElement>();
-  const industries = [
-    { icon: HardHat, count: "5,000+ fleets", name: "Construction", href: "/solutions/construction",
-      desc: "Track plant, vehicles and equipment across multiple sites. Reduce theft and improve utilisation." },
-    { icon: Truck, count: "4,200+ fleets", name: "Logistics & Distribution", href: "/solutions/logistics",
-      desc: "Optimise delivery routes, reduce fuel costs and provide accurate ETAs to your customers." },
-    { icon: Package, count: "3,800+ fleets", name: "Delivery & Courier", href: "/solutions/delivery",
-      desc: "Complete more deliveries per day with smarter scheduling and real-time driver updates." },
-    { icon: Wrench, count: "6,100+ fleets", name: "Field Service", href: "/solutions/field-service",
-      desc: "Get engineers to jobs faster, improve first-time fix rates and keep customers informed." },
+  // No counts on these cards. The fleet version carried a figure per
+  // industry; there is no verified equivalent for private owners, and a
+  // made up one would read as fact.
+  const segments = [
+    { icon: Car, name: "Supercars & prestige", href: "/products/s5-protection",
+      desc: "Above \u00a350,000 most insurers require Thatcham S5. Tracking, Driver ID, remote immobilisation and 24/7 monitoring." },
+    { icon: Truck, name: "Luxury SUVs", href: "/products/s5-protection",
+      desc: "The most taken vehicles in the UK, and the most often keyless. S5 raises the alert before the car leaves the street." },
+    { icon: Caravan, name: "Motorhomes & caravans", href: "/store",
+      desc: "Long periods parked up and out of sight. Battery trackers and geofences tell you the moment something shifts." },
+    { icon: Bike, name: "Motorcycles", href: "/store",
+      desc: "Small, light and lifted in seconds. A compact S7 tracker keeps working after the bike is in the van." },
   ];
 
   return (
     <section ref={ref} className="section-padding border-t border-[#262D3D]">
       <div className="container-premium">
         <div className="max-w-2xl mb-14">
-          <p className="overline mb-4" data-reveal>Industry solutions</p>
+          <p className="overline mb-4" data-reveal>What you drive</p>
           <h2 className="text-4xl md:text-5xl mb-5">
             <span className="reveal-mask">
-              <span data-reveal="line">Built for your industry</span>
+              <span data-reveal="line">Built around your vehicle</span>
             </span>
           </h2>
           <p className="text-[#999999] leading-relaxed" data-reveal>
-            Whatever industry you are in, our fleet management solutions help you
-            reduce costs, improve efficiency and stay compliant.
+            What your insurer asks for depends on what sits on your drive.
+            These are the four we are asked about most.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-6">
-          {industries.map((ind) => (
+          {segments.map((ind) => (
             <Link
               key={ind.name}
               href={ind.href}
@@ -300,12 +274,11 @@ function IndustrySolutions() {
             >
               <div className="flex items-center justify-between mb-6">
                 <ind.icon className="h-7 w-7 text-av-accent" aria-hidden="true" />
-                <span className="overline text-[10px]">{ind.count}</span>
               </div>
               <h3 className="text-2xl mb-3 text-av-ivory">{ind.name}</h3>
               <p className="text-[#999999] text-sm leading-relaxed">{ind.desc}</p>
               <span className="inline-flex items-center gap-1.5 mt-6 text-sm text-av-ivory">
-                Explore solutions
+                Learn more
                 <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </span>
             </Link>
@@ -321,14 +294,14 @@ function IndustrySolutions() {
 function KeyBenefits() {
   const ref = useReveal<HTMLElement>();
   const benefits = [
-    { name: "Complete more jobs", cta: "Learn more", href: "/fleet-management",
-      desc: "Fit two or three extra jobs into your day with smarter scheduling and live updates." },
-    { name: "Ongoing support", cta: "Get in touch", href: "/contact",
-      desc: "Our UK based team helps you get up and running and keeps you moving." },
-    { name: "Proven savings", cta: "See how", href: "/vehicle-tracking",
-      desc: "Cut waste and reduce running costs with insights into driver behaviour." },
-    { name: "Stay compliant", cta: "Learn more", href: "/fleet-management",
-      desc: "Automatic records and digital checks reduce admin and risk." },
+    { name: "Approved by insurers", cta: "Compare S5 and S7", href: "/products/s5-protection",
+      desc: "Thatcham certified installs, fitted to the standard your policy asks for." },
+    { name: "Watched around the clock", cta: "How it works", href: "/how-it-works",
+      desc: "A UK control centre monitors your vehicle and acts the moment it moves without you." },
+    { name: "Police liaison", cta: "Learn more", href: "/products/remote-immobilisation",
+      desc: "We work directly with UK forces on recovery, rather than leaving you to report it." },
+    { name: "Fitted where you are", cta: "Get in touch", href: "/contact",
+      desc: "Nationwide installation, at home or at work, by approved engineers." },
   ];
 
   return (
@@ -338,7 +311,7 @@ function KeyBenefits() {
           <p className="overline mb-4" data-reveal>Key benefits</p>
           <h2 className="text-4xl md:text-5xl">
             <span className="reveal-mask">
-              <span data-reveal="line">Why choose Travio</span>
+              <span data-reveal="line">Why owners choose Travio</span>
             </span>
           </h2>
         </div>
@@ -374,19 +347,19 @@ function FinalCTA() {
         <p className="overline mb-5" data-reveal>Get started today</p>
         <h2 className="text-5xl md:text-6xl lg:text-7xl mb-6 max-w-3xl mx-auto leading-tight">
           <span className="reveal-mask">
-            <span data-reveal="line">Ready to take control of your fleet?</span>
+            <span data-reveal="line">Sleep through the night.</span>
           </span>
         </h2>
         <p className="text-[#999999] leading-relaxed max-w-xl mx-auto mb-10" data-reveal>
-          Join the businesses that trust Travio to manage their fleet. Get a quote
-          today or book a free demo.
+          Tell us what you drive and where it is kept, and we will tell you
+          which Thatcham level your insurer will want.
         </p>
         <div className="flex flex-wrap justify-center gap-5" data-reveal>
           <Link href="/get-quote" className="btn-gold text-base py-4 px-8">
             Get a quote
           </Link>
-          <Link href="/book-demo" className="btn-ghost text-base py-4 px-8">
-            Book a demo
+          <Link href="/contact" className="btn-ghost text-base py-4 px-8">
+            Talk to us
           </Link>
         </div>
       </div>
@@ -401,7 +374,6 @@ export function HomePage() {
         <HeroBands />
       </HeroFilm>
       <TrustMarquee />
-      <StatsBand />
       <WhyTravio />
       <Products />
       <PlatformPreview />
