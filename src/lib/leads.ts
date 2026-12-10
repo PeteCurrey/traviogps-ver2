@@ -335,3 +335,66 @@ export async function selectLeads(filters: {
   }
   return { rows: (base.data ?? []) as unknown as Record<string, unknown>[], hasDetailColumns: false };
 }
+
+export interface DeleteResult {
+  /** True only when the row is confirmed gone. */
+  deleted: boolean;
+  /** What to tell the person, when it is not. */
+  error?: string;
+}
+
+/**
+ * Delete a lead permanently, and verify it actually went.
+ *
+ * The verification is the point. Row level security filters DELETE rather
+ * than refusing it, so PostgREST answers 204 whether it removed a row or
+ * removed nothing at all. Measured against this database with an
+ * unprivileged key: HTTP 204, with a content-range reporting zero rows.
+ * Only `admin` may delete a lead, so an `agent` passes every staff check,
+ * deletes nothing, and would otherwise be told it worked.
+ *
+ * Asking for an exact count is what closes that gap: the count is the
+ * number of rows the database actually removed. It is preferred to reading
+ * the row back afterwards, because absence on a re-read only proves
+ * deletion for a caller who was allowed to see the row in the first place.
+ * The re-read remains as a fallback for the case where no count comes back.
+ */
+export async function deleteLead(id: string): Promise<DeleteResult> {
+  const { error, count } = await supabase
+    .from("leads")
+    .delete({ count: "exact" })
+    .eq("id", id);
+
+  if (error) return { deleted: false, error: error.message };
+
+  if (count === 0) {
+    return {
+      deleted: false,
+      error: "Not deleted. Deleting a lead needs the admin role; yours does not have it.",
+    };
+  }
+  if (typeof count === "number" && count > 0) return { deleted: true };
+
+  // No count came back. Fall back to reading the row: staff can select
+  // leads, so one that is still readable is one that is still there.
+  const { data, error: checkError } = await supabase
+    .from("leads")
+    .select("id")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (checkError) {
+    // The delete may well have worked; we simply cannot say that it did.
+    return {
+      deleted: false,
+      error: "Delete sent, but it could not be confirmed. Refresh before trying again.",
+    };
+  }
+  if (data) {
+    return {
+      deleted: false,
+      error: "Not deleted. Deleting a lead needs the admin role; yours does not have it.",
+    };
+  }
+  return { deleted: true };
+}

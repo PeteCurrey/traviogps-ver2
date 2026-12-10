@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Search, MoreHorizontal, Mail, Phone, Check, X, Clock, Briefcase, Truck, Building2, Wrench, Car, Home } from "lucide-react";
+import { Search, MoreHorizontal, Mail, Phone, Check, X, Clock, Briefcase, Truck, Building2, Wrench, Car, Home, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,11 +25,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import {
   selectLeads,
+  deleteLead,
   LEGACY_LEAD_TYPES,
   FLEET_LEAD_TYPES,
   type LeadFleetFields,
@@ -93,6 +105,11 @@ export default function LeadsAdminPage() {
   // notice on the detail panel, so the page says which schema it is reading.
   const [hasDetailColumns, setHasDetailColumns] = useState(false);
   const { toast } = useToast();
+  // Only admins may delete; RLS enforces it, this just avoids offering an
+  // action that would silently do nothing.
+  const { isAdmin } = useAuth();
+  const [pendingDelete, setPendingDelete] = useState<Lead | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const fetchLeads = async () => {
     const { rows, hasDetailColumns, error } = await selectLeads({
@@ -147,6 +164,30 @@ export default function LeadsAdminPage() {
         variant: "destructive",
       });
     }
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setDeleting(true);
+    const { deleted, error } = await deleteLead(pendingDelete.id);
+    setDeleting(false);
+
+    if (!deleted) {
+      toast({
+        title: "Not deleted",
+        description: error ?? "The lead is still there.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({
+      title: "Lead deleted",
+      description: `${pendingDelete.first_name} ${pendingDelete.last_name} has been removed permanently.`,
+    });
+    setPendingDelete(null);
+    setSelectedLead(null);
+    fetchLeads();
   };
 
   const filteredLeads = leads.filter((lead) =>
@@ -323,10 +364,28 @@ export default function LeadsAdminPage() {
                             <Check className="h-4 w-4 mr-3 text-green-500" />
                             Mark as Qualified
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="rounded-lg py-3 cursor-pointer text-destructive focus:text-destructive" onClick={() => updateLeadStatus(lead.id, "closed")}>
-                            <X className="h-4 w-4 mr-3" />
+                          <DropdownMenuItem className="rounded-lg py-3 cursor-pointer" onClick={() => updateLeadStatus(lead.id, "closed")}>
+                            <X className="h-4 w-4 mr-3 text-muted-foreground" />
                             Archive Information
                           </DropdownMenuItem>
+                          {/*
+                            Archive sets status to closed and keeps the record,
+                            which is what almost every case wants. Delete is
+                            separated below it and marked, because it cannot be
+                            undone and only an admin can do it.
+                          */}
+                          {isAdmin && (
+                            <>
+                              <div className="h-px bg-border my-2" />
+                              <DropdownMenuItem
+                                className="rounded-lg py-3 cursor-pointer text-destructive focus:text-destructive"
+                                onClick={() => setPendingDelete(lead)}
+                              >
+                                <Trash2 className="h-4 w-4 mr-3" />
+                                Delete permanently
+                              </DropdownMenuItem>
+                            </>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </td>
@@ -337,6 +396,55 @@ export default function LeadsAdminPage() {
           </table>
         </div>
       </div>
+
+      {/* Permanent delete, confirmed */}
+      <AlertDialog
+        open={!!pendingDelete}
+        onOpenChange={(open) => !open && !deleting && setPendingDelete(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              Delete {pendingDelete?.first_name} {pendingDelete?.last_name}?
+            </AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div className="space-y-3">
+                <p>
+                  This removes the enquiry and everything on it, including the
+                  message and any vehicle details. It cannot be undone and
+                  there is no trash to recover it from.
+                </p>
+                <p className="rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm">
+                  {pendingDelete?.email}
+                  {pendingDelete?.source ? ` · ${pendingDelete.source}` : ""}
+                  {pendingDelete
+                    ? ` · ${format(new Date(pendingDelete.created_at), "dd MMM yyyy")}`
+                    : ""}
+                </p>
+                <p>
+                  To keep the record but take it out of the way, close this and
+                  choose Archive Information instead.
+                </p>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting}>Keep it</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => {
+                // Keep the dialog open while the delete runs, so the result
+                // can be reported rather than the dialog closing on a hope.
+                e.preventDefault();
+                confirmDelete();
+              }}
+              disabled={deleting}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {deleting ? "Deleting" : "Delete permanently"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Detail Overlay */}
       <Dialog open={!!selectedLead} onOpenChange={() => setSelectedLead(null)}>
