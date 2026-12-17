@@ -43,15 +43,54 @@ read only. It reports:
 
 If anything there matters, export it before going further.
 
-### 3. Apply
+### 3. Check what the remote thinks is already applied
 
-All three migrations, in filename order:
+**Do this before `db push`, every time.** It is the step that decides whether
+the rest is safe.
 
-| File | Effect |
-|---|---|
-| `20261209120000_purge_estate_schema.sql` | Drops the estate schema, re-points `lead_type` |
-| `20261209160000_fleet_lead_fields.sql` | Adds the fleet lead columns. Additive only |
-| `20261210120000_private_lead_fields.sql` | Adds the private vehicle lead columns. Additive only |
+```bash
+supabase login
+```
+
+```bash
+supabase link --project-ref lzjnncrkwlpdqolmidhl
+```
+
+```bash
+supabase migration list
+```
+
+That prints local migrations beside remote ones. Read the nine original
+`20260131*` / `20260202*` rows first:
+
+- **They show as applied remotely.** Good. `db push` will send only the six
+  new ones.
+- **They show as local-only.** Stop. Those nine contain 26 `CREATE TABLE`
+  statements and not one `IF NOT EXISTS`, so pushing would try to recreate
+  tables that are already there. The push fails on the first one rather than
+  damaging anything, but nothing after it runs either. Mark them as already
+  applied, one at a time, then re-check:
+
+  ```bash
+  supabase migration repair --status applied 20260131130501
+  ```
+
+Only when `migration list` shows the nine as applied and the six below as
+pending is the next step safe.
+
+### 4. Apply
+
+Six migrations, in filename order. Three of them are new since this runbook
+was first written.
+
+| File | Effect | Destructive |
+|---|---|---|
+| `20261209120000_purge_estate_schema.sql` | Drops the estate schema, re-points `lead_type` | **Yes** |
+| `20261209140000_store_ecommerce_schema.sql` | Creates the `store_*` tables | No |
+| `20261209140100_store_seed_catalogue.sql` | Seeds the catalogue | No |
+| `20261209160000_fleet_lead_fields.sql` | Adds the fleet lead columns | No |
+| `20261210120000_private_lead_fields.sql` | Adds the private vehicle lead columns | No |
+| `20261217120000_fitting_booking.sql` | Creates the fitting diary and seeds capacity | No |
 
 **Apply the two lead-field migrations together.** `src/lib/leads.ts` writes
 one row containing the contact fields, `preferred_contact_time` and whichever
@@ -79,12 +118,17 @@ SET LOCAL travio.confirm_purge = 'yes';
 COMMIT;
 ```
 
+Note that `db push` cannot set that variable for you. If the preflight shows
+rows, run the purge by hand in the SQL editor using the block above, then
+`supabase migration repair --status applied 20261209120000` so the CLI knows
+it is done, and `db push` the remaining five.
+
 **The enums are dropped without `CASCADE`.** If something still depends on
 `property_type` or its siblings, the migration stops and tells you, instead
 of quietly dropping a column you did not know about. Preflight query 4 lists
 those dependencies in advance.
 
-### 4. Regenerate the types
+### 5. Regenerate the types
 
 This is the step that stops the problem recurring. Until it runs, the types
 still describe the old fiction.
@@ -97,7 +141,7 @@ Then `npx tsc --noEmit -p tsconfig.app.json`. Expect errors, and treat them
 as the point of the exercise: each one is code written against a column that
 was never there.
 
-### 5. Code that needs to follow
+### 6. Code that needs to follow
 
 Known already, from reading the current source:
 
@@ -121,7 +165,7 @@ So after applying, the only required step is regenerating the types above.
 Confirm the switch happened by submitting an enquiry and checking that
 `vehicle_category` is populated rather than `NULL`.
 
-### 6. Verify
+### 7. Verify
 
 ```sql
 SELECT column_name FROM information_schema.columns
@@ -132,9 +176,34 @@ JOIN pg_type t ON t.oid = e.enumtypid
 WHERE t.typname = 'lead_type' ORDER BY 1;
 
 SELECT to_regclass('public.properties') AS should_be_null;
+
+-- The new tables should all come back non-null.
+SELECT to_regclass('public.store_products')  AS store_products,
+       to_regclass('public.store_orders')    AS store_orders,
+       to_regclass('public.fitting_areas')   AS fitting_areas,
+       to_regclass('public.fitting_bookings') AS fitting_bookings;
+
+-- The fitting diary ships with six areas and a Mon-Fri week seeded.
+SELECT a.name, count(r.id) AS capacity_rules
+FROM public.fitting_areas a
+LEFT JOIN public.fitting_capacity_rules r ON r.area_id = a.id
+GROUP BY a.name ORDER BY a.name;
 ```
 
-Then submit a real enquiry through `/get-quote` and confirm it arrives.
+Then, in the application:
+
+1. Submit a real enquiry through `/get-quote` and confirm it arrives with
+   `vehicle_category` populated rather than `NULL`.
+2. Open `/admin/store/fitting`. It should show the diary rather than the
+   "not set up yet" notice, with six areas under the Areas tab and a seeded
+   week under Capacity.
+3. Put a non-Thatcham product in the basket and reach checkout. Step 5
+   should offer real dates rather than the written-preference fallback.
+
+**Still missing afterwards:** `page_content` has no migration in this
+repository, so it stays absent and every CMS-backed page keeps using its
+code defaults. That is not a failure of these six; it is a table that was
+never written.
 
 ## What has been checked, and what has not
 
@@ -145,15 +214,19 @@ Checked:
 - the live `lead_type` enum is `enquiry | general | valuation | viewing`
 - `visitor_sessions.pages_viewed` already exists, so the migration folds
   `properties_viewed` into it rather than dropping the contents
-- all four SQL files parse against the real PostgreSQL grammar (`pglast`)
+- all six pending SQL files parse against the real PostgreSQL grammar (`pglast`)
 - none of the seven columns `20261210120000_private_lead_fields.sql` adds
   exists on the live database today, so `ADD COLUMN IF NOT EXISTS` creates
   all of them rather than silently skipping one with a different type
 
 Not checked:
 
-- the SQL has never been executed, against this database or any other.
-  There is no Postgres, Docker or Supabase CLI on this machine, so it has
-  been parsed but not run. Apply it to a branch or a restored copy first if
-  you want certainty before touching production.
+- the SQL has never been executed, against this database or any other. It
+  has been parsed with a real PostgreSQL grammar but never run: there is no
+  Postgres or Docker on this machine to run it against. (The Supabase CLI is
+  installed, but it is not logged in, and pushing to production is not a
+  decision to take without you.) Apply it to a branch or a restored copy
+  first if you want certainty before touching production.
+- whether the remote has the nine original migrations recorded as applied.
+  That needs a logged-in CLI, so step 3 exists to find out.
 - row counts. They are unreadable from here, which is what the preflight is for.
