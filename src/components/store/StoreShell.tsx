@@ -6,6 +6,7 @@ import { CatalogProvider } from "./CatalogProvider";
 import { CartProvider } from "./CartProvider";
 import { StoreHeader } from "./StoreHeader";
 import { CartDrawer } from "./CartDrawer";
+import { StoreAssistant } from "./StoreAssistant";
 import { StoreMotion } from "./StoreMotion";
 import { EnvironmentLayer } from "./EnvironmentLayer";
 
@@ -30,6 +31,8 @@ export function StoreShell({ children }: { children: ReactNode }) {
             </div>
           </div>
           <CartDrawer />
+          {/* Hides itself when the server has no API key. */}
+          <StoreAssistant />
         </PageWrapper>
       </CartProvider>
     </CatalogProvider>
