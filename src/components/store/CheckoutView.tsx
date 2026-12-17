@@ -9,6 +9,7 @@ import {
   CreditCard,
   Landmark,
   Lock,
+  Package,
   Tag,
   Truck,
   Wrench,
@@ -19,6 +20,8 @@ import { useCatalog } from "./CatalogProvider";
 import { formatPrice } from "@/lib/store/format";
 import { placeOrder, validateDiscount } from "@/lib/store/queries";
 import type { Address, FulfilmentMethod, VehicleDetails } from "@/lib/store/types";
+import { bookSlot, selfFitBlockedReason, WINDOW_LABELS } from "@/lib/store/fitting";
+import { FittingSlotPicker, type SlotSelection } from "./FittingSlotPicker";
 import { EmptyState } from "./ui";
 
 type ShippingOption = "standard" | "express";
@@ -45,7 +48,15 @@ const FULFILMENT: {
 
 export function CheckoutView() {
   const router = useRouter();
-  const { lines, subtotalPence, subscriptionTotals, clear, requiresFitting } = useCart();
+  const {
+    lines,
+    subtotalPence,
+    subscriptionTotals,
+    clear,
+    requiresFitting,
+    canSelfFitBasket,
+    selfFitBlockedBy,
+  } = useCart();
   const { settings } = useCatalog();
 
   const [customer, setCustomer] = useState({ name: "", email: "", phone: "" });
@@ -61,6 +72,12 @@ export function CheckoutView() {
     "card_on_fitting"
   );
   const [fittingPreference, setFittingPreference] = useState("");
+  const [slot, setSlot] = useState<SlotSelection | null>(null);
+  // True when there is no live diary to book against: tables not migrated, or
+  // an area with no capacity set. The written preference comes back for those.
+  const [diaryUnavailable, setDiaryUnavailable] = useState(false);
+  // Self-fit is only ever an option when every line allows it.
+  const [selfFit, setSelfFit] = useState(false);
   const [note, setNote] = useState("");
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState<{ code: string; amount: number; freeShipping: boolean } | null>(
@@ -132,6 +149,8 @@ export function CheckoutView() {
       next.billingPostcode = "Enter the billing postcode.";
     if (fulfilment === "mobile_fitting" && !vehicle.registration?.trim())
       next.registration = "We need the registration to prepare the install.";
+    if (fulfilment === "mobile_fitting" && !selfFit && !diaryUnavailable && !slot)
+      next.slot = "Choose an installation date and window.";
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -144,6 +163,34 @@ export function CheckoutView() {
     }
     setIsSubmitting(true);
 
+    // Hold the slot first. If the order were placed first and the slot had
+    // gone, the customer would own an order with no visit against it; this way
+    // the worst case is being asked to pick again before paying anything.
+    let bookingId: string | null = null;
+    if (slot && fulfilment === "mobile_fitting" && !selfFit) {
+      const held = await bookSlot({
+        areaId: slot.areaId,
+        date: slot.date,
+        window: slot.window,
+        customerName: customer.name.trim(),
+        phone: customer.phone.trim(),
+        email: customer.email.trim(),
+        address: address as Record<string, unknown>,
+        postcode: address.postcode ?? "",
+        vehicle: vehicle as Record<string, unknown>,
+        products: lines.map((l) => `${l.quantity} x ${l.name}`).join(", "),
+        notes: note || undefined,
+      });
+
+      if (!held.booked) {
+        setIsSubmitting(false);
+        setSubmitError(held.reason ?? "We could not hold that slot.");
+        if (held.slotTaken) setSlot(null);
+        return;
+      }
+      bookingId = held.bookingId ?? null;
+    }
+
     const result = await placeOrder({
       customer: {
         name: customer.name.trim(),
@@ -155,7 +202,11 @@ export function CheckoutView() {
       vehicle_details: vehicle,
       fulfilment_method: fulfilment,
       shipping_option: shippingOption,
-      fitting_preference: fittingPreference || undefined,
+      fitting_preference: slot
+        ? `${slot.date} ${slot.window} (${slot.areaName})${bookingId ? ` booking ${bookingId}` : ""}`
+        : selfFit
+          ? "Customer is fitting this themselves"
+          : fittingPreference || undefined,
       discount_code: applied?.code ?? null,
       customer_note: [note, `Payment preference: ${paymentMethod === "bank_transfer" ? "bank transfer" : "card when we call"}`]
         .filter(Boolean)
@@ -243,10 +294,13 @@ export function CheckoutView() {
                 <button
                   key={value}
                   type="button"
-                  onClick={() => setFulfilment(value)}
+                  onClick={() => {
+                    setFulfilment(value);
+                    setSelfFit(false);
+                  }}
                   className={cn(
                     "flex flex-col r-card border p-5 text-left transition-colors",
-                    fulfilment === value
+                    fulfilment === value && !selfFit
                       ? "border-av-accent bg-av-accent/10"
                       : "border-av-line hover:border-av-line-strong"
                   )}
@@ -256,9 +310,54 @@ export function CheckoutView() {
                   <span className="mt-1.5 text-xs font-light leading-relaxed text-av-mist">{body}</span>
                 </button>
               ))}
+
+              {/*
+                Self-fit is offered only when every line allows it. The rule is
+                in canSelfFit: an insurance-approved tracker is never
+                self-fittable, because an insurer wants a certificate from a
+                recognised engineer and a self-fitted one is worthless at the
+                moment of a claim.
+              */}
+              {canSelfFitBasket && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelfFit(true);
+                    setFulfilment("delivery");
+                    setSlot(null);
+                  }}
+                  className={cn(
+                    "flex flex-col r-card border p-5 text-left transition-colors",
+                    selfFit
+                      ? "border-av-accent bg-av-accent/10"
+                      : "border-av-line hover:border-av-line-strong"
+                  )}
+                >
+                  <Package className="h-4 w-4 text-av-accent" />
+                  <span className="mt-3 text-sm font-light text-av-ivory">
+                    I'll fit it myself
+                  </span>
+                  <span className="mt-1.5 text-xs font-light leading-relaxed text-av-mist">
+                    Posted to you with instructions. No engineer, no fitting charge, and
+                    nothing to book.
+                  </span>
+                </button>
+              )}
             </div>
 
-            {requiresFitting && fulfilment === "delivery" && (
+            {!canSelfFitBasket && selfFitBlockedBy && (
+              <p className="mt-4 r-card border border-av-line bg-av-panel px-4 py-3 text-xs font-light leading-relaxed text-av-mist">
+                <strong className="font-normal text-av-ivory">
+                  {selfFitBlockedBy.name} has to be fitted by us.
+                </strong>{" "}
+                {selfFitBlockedReason({
+                  thatcham_category: selfFitBlockedBy.thatchamCategory ?? null,
+                  fitting_type: selfFitBlockedBy.fittingType ?? null,
+                })}
+              </p>
+            )}
+
+            {requiresFitting && fulfilment === "delivery" && !selfFit && (
               <p className="mt-4 flex items-start gap-2 r-card border border-av-warn/40 bg-av-warn/10 px-4 py-3 text-xs font-light leading-relaxed text-av-warn">
                 <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 Your basket includes hardware that must be fitted by a Thatcham-trained engineer for
@@ -405,13 +504,30 @@ export function CheckoutView() {
                   onChange={(v) => setVehicle({ ...vehicle, year: v })}
                 />
               </div>
-              <Field
-                label="Preferred fitting days or times (optional)"
-                value={fittingPreference}
-                onChange={setFittingPreference}
-                hint="For example: weekday mornings, or after 5pm."
-                className="mt-4"
+            </Section>
+          )}
+
+          {/* Installation date. Only when an engineer is actually coming. */}
+          {fulfilment === "mobile_fitting" && !selfFit && (
+            <Section step={5} title="When shall we come?">
+              <FittingSlotPicker
+                postcode={address.postcode ?? ""}
+                value={slot}
+                onChange={setSlot}
+                onUnavailable={setDiaryUnavailable}
               />
+              {errors.slot && (
+                <p className="mt-3 text-sm text-destructive">{errors.slot}</p>
+              )}
+              {diaryUnavailable && (
+                <Field
+                  label="Preferred fitting days or times"
+                  value={fittingPreference}
+                  onChange={setFittingPreference}
+                  hint="For example: weekday mornings, or after 5pm."
+                  className="mt-4"
+                />
+              )}
             </Section>
           )}
 

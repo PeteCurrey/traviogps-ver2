@@ -12,6 +12,7 @@
  */
 
 import type { StoreCategory, StoreProduct } from "./types";
+import { CONNECTED_CATEGORIES, CONNECTED_PRODUCTS } from "./catalog-connected";
 
 const cat = (
   n: number,
@@ -169,6 +170,11 @@ export const SEED_CATEGORIES: StoreCategory[] = [
   sub(62, DEPT.services, "transfers-healthchecks", "Transfers & Health Checks"),
 
   DEPT.bundles,
+
+  // The Teltonika range. Kept in its own module so that the insurance-approved
+  // catalogue and the capability catalogue can never be confused for one
+  // another, and so a change to one cannot quietly alter the other.
+  ...CONNECTED_CATEGORIES,
 ];
 
 let pIndex = 0;
@@ -1060,10 +1066,20 @@ export const SEED_PRODUCTS: StoreProduct[] = [
     rating: null,
     review_count: 0,
   }),
+
+  ...CONNECTED_PRODUCTS,
 ];
 
 /** Flat list of facet values the storefront filters on, derived from the catalogue. */
 export const FACET_SOURCES = {
   thatcham: ["S5", "S7"],
+  /** Applications the Teltonika range is organised by. */
+  application: [
+    "Cars & Electric Vehicles",
+    "Vans & 4x4",
+    "Motorhomes, Caravans & Trailers",
+    "Motorcycles",
+    "HGV, Plant & Machinery",
+  ],
   fitting: ["professional", "self-fit", "plug-and-play"] as const,
 };

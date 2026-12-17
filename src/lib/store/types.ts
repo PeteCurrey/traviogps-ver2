@@ -278,5 +278,14 @@ export interface CartLine {
   subscriptionPricePence?: number | null;
   subscriptionInterval?: SubscriptionInterval | null;
   requiresInstallation?: boolean;
+  /**
+   * Carried on the line so the checkout can apply the self-fit rule without
+   * re-fetching the catalogue. A line stored before these were added reads as
+   * undefined, which `canSelfFit` treats as professional: the cautious way
+   * round, since the cost of wrongly offering self-fit on an insurance-approved
+   * tracker is a customer whose claim is refused.
+   */
+  thatchamCategory?: string | null;
+  fittingType?: FittingType | null;
   maxQuantity?: number | null;
 }

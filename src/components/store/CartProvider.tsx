@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import type { CartLine, StoreProduct, StoreProductVariant } from "@/lib/store/types";
+import { canSelfFit } from "@/lib/store/fitting";
 import { cartCount, cartSubscriptionTotals, cartSubtotal } from "@/lib/store/format";
 
 const STORAGE_KEY = "travio.cart.v1";
@@ -32,6 +33,10 @@ interface CartContextValue {
   removeItem: (productId: string, variantId: string | null) => void;
   clear: () => void;
   requiresFitting: boolean;
+  /** True when every line may be fitted by the customer. */
+  canSelfFitBasket: boolean;
+  /** The first line that rules self-fit out, for explaining why. */
+  selfFitBlockedBy: CartLine | null;
 }
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
@@ -103,6 +108,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
             : null,
           subscriptionInterval: product.subscription_interval,
           requiresInstallation: product.installation_required,
+          thatchamCategory: product.thatcham_category,
+          fittingType: product.fitting_type,
           maxQuantity,
         };
         return [...current, line];
@@ -145,6 +152,25 @@ export function CartProvider({ children }: { children: ReactNode }) {
       removeItem,
       clear,
       requiresFitting: lines.some((l) => l.requiresInstallation),
+      // Self-fit is offered only when every line in the basket allows it. A
+      // basket holding one Thatcham tracker and one plug-in needs an engineer,
+      // because the certificate is what the insurer wants.
+      canSelfFitBasket:
+        lines.length > 0 &&
+        lines.every((l) =>
+          canSelfFit({
+            thatcham_category: l.thatchamCategory ?? null,
+            fitting_type: l.fittingType ?? null,
+          })
+        ),
+      selfFitBlockedBy:
+        lines.find(
+          (l) =>
+            !canSelfFit({
+              thatcham_category: l.thatchamCategory ?? null,
+              fitting_type: l.fittingType ?? null,
+            })
+        ) ?? null,
     }),
     [lines, isDrawerOpen, isReady, addItem, setQuantity, removeItem, clear]
   );
