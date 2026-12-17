@@ -37,3 +37,11 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local env files
+.env
+
+# Avorria pipeline
+raw/
+review/
+supabase/.temp/
