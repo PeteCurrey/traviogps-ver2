@@ -166,5 +166,23 @@ DROP POLICY IF EXISTS "Staff can upload development images"        ON storage.ob
 DROP POLICY IF EXISTS "Staff can update development images"        ON storage.objects;
 DROP POLICY IF EXISTS "Staff can delete development images"        ON storage.objects;
 
-DELETE FROM storage.objects WHERE bucket_id IN ('development-images', 'showcase-media');
-DELETE FROM storage.buckets WHERE id      IN ('development-images', 'showcase-media');
+-- Hosted Supabase refuses direct writes to the storage schema:
+--
+--   ERROR: Direct deletion from storage tables is not allowed.
+--          Use the Storage API instead. (SQLSTATE 42501)
+--
+-- That is a platform restriction, not something a migration can be given
+-- rights for, and it stopped this whole file from applying. The policies
+-- above drop cleanly, so the estate buckets end up unreachable either
+-- way; what survives is the objects themselves, costing storage and
+-- nothing else. Emptying them is a dashboard job, so the migration says
+-- so and carries on rather than failing the purge over it.
+DO $$
+BEGIN
+  DELETE FROM storage.objects WHERE bucket_id IN ('development-images', 'showcase-media');
+  DELETE FROM storage.buckets WHERE id        IN ('development-images', 'showcase-media');
+  RAISE NOTICE 'Estate storage buckets removed.';
+EXCEPTION
+  WHEN insufficient_privilege THEN
+    RAISE NOTICE 'Could not remove the estate storage buckets from SQL (hosted Supabase blocks it). Delete the development-images and showcase-media buckets by hand in Dashboard > Storage. Their policies have been dropped, so nothing can reach them meanwhile.';
+END $$;

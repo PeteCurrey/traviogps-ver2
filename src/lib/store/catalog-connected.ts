@@ -130,7 +130,7 @@ const device = (
   }
 ): StoreProduct => {
   idx += 1;
-  const id = `p0000000-0000-4000-8000-${String(2000 + idx).padStart(12, "0")}`;
+  const id = `b0000000-0000-4000-8000-${String(2000 + idx).padStart(12, "0")}`;
   const { model, teltonikaCategory, ...rest } = p;
   return {
     id,

@@ -181,7 +181,7 @@ let pIndex = 0;
 
 const product = (p: Partial<StoreProduct> & { slug: string; name: string }): StoreProduct => {
   pIndex += 1;
-  const id = `p0000000-0000-4000-8000-${String(pIndex).padStart(12, "0")}`;
+  const id = `b0000000-0000-4000-8000-${String(pIndex).padStart(12, "0")}`;
   return {
     id,
     slug: p.slug,
@@ -231,7 +231,7 @@ const product = (p: Partial<StoreProduct> & { slug: string; name: string }): Sto
           variants: p.variants.map((v, i) => ({
             ...v,
             product_id: id,
-            id: `v0000000-0000-4000-8000-${String(pIndex).padStart(9, "0")}${String(i + 1).padStart(3, "0")}`,
+            id: `e0000000-0000-4000-8000-${String(pIndex).padStart(9, "0")}${String(i + 1).padStart(3, "0")}`,
           })),
         }
       : {}),

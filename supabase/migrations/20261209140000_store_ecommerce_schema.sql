@@ -101,12 +101,39 @@ CREATE INDEX IF NOT EXISTS idx_store_products_featured ON public.store_products(
 CREATE INDEX IF NOT EXISTS idx_store_products_tags     ON public.store_products USING GIN(tags);
 CREATE INDEX IF NOT EXISTS idx_store_products_vehicles ON public.store_products USING GIN(vehicle_types);
 
--- Full-text search across name/subtitle/description/brand/tags
+-- Full-text search across name/subtitle/description/brand/tags.
+--
+-- The expression cannot be written inline. Postgres requires every
+-- function in an index expression to be IMMUTABLE, and array_to_string
+-- is only STABLE:
+--
+--   ERROR: functions in index expression must be marked IMMUTABLE
+--
+-- It is marked conservatively, because in general an array's text
+-- output can depend on type output functions. For a text[] joined on a
+-- constant delimiter the result is in fact fixed, so the standard
+-- remedy is to state that in a wrapper and index the wrapper. Keeping
+-- it as a named function also means the storefront's search and this
+-- index can never drift apart, which an inline copy invites.
+CREATE OR REPLACE FUNCTION public.store_product_search_vector(
+  p_name              TEXT,
+  p_subtitle          TEXT,
+  p_short_description TEXT,
+  p_brand             TEXT,
+  p_tags              TEXT[]
+) RETURNS tsvector
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT to_tsvector('english',
+    coalesce(p_name,'')              || ' ' ||
+    coalesce(p_subtitle,'')          || ' ' ||
+    coalesce(p_short_description,'') || ' ' ||
+    coalesce(p_brand,'')             || ' ' ||
+    coalesce(array_to_string(p_tags,' '),''));
+$$;
+
 CREATE INDEX IF NOT EXISTS idx_store_products_search ON public.store_products
-  USING GIN (to_tsvector('english',
-    coalesce(name,'') || ' ' || coalesce(subtitle,'') || ' ' ||
-    coalesce(short_description,'') || ' ' || coalesce(brand,'') || ' ' ||
-    coalesce(array_to_string(tags,' '),'')));
+  USING GIN (public.store_product_search_vector(
+    name, subtitle, short_description, brand, tags));
 
 -- ---------------------------------------------------------------------
 -- Product images
