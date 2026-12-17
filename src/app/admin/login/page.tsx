@@ -58,7 +58,7 @@ export default function LoginPage() {
           </Link>
           <h1 className="text-2xl font-light text-foreground mb-2">Admin Portal</h1>
           <p className="text-muted-foreground text-sm">
-            Sign in to manage your fleet tracking website
+            Sign in to manage the Travio website
           </p>
         </div>
 

@@ -23,6 +23,7 @@ import {
   Receipt,
   Ticket,
   SlidersHorizontal,
+  CalendarClock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -49,6 +50,7 @@ const navItems = [
       { label: "Overview", href: "/admin/store", icon: ShoppingBag },
       { label: "Products", href: "/admin/store/products", icon: Package },
       { label: "Orders", href: "/admin/store/orders", icon: Receipt },
+      { label: "Fitting Diary", href: "/admin/store/fitting", icon: CalendarClock },
       { label: "Inventory", href: "/admin/store/inventory", icon: Boxes },
       { label: "Categories", href: "/admin/store/categories", icon: FolderTree },
       { label: "Discount Codes", href: "/admin/store/discounts", icon: Ticket },

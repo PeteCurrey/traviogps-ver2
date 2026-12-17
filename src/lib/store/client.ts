@@ -18,8 +18,27 @@ export { supabase };
 /** Postgres error code for "relation does not exist", so the migration has not run. */
 export const UNDEFINED_TABLE = "42P01";
 
+/**
+ * PostgREST's own code for a table it cannot see.
+ *
+ * This is the one that actually comes back over HTTP. A query for a missing
+ * table never reaches Postgres: PostgREST answers 404 from its schema cache
+ * first, with
+ *
+ *   {"code":"PGRST205","message":"Could not find the table
+ *    'public.fitting_areas' in the schema cache"}
+ *
+ * Note what that message does not contain: the words "does not exist". Checking
+ * only for 42P01 and that phrase therefore missed every real case, and the
+ * admin pages showed a raw error instead of the notice telling someone which
+ * migration to apply. Verified against the live project.
+ */
+export const SCHEMA_CACHE_MISS = "PGRST205";
+
 export function isMissingStoreSchema(error: unknown): boolean {
   const e = error as { code?: string; message?: string } | null;
   if (!e) return false;
-  return e.code === UNDEFINED_TABLE || /does not exist/i.test(e.message ?? "");
+  if (e.code === UNDEFINED_TABLE || e.code === SCHEMA_CACHE_MISS) return true;
+  const message = e.message ?? "";
+  return /does not exist/i.test(message) || /in the schema cache/i.test(message);
 }
