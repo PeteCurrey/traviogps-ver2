@@ -1,73 +1,69 @@
-# Welcome to your Lovable project
+# Travio GPS
 
-## Project info
+Marketing site and admin CMS for **Travio** — Thatcham-certified GPS trackers for
+supercars, luxury SUVs, motorhomes, caravans and motorcycles.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Stack
 
-## How can I edit this code?
+- **Next.js 16** (App Router) + **React 19**
+- **TypeScript**, **Tailwind CSS**, **shadcn/ui** (Radix primitives)
+- **Supabase** — Postgres, auth, storage and edge functions
+- **GSAP ScrollTrigger**, **Lenis**, **Framer Motion** for motion
+- Deployed on **Vercel**
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Getting started
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The dev server runs at <http://localhost:3000>.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Environment
 
-**Use GitHub Codespaces**
+Copy `.env.example` to `.env.local` and fill in your Supabase project values:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase anon/publishable key |
+| `NEXT_PUBLIC_SUPABASE_PROJECT_ID` | Supabase project ref |
 
-## What technologies are used for this project?
+## Scripts
 
-This project is built with:
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Lint |
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Layout
 
-## How can I deploy this project?
+```
+src/app/              Routes. Page files hold `metadata`; markup lives in components.
+src/app/admin/        Admin CMS, gated behind Supabase auth + the `is_staff` RPC.
+src/components/pages/ Page bodies for the public marketing site.
+src/components/ui/    shadcn/ui primitives.
+src/integrations/     Supabase client and generated database types.
+supabase/migrations/  Database schema.
+supabase/functions/   Edge functions (AI content generator, market analyser).
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Database
 
-## Can I connect a custom domain to my Lovable project?
+The schema lives in `supabase/migrations`. Note that
+`20261209120000_purge_estate_schema.sql` removes the legacy estate-agency tables
+this project was originally forked from and re-shapes `leads` around vehicles.
+It is destructive — back the project up before applying it:
 
-Yes, you can!
+```sh
+supabase db push
+```
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+After any schema change, regenerate the types:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```sh
+supabase gen types typescript --project-id <project-ref> > src/integrations/supabase/types.ts
+```
