@@ -45,3 +45,6 @@ next-env.d.ts
 raw/
 review/
 supabase/.temp/
+.env*
+# ...but .env.example is the committed template: names only, never values.
+!.env.example
